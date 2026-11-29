@@ -20,6 +20,11 @@
   header a, #fallback a { color: var(--primary); text-underline-offset: .18em; }
   a:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
   #fallback { padding: 16px; }
+  #file-fallback { display:none; margin:0 16px 16px; padding:16px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--body-text); }
+  #file-fallback img { display:block; width:min(100%,420px); max-height:360px; object-fit:contain; margin:0 auto 12px; border-radius:12px; background:#0a0c0b; animation:file-poster-float 5s ease-in-out infinite; }
+  #file-fallback a { color:var(--primary); }
+  @keyframes file-poster-float { 0%,100% { transform:translateY(6px) rotate(-1deg); } 50% { transform:translateY(-6px) rotate(1deg); } }
+  @media (prefers-reduced-motion: reduce) { #file-fallback img { animation:none; } }
 </style>
 <script type="importmap">
 {
@@ -49,6 +54,7 @@
 <div id="error" hidden></div>
 <div id="stage"></div>
 <p id="fallback">If the 3D viewer is unavailable, preview the scenes and download the models in the <a href="../../docs/studio.html">motion studio</a>.</p>
+<section id="file-fallback" aria-live="polite"><img src="./mascot-poster.webp" alt="Golden mascot poster"><p><strong>Poster preview shown.</strong> Browser security blocks local OBJ/MTL fetches from a <code>file://</code> tab. Open the <a href="../../preview-mascot.html">golden mascot preview</a> for the landing-page hero, or serve this docs folder over HTTP for interactive OBJ controls.</p></section>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -586,6 +592,12 @@ async function load(name) {
     statusText.textContent = meshes + ' meshes, drag to orbit, scroll to zoom';
   } catch (err) {
     if (id !== loadId) return;
+    if (location.protocol === 'file:') {
+      errorBox.hidden = true;
+      statusText.textContent = 'Poster fallback · serve docs for 3D controls';
+      document.getElementById('file-fallback').style.display = 'block';
+      return;
+    }
     errorBox.textContent = 'Could not load ' + name + ': ' + (err && err.message ? err.message : err);
     errorBox.hidden = false;
     statusText.textContent = 'Error';
