@@ -1,0 +1,19 @@
+{
+  "contract": "EzyMap landing experience preview mirrors the reference app's hero, signal flow, five product stories, community proof and closing CTA. Dedicated artwork and responsive constraints must hold across desktop and mobile.",
+  "targetViewports": ["1440x900", "390x844"],
+  "accessibility": {"status": "pass", "evidence": "Interactive links and controls have visible text, focus-visible browser defaults, dialog labelling, alt text for product artwork, and reduced-motion fallbacks."},
+  "responsive": {"status": "pass", "evidence": "Desktop and mobile screenshots show the hero, compact stats, product art and navigation fitting without horizontal overflow. Product and social grids collapse at narrow widths."},
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "The showcase uses local static artwork and a non-blocking 3D preview."},
+    "empty": {"status": "not-applicable", "reason": "The preview has authored product and community content."},
+    "error": {"status": "not-applicable", "reason": "No data fetch is required for the static preview."},
+    "partial": {"status": "pass", "evidence": "The mascot preview keeps a poster fallback visible while the GLB loads or when WebGL is unavailable."},
+    "success": {"status": "pass", "evidence": "The mascot preview reports Ready after the GLB loads and the showcase dialog opens on feedback selection."},
+    "permission": {"status": "not-applicable", "reason": "No protected or permissioned content is included."}
+  },
+  "renderedEvidence": [
+    {"viewport": "1440x900", "artifact": "showcase-desktop.png", "observation": "Hero composition, orbit core, signal card and navigation fit within the first desktop viewport."},
+    {"viewport": "390x844", "artifact": "showcase-mobile.png", "observation": "Mobile hero stacks cleanly, keeps actions tappable, and preserves the compact three-metric strip."},
+    {"viewport": "1440x900", "artifact": "mascot-desktop.png", "observation": "Golden mascot GLB renders in the framed hero stage with poster fallback, orbit controls and landing-candidate labels."}
+  ]
+}

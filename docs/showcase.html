@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="EzyMap product and landing experience preview">
+  <title>EzyMap experience preview</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/ezymap-3d-favicon.svg">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../components/bundle.css">
+  <link rel="stylesheet" href="../assets/motion/ezymap-motion.css">
+  <link rel="stylesheet" href="./showcase.css">
+  <script defer src="./showcase.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../preview-v3.html"><img src="../assets/logos/ezymap-3d-horizontal-on-light.svg" alt="EzyMap design system" width="132" height="38"></a>
+    <nav aria-label="Preview links"><a href="#products">Products</a><a href="#flow">Signal flow</a><a href="#community">Community</a><a href="../preview-mascot.html">Mascot 3D</a><a href="./mascot-landing-integration.md">Handoff note</a></nav>
+  </header>
+
+  <main>
+    <section class="showcase-hero section-pad" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">EzyMap / landing experience</p>
+        <h1 id="hero-title">Read the market.<br><em>Move with a plan.</em></h1>
+        <p class="hero-lead">A product-led preview for the signal desk, the tools behind it, and the people who use it.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#products">Explore products <span aria-hidden="true">↘</span></a><a class="button button-quiet" href="../preview-mascot.html">Open mascot preview</a></div>
+        <div class="hero-stats" aria-label="Sample session metrics"><span><b>05</b> product stories</span><span><b>03</b> market routes</span><span><b>24/7</b> signal context</span></div>
+      </div>
+      <div class="hero-stage" data-tilt>
+        <div class="hero-stage__glow"></div>
+        <div class="hero-stage__grid"></div>
+        <div class="hero-stage__orbit orbit-a"></div><div class="hero-stage__orbit orbit-b"></div>
+        <div class="hero-stage__core"><img src="../assets/logos/ezymap-3d-mark.svg" alt="EzyMap mark"></div>
+        <div class="hero-stage__badge badge-a"><span class="dot"></span> LIVE / XAUUSD</div>
+        <div class="hero-stage__badge badge-b">+2.14% <small>24h</small></div>
+        <div class="hero-stage__signal"><span>Signal plan</span><strong>Entry · Stop · TP1</strong><i><b></b><b></b><b></b></i></div>
+      </div>
+    </section>
+
+    <section id="flow" class="section-pad flow-section" aria-labelledby="flow-title">
+      <div class="section-heading"><p class="eyebrow">Signal flow</p><h2 id="flow-title">From chart idea to clear action.</h2><p>Each handoff has its own visual language so the story stays legible on a landing page and inside the app.</p></div>
+      <div class="flow-rail">
+        <article class="flow-step"><div class="flow-art flow-art--chart"><span class="chart-line"></span><i class="chart-candle c1"></i><i class="chart-candle c2"></i><i class="chart-candle c3"></i></div><span class="step-no">01</span><h3>Analyse</h3><p>Patterns, trendlines and structure.</p></article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article class="flow-step"><div class="flow-art flow-art--plan"><span>ENTRY</span><b>2,351.80</b><span>STOP&nbsp; 2,347.20</span><span>TP1&nbsp;&nbsp; 2,360.40</span></div><span class="step-no">02</span><h3>Plan</h3><p>Levels with a defined risk.</p></article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article class="flow-step"><div class="flow-art flow-art--routes"><i>Telegram</i><i>MT5</i><i>TradingView</i></div><span class="step-no">03</span><h3>Act</h3><p>Take it, skip it or study it.</p></article>
+      </div>
+    </section>
+
+    <section id="products" class="section-pad products-section" aria-labelledby="products-title">
+      <div class="section-heading"><p class="eyebrow">Product stories</p><h2 id="products-title">Every surface has a job.</h2><p>Dedicated artwork and compact states keep the five core product stories recognizable across desktop, tablet and phone layouts.</p></div>
+      <div class="product-grid">
+        <article class="product-card product-card--wide" data-product="algo" data-tilt><div class="product-card__art art-algo"><img src="../assets/products/ezymap-channel-icon-animated.svg" alt="EzyMap signal channel icon"><span class="art-ring"></span><span class="art-pulse"></span></div><div class="product-card__copy"><span class="product-index">01 / DESK</span><h3>EzyMap ALGO</h3><p>Live ideas with the full setup attached.</p><a href="#community">See the proof <span>↗</span></a></div></article>
+        <article class="product-card" data-product="tradingview" data-tilt><div class="product-card__art art-tv"><img src="../assets/products/ezymap-pro-icon-extrude.svg" alt="EzyMapPro TradingView icon"><div class="mini-bars"><i></i><i></i><i></i><i></i></div></div><span class="product-index">02 / TOOL</span><h3>TradingView indicators</h3><p>Read structure before the move.</p><a href="#flow">Preview signal flow <span>↗</span></a></article>
+        <article class="product-card" data-product="mt5" data-tilt><div class="product-card__art art-mt5"><img src="../assets/products/ezymap-calculators-icon-extrude.svg" alt="EzyMap MT5 calculators icon"><div class="mt5-window"><span></span><span></span><span></span></div></div><span class="product-index">03 / TOOL</span><h3>MT5 indicators</h3><p>Guard drawdown and automate the routine.</p><a href="#products">View the toolkit <span>↗</span></a></article>
+        <article class="product-card" data-product="macro" data-tilt><div class="product-card__art art-macro"><img src="../assets/products/ezymap-macro-bot-icon-animated.svg" alt="Macro Bot icon"><span class="macro-scan"></span></div><span class="product-index">04 / RESEARCH</span><h3>Macro Bot</h3><p>Events and context before volatility arrives.</p><a href="#community">Open the research view <span>↗</span></a></article>
+        <article class="product-card product-card--wide" data-product="ebooks" data-tilt><div class="product-card__art art-books"><img src="../assets/products/ezymap-ebooks-icon-extrude.png" alt="EzyMap ebooks icon"><div class="book-pages"><i></i><i></i><i></i></div></div><div class="product-card__copy"><span class="product-index">05 / LEARN</span><h3>EzyMap ebooks</h3><p>Build the chart reading habit behind every signal.</p><a href="#flow">Browse the learning path <span>↗</span></a></div></article>
+      </div>
+    </section>
+
+    <section id="community" class="section-pad community-section" aria-labelledby="community-title">
+      <div class="section-heading"><p class="eyebrow">Community proof</p><h2 id="community-title">The feedback layer feels alive.</h2><p>Hover a message for a small response cue. Click a message to open the expanded social-style view.</p></div>
+      <div class="social-wall">
+        <article class="social-card" data-feedback="boy"><div class="social-card__head"><span class="avatar avatar-green">B</span><div><b>EzyMap · Boy</b><small>Telegram · 8:37 AM</small></div><span class="social-card__menu">•••</span></div><p>“From $20 to $500 now because I followed this chart last night.”</p><div class="social-card__foot"><button type="button" class="react-button" aria-label="React to Boy's message">♡ <span>18</span></button><button type="button" class="reply-button">Reply <span>↗</span></button></div><div class="hover-reaction">🔥 12</div></article>
+        <article class="social-card" data-feedback="asad"><div class="social-card__head"><span class="avatar avatar-gold">A</span><div><b>EzyMap · Asad</b><small>Telegram · Oct 27</small></div><span class="social-card__menu">•••</span></div><p>“Followed Jack's live. Really solid.”</p><div class="proof-chart"><span></span><span></span><span></span><span></span><span></span></div><div class="social-card__foot"><button type="button" class="react-button" aria-label="React to Asad's message">♡ <span>9</span></button><button type="button" class="reply-button">Reply <span>↗</span></button></div><div class="hover-reaction">👏 7</div></article>
+        <article class="social-card social-card--tiktok" data-feedback="tiktok"><div class="social-card__head"><span class="avatar avatar-dark">T</span><div><b>@marketmover</b><small>TikTok comment</small></div><span class="social-card__menu">•••</span></div><p>“Finally, a signal page that explains the why.”</p><div class="social-card__foot"><button type="button" class="react-button" aria-label="React to comment">♡ <span>32</span></button><button type="button" class="reply-button">Reply <span>↗</span></button></div><div class="hover-reaction">💬 4</div></article>
+      </div>
+    </section>
+
+    <section class="section-pad close-section" aria-labelledby="close-title"><div class="close-mark"><img src="../assets/logos/ezymap-3d-mark.svg" alt="EzyMap mark"></div><p class="eyebrow">Next step</p><h2 id="close-title">See the signal before you join the desk.</h2><a class="button button-primary" href="../preview-v3.html">Back to design system preview <span>↗</span></a></section>
+  </main>
+
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title"><button class="dialog-close" type="button" aria-label="Close feedback">×</button><div class="dialog-kicker">Community proof / expanded</div><div class="dialog-avatar" id="dialog-avatar">B</div><h2 id="feedback-title">EzyMap · Boy</h2><p id="feedback-copy"></p><div class="dialog-thread"><div><b>EzyMap desk</b><span>Glad the plan was clear. Keep risk defined.</span></div><div><b id="dialog-reaction">🔥</b><span>Reaction added to the thread.</span></div></div><button class="button button-primary dialog-action" type="button">Open community view <span>↗</span></button></dialog>
+</body>
+</html>
