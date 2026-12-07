@@ -2,9 +2,10 @@
 
 ## Install
 
-tsx
+```tsx
 import "@ezymap/design-system/components/bundle.css";
 import { SessionClock } from "@ezymap/design-system/react";
+```
 
 Vanilla: load React 18 UMD, then `components/bundle.js`; use `window.EzyMap.SessionClock`.
 

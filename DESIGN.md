@@ -96,31 +96,31 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | Component | What it is |
 |---|---|
 | `Button` | import "@ezymap/design-system/components/bundle.css"; |
-| `CandleStrip` | tsx |
+| `CandleStrip` | import "@ezymap/design-system/components/bundle.css"; |
 | `Card` | import "@ezymap/design-system/components/bundle.css"; |
-| `DeltaBadge` | tsx |
+| `DeltaBadge` | import "@ezymap/design-system/components/bundle.css"; |
 | `EzyMapLogo` | import "@ezymap/design-system/components/bundle.css"; |
-| `FeedStatus` | tsx |
+| `FeedStatus` | import "@ezymap/design-system/components/bundle.css"; |
 | `GlowCard` | The premium surface: the brushed-metal card with an animated edge — a breathing green/gold glow (`ezm-glow`) for live or key content, or the rotating conic border beam (`ezm-beam`) for the one hero panel per view. |
 | `GridFloor` | import "@ezymap/design-system/components/bundle.css"; |
-| `HeatGrid` | tsx |
+| `HeatGrid` | import "@ezymap/design-system/components/bundle.css"; |
 | `HeroPill` | import "@ezymap/design-system/components/bundle.css"; |
 | `HudFrame` | import "@ezymap/design-system/components/bundle.css"; |
 | `LiveBadge` | A small status pill — green dot plus label — with an optional expanding ping ring for anything that is genuinely live: prices, running signals, bot status. |
 | `Marquee` | A seamless scrolling strip for logos, product names, tickers or partner lists. Children are duplicated internally so the loop never shows a seam. |
-| `OrderBook` | tsx |
-| `PriceFlash` | tsx |
+| `OrderBook` | import "@ezymap/design-system/components/bundle.css"; |
+| `PriceFlash` | import "@ezymap/design-system/components/bundle.css"; |
 | `PriceTicker` | import "@ezymap/design-system/components/bundle.css"; |
 | `ProductIcon` | import "@ezymap/design-system/components/bundle.css"; |
 | `Reveal` | import "@ezymap/design-system/components/bundle.css"; |
-| `RiskMeter` | tsx |
-| `SessionClock` | tsx |
+| `RiskMeter` | import "@ezymap/design-system/components/bundle.css"; |
+| `SessionClock` | import "@ezymap/design-system/components/bundle.css"; |
 | `SignalFlag` | import "@ezymap/design-system/components/bundle.css"; |
 | `Skeleton` | A loading placeholder with the shimmer sweep — one block or a stack of text-line bars. |
-| `Sparkline` | tsx |
+| `Sparkline` | import "@ezymap/design-system/components/bundle.css"; |
 | `StatTile` | import "@ezymap/design-system/components/bundle.css"; |
 | `Tilt` | import "@ezymap/design-system/components/bundle.css"; |
-| `TradeCard` | tsx |
+| `TradeCard` | import "@ezymap/design-system/components/bundle.css"; |
 
 States every interactive element must show: hover, focus-visible (2px ring in
 `--ring`), pressed, disabled (50% opacity), loading (Skeleton, not a spinner).

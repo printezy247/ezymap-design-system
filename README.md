@@ -439,6 +439,14 @@ The MCP server (`mcp/server.mjs`) is zero-dependency and answers `ezymap_summary
 
 <br>
 
+## 🤝 Contributing
+
+Workflow, component checklist and docs-page recipe: [`CONTRIBUTING.md`](CONTRIBUTING.md). Every pull request uses [the template](.github/PULL_REQUEST_TEMPLATE.md) and must pass `npm run verify` locally (`verify ok`) before a squash merge to `main`.
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
 ## 🧱 Repo Map
 
 ```
