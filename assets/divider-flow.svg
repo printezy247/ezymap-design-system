@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24" role="img" >
+<title>EzyMap section divider</title>
+
+<rect width="1200" height="24" fill="none"/>
+<defs>
+<linearGradient id="rule" x1="0" y1="0" x2="1200" y2="0">
+<stop offset="0" stop-color="#0a0c0b" stop-opacity="0"/>
+<stop offset="0.12" stop-color="#2fbf71" stop-opacity="0.7"/>
+<stop offset="0.5" stop-color="#c9a13a"/>
+<stop offset="0.88" stop-color="#2fbf71" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#0a0c0b" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<line x1="40" y1="12" x2="1160" y2="12" stroke="url(#rule)" stroke-width="2"/>
+<line x1="120" y1="12" x2="1080" y2="12" stroke="#7d8681" stroke-width="1" stroke-dasharray="2 10" opacity="0.5"/>
+<polygon points="600,4 612,12 600,20 588,12" fill="#c9a13a"/>
+<circle cx="556" cy="12" r="2.5" fill="#2fbf71" opacity="0.8"/>
+<circle cx="644" cy="12" r="2.5" fill="#2fbf71" opacity="0.8"/>
+<circle cx="520" cy="12" r="1.8" fill="#c9a13a" opacity="0.6"/>
+<circle cx="680" cy="12" r="1.8" fill="#c9a13a" opacity="0.6"/>
+
+</svg>
