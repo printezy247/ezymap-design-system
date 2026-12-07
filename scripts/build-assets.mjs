@@ -557,7 +557,7 @@ const listSvgs = (dir) =>
     }));
 const manifest = {
   name: "EzyMap",
-  version: "2.7.0",
+  version: JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version,
   generatedBy: "scripts/build-assets.mjs",
   categories: {
     logos: listSvgs(logosDir),

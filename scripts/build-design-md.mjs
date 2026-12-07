@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+// Generates DESIGN.md, the agent-facing design contract: the visual rules an
+// agent must follow when it generates UI, images, PDFs or office files for
+// EzyMap. Section schema follows the DESIGN.md convention used across agent
+// tooling (9 fixed sections, ending in a prompt guide).
+// Run: node scripts/build-design-md.mjs
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(root, p), "utf8");
+const readJson = (p) => JSON.parse(read(p));
+
+const pkg = readJson("package.json");
+const tokens = readJson("tokens/tokens.json");
+const [defaultTheme] = tokens.color.themes.map((t) => t.id);
+const val = (t, theme = defaultTheme) => (typeof t.value === "string" ? t.value : t.value[theme] ?? t.value[defaultTheme]);
+const byName = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, val(t)]));
+
+const colorRows = tokens.color.tokens
+  .map((t) => `| \`${t.name}\` | \`${val(t)}\` | ${t.usage ?? ""} |`)
+  .join("\n");
+const typeRows = tokens.type.groups
+  .flatMap((g) => g.styles.map((s) => `| \`.${s.name}\` | ${g.family} | ${s.fontSize} / ${s.lineHeight} · ${s.fontWeight}${s.letterSpacing ? ` · ${s.letterSpacing}` : ""} | ${s.usage ?? ""} |`))
+  .join("\n");
+const spacing = tokens.spacing.tokens.map((t) => `\`${t.name}\` ${t.value}`).join(" · ");
+const radii = tokens.radius.tokens.map((t) => `\`${t.name}\` ${t.value}`).join(" · ");
+const shadows = tokens.shadow.tokens.map((t) => `\`${t.name}\``).join(" · ");
+const gradients = tokens.gradient.tokens.map((t) => `\`${t.name}\``).join(" · ");
+const breakpoints = tokens.breakpoint.tokens.map((t) => `\`${t.name}\` ${t.value}`).join(" · ");
+const motion = tokens.motion.tokens.map((t) => `\`${t.name}\` ${t.value}`).join(" · ");
+const componentDirs = readdirSync(join(root, "components"))
+  .filter((d) => existsSync(join(root, "components", d, "README.md")))
+  .sort();
+const componentLines = componentDirs
+  .map((name) => {
+    const md = read(`components/${name}/README.md`);
+    const first = md
+      .split("\n")
+      .map((l) => l.trim())
+      .find((l) => l && !l.startsWith("#") && !l.startsWith("```") && !l.startsWith("- ") && !l.startsWith("Vanilla")) ?? "";
+    return `| \`${name}\` | ${first.replaceAll("|", "\\|")} |`;
+  })
+  .join("\n");
+
+const guide = `## 9. Agent Prompt Guide
+
+Use these templates verbatim, filling the fields. Never restate the palette in prose
+without the hex values, and never invent a colour outside section 2.
+
+**Image (hero / social):** "Create a 1200x630 marketing visual for EzyMap. Ground
+${byName.background}, headline in ${byName.foreground}, one green element in
+${byName.primary}, at most one gold accent in ${byName.accent}. Display type is Clash
+Display, body is General Sans. Clean geometry, no stock-photo people, no second brand,
+no red unless it is a stopped-signal flag. Leave 10% safe margin."
+
+**PDF page:** "Lay out an A4 page for EzyMap using the print stylesheet. Title in
+${byName.foreground}, body in ${byName["body-text"]}, rules and table borders in
+${byName.border}. Accent colour ${byName.accent} only for callouts. Keep one idea per
+page, and put the 3D still as a framed image, never as decoration behind text."
+
+**Office deck (.pptx):** "Build slides for EzyMap: white ground, forest-green
+(${val(tokens.color.tokens.find((t) => t.name === "primary"), "light")} light theme)
+headings and actions, gold only for premium callouts. One action per slide, 44px
+minimum hit targets for anything interactive, no clip art."
+
+**Comic panel:** "Draw the EzyMap golden mascot in a single panel. Keep the canonical
+sheet's face, proportions and held EzyMap mark identical; change only pose, camera and
+background. Palette from section 2. Panel layout per the storyboard JSON. No speech
+bubbles with unreadable text; export the text separately."
+
+**Any output:** state the kind, ratio, palette roles, type family and the brand rules
+from section 7. If a generation model cannot guarantee exact hex values, generate and
+then correct colours in post to the nearest token.`;
+
+const md = `# EzyMap design contract (DESIGN.md)
+
+Generated from \`tokens/tokens.json\` by \`scripts/build-design-md.mjs\` (v${pkg.version}).
+Read this before generating any EzyMap UI, image, PDF or office file.
+
+## 1. Visual theme and atmosphere
+
+EzyMap is a trading-signal brand for Telegram: precise, calm, premium. Green is the
+brand's lead colour, gold is the premium accent, near-black is the stage and white is
+the work surface. Depth comes from glass, metal gradients and offset-copy 3D, not from
+noise or heavy shadows. Light theme is the default for documentation and product
+surfaces; dark theme is for hero stages and signal visuals.
+
+## 2. Colours and roles
+
+Default theme: \`${defaultTheme}\`. Light values live under \`[data-theme="light"]\`.
+Full list with both themes: \`tokens/tokens.json\`.
+
+| Token | ${defaultTheme} value | Role |
+|---|---|---|
+${colorRows}
+
+Rules: green leads, gold accents at most ~20% of a view. Losses and declines use gold,
+never red. \`status-stop\` red appears only in the SignalFlag "Stopped" state.
+
+## 3. Typography
+
+Families: ${Object.entries(tokens.type.families).map(([k, v]) => `\`${k}\` ${v}`).join(" · ")}
+
+| Class | Family | Size / line / weight | Use |
+|---|---|---|---|
+${typeRows}
+
+## 4. Components and states
+
+Components live in \`components/react/\`; props are typed in \`components/index.d.ts\`.
+
+| Component | What it is |
+|---|---|
+${componentLines}
+
+States every interactive element must show: hover, focus-visible (2px ring in
+\`--ring\`), pressed, disabled (50% opacity), loading (Skeleton, not a spinner).
+
+## 5. Layout and grid
+
+Spacing scale: ${spacing}
+Breakpoints: ${breakpoints}
+Max content width: 1120–1320px. Section padding: \`--space-20\` vertical on docs pages.
+
+## 6. Elevation and depth
+
+Shadows: ${shadows}
+Gradients: ${gradients}
+Motion tokens: ${motion}
+Rules: animate transform and opacity only; every animation needs a
+\`prefers-reduced-motion: reduce\` fallback; hidden states must be gated behind \`html.js\`.
+Radii: ${radii}
+
+## 7. Do's and Don'ts
+
+Do:
+- Use "EzyMap", one word, capital E and M. Macro Bot is a product, not a brand.
+- Edit \`tokens/tokens.json\` and regenerate; never hand-edit generated files.
+- Use \`data-theme="light"\` for white product surfaces.
+- Pair every animation with a reduced-motion fallback and a static pose that still reads.
+- Keep sample prices and statuses labelled as illustrative.
+
+Don't:
+- Introduce EzyAI, Macro Desk or any second brand. EzyAI files are reference only.
+- Tint or recolour the full-colour logo.
+- Use red for losses, or \`status-stop\` outside SignalFlag.
+- Put two primary Buttons or two animated-edge GlowCards in one view.
+- Promise trading returns in copy.
+
+## 8. Responsive behaviour
+
+Mobile-first. Below \`bp-sm\` (640px): single column, hero type falls to \`.hero-mobile\`
+(32px), stages keep a 4/5-ish ratio and controls stay above the fold. Between
+\`bp-md\` and \`bp-lg\`: two-column grids collapse to one. Never hide content that carries
+meaning; collapse it into details/summary instead.
+
+${guide}
+`;
+
+writeFileSync(join(root, "DESIGN.md"), md);
+console.log(`DESIGN.md: ${tokens.color.tokens.length} colours, ${tokens.type.groups.flatMap((g) => g.styles).length} type styles, ${componentDirs.length} components`);

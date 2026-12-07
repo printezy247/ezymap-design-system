@@ -135,7 +135,7 @@ function callTool(name, args = {}) {
         components: componentNames.length, motionFiles: motionFiles.length,
         manifest: manifest.totals,
         docs: ["docs/index.html (showcase)", "docs/motion.html (motion playground)", "docs/llms-full.txt (full reference)"],
-        install: 'npm install "github:printezy247/ezymap-design-system#v2.4.0"',
+        install: `npm install "github:printezy247/ezymap-design-system#v${tokens.version}"`,
       });
     case "ezymap_tokens": {
       const g = tokenGroups();

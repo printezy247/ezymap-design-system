@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>EzyMap golden mascot · 3D preview</title>
@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/logos/ezymap-3d-favicon.svg">
   <link rel="stylesheet" href="./tokens/tokens.css">
   <style>
-    :root { --ink:#f7fbf8; --muted:#b5c9bc; --line:#355441; --green:#8ade65; --gold:#d0a84c; --dark:#0b150f; }
+    :root { --ink:var(--foreground); --muted:var(--muted-foreground); --line:var(--border); --green:var(--primary); --gold:var(--accent); --dark:var(--background); }
     * { box-sizing:border-box; } html,body { margin:0; min-height:100%; background:var(--dark); color:var(--ink); font-family:var(--font-sans); } body { overflow-x:hidden; }
     .shell { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; background:radial-gradient(circle at 50% 35%,#204631 0,#0b150f 55%); }
     header { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(1rem,4vw,3.5rem); border-bottom:1px solid #35544180; background:#0b150fcc; backdrop-filter:blur(16px); }
