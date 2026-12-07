@@ -137,7 +137,16 @@ function render() {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "job-row" + (j.id === selected ? " is-selected" : "");
-      b.innerHTML = `<span class="mono">${j.id}</span><span>${j.kind}</span><span class="status" data-status="${j.status}">${j.status.replaceAll("_", " ")}</span>`;
+      const idSpan = document.createElement("span");
+      idSpan.className = "mono";
+      idSpan.textContent = j.id;
+      const kindSpan = document.createElement("span");
+      kindSpan.textContent = j.kind;
+      const statusSpan = document.createElement("span");
+      statusSpan.className = "status";
+      statusSpan.dataset.status = j.status;
+      statusSpan.textContent = j.status.replaceAll("_", " ");
+      b.append(idSpan, kindSpan, statusSpan);
       b.onclick = () => {
         selected = j.id;
         render();
@@ -165,7 +174,14 @@ function render() {
       .reverse()
       .map((e) => {
         const li = document.createElement("li");
-        li.innerHTML = `<b>${e.action}</b> ${e.from ? `${e.from} → ${e.to}` : e.to} <span class="mono">${e.at}</span><p>${e.note}</p>`;
+        const action = document.createElement("b");
+        action.textContent = e.action;
+        const at = document.createElement("span");
+        at.className = "mono";
+        at.textContent = e.at;
+        const note = document.createElement("p");
+        note.textContent = e.note;
+        li.append(action, ` ${e.from ? `${e.from} → ${e.to}` : e.to} `, at, note);
         return li;
       })
   );
