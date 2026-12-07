@@ -2,10 +2,9 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>EzyMap golden mascot · 3D preview</title>
-  <meta name="description" content="Interactive 3D golden mascot hero for the EzyMap landing page.">
   <link rel="icon" type="image/svg+xml" href="./assets/logos/ezymap-3d-favicon.svg">
-  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="./tokens/tokens.css">
   <style>
     :root { --ink:var(--foreground); --muted:var(--muted-foreground); --line:var(--border); --green:var(--primary); --gold:var(--accent); --dark:var(--background); }
     * { box-sizing:border-box; } html,body { margin:0; min-height:100%; background:var(--dark); color:var(--ink); font-family:var(--font-sans); } body { overflow-x:hidden; }
@@ -21,10 +20,67 @@
     @media(prefers-reduced-motion:reduce) { button,a.button { transition:none; } .poster--fallback img { animation:none; transform:none; } }
   </style>
   <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<!-- meta:start -->
+<title>Golden mascot 3D preview</title>
+<meta name="description" content="Interactive 3D golden mascot hero for the EzyMap landing page.">
+<link rel="canonical" href="https://printezy247.github.io/ezymap-design-system/preview-mascot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EzyMap design system">
+<meta property="og:title" content="Golden mascot 3D preview">
+<meta property="og:description" content="Interactive 3D golden mascot hero for the EzyMap landing page.">
+<meta property="og:url" content="https://printezy247.github.io/ezymap-design-system/preview-mascot.html">
+<meta property="og:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golden mascot 3D preview">
+<meta name="twitter:description" content="Interactive 3D golden mascot hero for the EzyMap landing page.">
+<meta name="twitter:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#organization",
+   "name": "EzyMap",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "logo": "https://printezy247.github.io/ezymap-design-system/assets/logos/ezymap-3d-appicon.svg",
+   "sameAs": [
+    "https://t.me/ezymap"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#website",
+   "name": "EzyMap design system",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "publisher": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://printezy247.github.io/ezymap-design-system/preview-mascot.html#page",
+   "url": "https://printezy247.github.io/ezymap-design-system/preview-mascot.html",
+   "name": "Golden mascot 3D preview",
+   "description": "Interactive 3D golden mascot hero for the EzyMap landing page.",
+   "isPartOf": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#website"
+   },
+   "about": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
 </head>
 <body><div class="shell">
-  <header><a href="./preview-v3.html"><img src="./assets/logos/ezymap-3d-horizontal-on-dark.svg" alt="EzyMap design system"></a><nav><a href="./docs/showcase.html">Experience preview</a><a href="./docs/mascot-landing-integration.md">Landing handoff note</a><a href="./assets/3d/preview.html">3D asset viewer</a></nav></header>
-  <main><section class="copy"><p class="eyebrow">EzyMap / golden mascot</p><h1>Give the desk a <em>face.</em></h1><p class="lead">A reusable 3D hero for the landing page. The mascot scans the scene, finds the mark, and settles into a calm loop that still reads when the motion is paused.</p><div class="actions"><button id="motion" class="primary" type="button">Pause motion</button><button id="reset" type="button">Reset camera</button><a class="button" href="./docs/showcase.html#products">See product stories ↗</a></div></section><section class="stage" id="stage" aria-label="Interactive 3D golden mascot preview"><div class="grid"></div><div class="poster"><img src="./assets/3d/mascot-poster.webp" alt="Golden mascot poster"></div><div class="stage-label"><span>Scene / 01</span><b>Golden mascot</b></div><div class="stage-status" id="status" role="status">Loading 3D…</div><div class="stage-footer"><span>Drag to orbit · scroll to zoom</span><span>Landing hero candidate</span></div></section></main>
+  <header><a href="./preview-v3.html"><img src="./assets/logos/ezymap-3d-horizontal-on-dark.svg" alt="EzyMap design system" width="1210" height="400"></a><nav><a href="./docs/showcase.html">Experience preview</a><a href="./docs/mascot-landing-integration.md">Landing handoff note</a><a href="./assets/3d/preview.html">3D asset viewer</a></nav></header>
+  <main><section class="copy"><p class="eyebrow">EzyMap / golden mascot</p><h1>Give the desk a <em>face.</em></h1><p class="lead">A reusable 3D hero for the landing page. The mascot scans the scene, finds the mark, and settles into a calm loop that still reads when the motion is paused.</p><div class="actions"><button id="motion" class="primary" type="button">Pause motion</button><button id="reset" type="button">Reset camera</button><a class="button" href="./docs/showcase.html#products">See product stories ↗</a></div></section><section class="stage" id="stage" aria-label="Interactive 3D golden mascot preview"><div class="grid"></div><div class="poster"><img src="./assets/3d/mascot-poster.webp" alt="Golden mascot poster" width="768" height="768"></div><div class="stage-label"><span>Scene / 01</span><b>Golden mascot</b></div><div class="stage-status" id="status" role="status">Loading 3D…</div><div class="stage-footer"><span>Drag to orbit · scroll to zoom</span><span>Landing hero candidate</span></div></section></main>
   <footer><span>EzyMap design system · 3D preview</span><a href="./docs/studio.html">Open motion studio ↗</a></footer>
 </div>
 <script type="module">
