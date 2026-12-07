@@ -8,7 +8,7 @@
 
 <br><br>
 
-<img src="assets/badges-strip.svg" alt="EzyMap design system badges: v2.7.0 · private package · React 18 · Tailwind v4 · 43 colour tokens · 31 components · zero build deps · GitHub Pages">
+<img src="assets/badges-strip.svg" alt="EzyMap design system badges: v2.7.0 · public repo · proprietary licence · React 18 · Tailwind v4 · 43 colour tokens · 31 components · zero build deps · GitHub Pages">
 
 <br><br>
 
@@ -27,7 +27,7 @@
 <br>
 
 > [!IMPORTANT]
-> **Private package, not published to npm.** Install from the private GitHub repo named in `package.json`. The brand name is **EzyMap** — one word, capital E and M — and EzyMap is the only brand; never present EzyAI or Macro Desk as brands. Every price and status in the docs and previews is an illustrative sample, never real market data.
+> **Public repository, proprietary licence — not published to npm.** The repo is public so Pages and review work, but everything in it stays © EzyMap under the LICENSE terms; install from the GitHub repo named in `package.json`. The brand name is **EzyMap** — one word, capital E and M — and EzyMap is the only brand; never present EzyAI or Macro Desk as brands. Every price and status in the docs and previews is an illustrative sample, never real market data.
 
 <img src="assets/divider-flow.svg" alt="" width="100%">
 
@@ -306,7 +306,7 @@ A design system is a safety system: it exists so nobody ships a page that breaks
 
 ### 📜 Rights — fails-closed
 
-- **Private package, `UNLICENSED`.** Not published to npm; all rights reserved. Install only via the private GitHub repo (`github:printezy247/ezymap-design-system#v2.7.0`).
+- **Proprietary package, `UNLICENSED`.** The repository is public (Pages hosting and review), but the package is not published to npm; all rights reserved under `LICENSE`. Install via the GitHub tag (`github:printezy247/ezymap-design-system#v2.7.0`).
 - **Fails closed.** If a token or asset is missing, the build scripts error loudly rather than emitting a partial system. If JS is off, content stays visible (`html.js` gating). If motion is reduced, animations stop at their static poses.
 - **One source of truth.** `tokens/tokens.json` is the only file you edit for tokens; `scripts/build-assets.mjs` is the only place hand-tuned SVGs are edited. The MCP `ezymap_rules` tool returns the hard rules so agents cannot silently drift.
 
@@ -366,7 +366,7 @@ gantt
 ## 🚀 Quickstart
 
 ```bash
-# install from the private repo, pinned to the v2.7.0 tag
+# install from GitHub, pinned to the v2.7.0 tag
 npm install "github:printezy247/ezymap-design-system#v2.7.0"
 
 # 1 · tokens → CSS variables, TypeScript, Tailwind preset, palette.svg
@@ -516,7 +516,7 @@ ezymap-design-system/
 
 <sub>Tokens · React · Tailwind v4 · vanilla bundle · motion · 3D assets · llms.txt + MCP</sub>
 
-<sub>**Private package — not published to npm.** Sample data is illustrative, never real market data. EzyMap is the only brand.</sub>
+<sub>**Public repo, proprietary licence — not published to npm.** Sample data is illustrative, never real market data. EzyMap is the only brand.</sub>
 
 <sub>UNLICENSED · © EzyMap · [Changelog](CHANGELOG.md)</sub>
 

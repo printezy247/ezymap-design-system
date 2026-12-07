@@ -37,7 +37,7 @@ const designMd = existsSync(join(root, "DESIGN.md"))
 
 const full = `# EzyMap design system — full reference (v${version})
 
-Private system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
+Public repository, proprietary licence (see LICENSE) — the system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
 Palette: green ${byName.primary} leads, gold ${byName.accent} is the premium accent,
 ground ${byName.background}, type ${byName.foreground}. Losses use gold, never red.
 
@@ -131,10 +131,10 @@ ${pageLines}
 
 const short = `# EzyMap design system
 
-Private design system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
+Design system for EzyMap (trading signals on Telegram), in a public repository under a proprietary licence — see LICENSE. EzyMap is the only brand.
 Green (${byName.primary}) and gold (${byName.accent}) on ${byName.background}. Version ${version}.
 
-Repo: https://github.com/printezy247/ezymap-design-system (private; install via \`github:printezy247/ezymap-design-system#v${version}\`)
+Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary licence; install via \`github:printezy247/ezymap-design-system#v${version}\`)
 
 ## Files agents should read first
 

@@ -72,7 +72,7 @@ def hero(dark):
     '''
 
     sub = "Tokens · React components · brand assets for the EzyMap trading desk"
-    tag = "v2.7.0 · private package · zero build deps · GitHub Pages"
+    tag = "v2.7.0 · public repo · proprietary licence · zero build deps · GitHub Pages"
 
     return svg(1200, 420, "EzyMap design system — tokens, React components and brand assets for the EzyMap trading desk", f'''
 <rect width="1200" height="420" fill="{bg}"/>
@@ -99,9 +99,9 @@ def hero(dark):
 # ---------------------------------------------------------------- badges strip
 def badges_strip():
     badges = [
-        ("v2.7.0", PRIMARY), ("private package", ACCENT), ("React 18", PRIMARY),
-        ("Tailwind v4", ACCENT), ("43 colour tokens", PRIMARY), ("31 components", ACCENT),
-        ("zero build deps", PRIMARY), ("GitHub Pages", ACCENT),
+        ("v2.7.0", PRIMARY), ("public repo", ACCENT), ("proprietary licence", PRIMARY),
+        ("React 18", ACCENT), ("Tailwind v4", PRIMARY), ("43 colour tokens", ACCENT),
+        ("31 components", PRIMARY), ("zero build deps", ACCENT), ("GitHub Pages", PRIMARY),
     ]
     x = 0
     parts = []
@@ -111,7 +111,7 @@ def badges_strip():
         parts.append(f'<text x="{x + w/2}" y="33" font-family="{FONT}" font-size="15" font-weight="bold" fill="{color}" text-anchor="middle">{esc(label)}</text>')
         x += w + 14
     total = x - 14
-    return svg(total, 56, "EzyMap design system badges: v2.7.0, private package, React 18, Tailwind v4, 43 colour tokens, 31 components, zero build deps, GitHub Pages",
+    return svg(total, 56, "EzyMap design system badges: v2.7.0, public repo, proprietary licence, React 18, Tailwind v4, 43 colour tokens, 31 components, zero build deps, GitHub Pages",
                f'<rect width="{total}" height="56" fill="none"/>\n' + "\n".join(parts))
 
 # ---------------------------------------------------------------- stack ticker

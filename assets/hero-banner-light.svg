@@ -18,7 +18,7 @@
 <text x="82" y="196" font-family="Verdana, sans-serif" font-size="22" fill="#0f7a4a" letter-spacing="2">DESIGN SYSTEM</text>
 <text x="80" y="244" font-family="Verdana, sans-serif" font-size="20" fill="#3b4540">Tokens · React components · brand assets for the EzyMap trading desk</text>
 <rect x="80" y="272" width="420" height="2" fill="#c9a13a" opacity="0.6"/>
-<text x="80" y="316" font-family="Consolas, monospace" font-size="14" fill="#59645e">v2.7.0 · private package · zero build deps · GitHub Pages</text>
+<text x="80" y="316" font-family="Consolas, monospace" font-size="14" fill="#59645e">v2.7.0 · public repo · proprietary licence · zero build deps · GitHub Pages</text>
 
     <polygon points="760,120 820,160 760,200 700,160" fill="#0f7a4a" opacity="0.9"/>
     <polygon points="760,200 820,160 860,210 760,252 660,210 700,160" fill="#c9a13a" opacity="0.85"/>

@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1157.2000000000003" height="56" viewBox="0 0 1157.2000000000003 56" role="img" >
-<title>EzyMap design system badges: v2.7.0, private package, React 18, Tailwind v4, 43 colour tokens, 31 components, zero build deps, GitHub Pages</title>
-<rect width="1157.2000000000003" height="56" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1328.1999999999998" height="56" viewBox="0 0 1328.1999999999998 56" role="img" >
+<title>EzyMap design system badges: v2.7.0, public repo, proprietary licence, React 18, Tailwind v4, 43 colour tokens, 31 components, zero build deps, GitHub Pages</title>
+<rect width="1328.1999999999998" height="56" fill="none"/>
 <rect x="0" y="8" width="83.19999999999999" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
 <text x="41.599999999999994" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">v2.7.0</text>
-<rect x="97.19999999999999" y="8" width="157.0" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
-<text x="175.7" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">private package</text>
-<rect x="268.2" y="8" width="99.6" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
-<text x="318.0" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">React 18</text>
-<rect x="381.79999999999995" y="8" width="124.19999999999999" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
-<text x="443.9" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">Tailwind v4</text>
-<rect x="520.0" y="8" width="165.2" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
-<text x="602.6" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">43 colour tokens</text>
-<rect x="699.2" y="8" width="140.6" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
-<text x="769.5" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">31 components</text>
-<rect x="853.8000000000001" y="8" width="157.0" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
-<text x="932.3000000000001" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">zero build deps</text>
-<rect x="1024.8000000000002" y="8" width="132.39999999999998" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
-<text x="1091.0000000000002" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">GitHub Pages</text>
+<rect x="97.19999999999999" y="8" width="124.19999999999999" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
+<text x="159.29999999999998" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">public repo</text>
+<rect x="235.39999999999998" y="8" width="189.79999999999998" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
+<text x="330.29999999999995" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">proprietary licence</text>
+<rect x="439.19999999999993" y="8" width="99.6" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
+<text x="488.99999999999994" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">React 18</text>
+<rect x="552.8" y="8" width="124.19999999999999" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
+<text x="614.9" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">Tailwind v4</text>
+<rect x="691.0" y="8" width="165.2" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
+<text x="773.6" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">43 colour tokens</text>
+<rect x="870.2" y="8" width="140.6" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
+<text x="940.5" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">31 components</text>
+<rect x="1024.8" y="8" width="157.0" height="40" rx="20" fill="#141817" stroke="#c9a13a" stroke-width="1.5"/>
+<text x="1103.3" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#c9a13a" text-anchor="middle">zero build deps</text>
+<rect x="1195.8" y="8" width="132.39999999999998" height="40" rx="20" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
+<text x="1262.0" y="33" font-family="Verdana, sans-serif" font-size="15" font-weight="bold" fill="#2fbf71" text-anchor="middle">GitHub Pages</text>
 </svg>

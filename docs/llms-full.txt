@@ -1,6 +1,6 @@
 # EzyMap design system — full reference (v2.7.0)
 
-Private system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
+Public repository, proprietary licence (see LICENSE) — the system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
 Palette: green #2fbf71 leads, gold #c9a13a is the premium accent,
 ground #0a0c0b, type #f2f4f2. Losses use gold, never red.
 

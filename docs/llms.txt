@@ -1,9 +1,9 @@
 # EzyMap design system
 
-Private design system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
+Design system for EzyMap (trading signals on Telegram), in a public repository under a proprietary licence — see LICENSE. EzyMap is the only brand.
 Green (#2fbf71) and gold (#c9a13a) on #0a0c0b. Version 2.7.0.
 
-Repo: https://github.com/printezy247/ezymap-design-system (private; install via `github:printezy247/ezymap-design-system#v2.7.0`)
+Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary licence; install via `github:printezy247/ezymap-design-system#v2.7.0`)
 
 ## Files agents should read first
 

@@ -1,6 +1,35 @@
-All rights reserved — EzyMap. Proprietary.
+EzyMap design system — proprietary licence
+Copyright (c) 2026 EzyMap. All rights reserved.
 
-This repository and everything in it (design tokens, components, logos, images
-and documentation) is confidential and proprietary to EzyMap. No licence is
-granted to copy, modify, distribute or use any part of it without written
-permission from EzyMap.
+This repository is public so that the EzyMap design system docs (GitHub Pages)
+and its source can be reviewed. Public visibility grants no rights beyond the
+licence below.
+
+1. Licence granted
+   EzyMap grants anyone who installs or clones this package a limited,
+   non-exclusive, non-transferable licence to use, copy and modify it solely
+   to build and run EzyMap products, pages and integrations (for example:
+   EzyMap landing pages, the trading desk, Telegram bot UI, ebooks and decks).
+
+2. Restrictions
+   Except with EzyMap's written permission, you may not:
+   - redistribute, rebrand or publish this package, its tokens, components,
+     logos or documentation as your own design system or UI library;
+   - sublicense, sell or lease any part of it;
+   - remove or alter copyright, licence or brand notices;
+   - present EzyAI or Macro Desk, or any second brand, as a separate brand.
+
+3. No warranty
+   This software is provided "as is", without warranty of any kind, express or
+   implied, including but not limited to the warranties of merchantability,
+   fitness for a particular purpose and non-infringement. In no event shall
+   EzyMap be liable for any claim, damages or other liability arising from,
+   out of or in connection with the software or its use.
+
+4. Trademarks
+   EzyMap, the EzyMap marks and the product glyphs remain the property of
+   EzyMap. This licence does not grant trademark rights.
+
+5. Contributions
+   By submitting a contribution (pull request) you agree to grant EzyMap the
+   rights to use it as part of this repository under the terms above.
