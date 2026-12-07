@@ -56,6 +56,12 @@
       "description": "Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest."
     },
     {
+      "file": "docs/design-kit.html",
+      "url": "/docs/design-kit.html",
+      "title": "Design kit · EzyMap",
+      "description": "The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts."
+    },
+    {
       "file": "docs/handoff.html",
       "url": "/docs/handoff.html",
       "title": "Agent handoff · EzyMap",

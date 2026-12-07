@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const steps = [
   ["tokens", "build-tokens.mjs"],
+  ["tokens studio export", "export-tokens-studio.mjs"],
   ["design contract", "build-design-md.mjs"],
   ["meta + static tokens", "build-meta.mjs"],
   ["llms docs", "build-llms.mjs"],

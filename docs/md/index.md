@@ -8,7 +8,7 @@ Landing experience preview → (showcase.html)Golden mascot 3D preview → (../p
 
  ![EzyMap]
 
- What's new (#whats-new)Colour (#colour)Type (#type)Spacing (#spacing)Radii (#radii)Shadows (#shadows)Components (#components)Motion (#motion)Depth (#depth)Motion studio (studio.html)Products (#products)Logos (#logos)Accessibility (#accessibility)Glossary (glossary.html)Handoff (handoff.html)
+ What's new (#whats-new)Colour (#colour)Type (#type)Spacing (#spacing)Radii (#radii)Shadows (#shadows)Components (#components)Motion (#motion)Depth (#depth)Motion studio (studio.html)Products (#products)Logos (#logos)Accessibility (#accessibility)Design kit (design-kit.html)Glossary (glossary.html)Handoff (handoff.html)
 
  Design system · v2.7.0
 

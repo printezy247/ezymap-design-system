@@ -34,6 +34,7 @@
   ],
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
+    "build:studio": "node scripts/export-tokens-studio.mjs",
     "docs": "node scripts/build-tokens.mjs && npx --yes serve .",
     "build:assets": "node scripts/build-assets.mjs",
     "manifest": "node scripts/manifest.mjs",
@@ -45,7 +46,7 @@
     "validate:deck": "node scripts/validate-deck.mjs",
     "validate:handoff": "node scripts/validate-handoff.mjs handoff/sample-job.json",
     "check:version": "node scripts/check-version.mjs",
-    "build": "node scripts/build-tokens.mjs && node scripts/build-assets.mjs && node scripts/build-design-md.mjs && node scripts/build-meta.mjs && node scripts/build-llms.mjs && node scripts/build-site.mjs",
+    "build": "node scripts/build-tokens.mjs && node scripts/export-tokens-studio.mjs && node scripts/build-assets.mjs && node scripts/build-design-md.mjs && node scripts/build-meta.mjs && node scripts/build-llms.mjs && node scripts/build-site.mjs",
     "verify": "node scripts/verify.mjs",
     "pdf": "node scripts/render-pdf.mjs decks/brand-sheet.html",
     "handoff": "node scripts/handoff-run.mjs"
