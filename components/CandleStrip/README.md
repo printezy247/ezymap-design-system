@@ -15,3 +15,5 @@ A mini candlestick chart. Up candles are `market-up` green, down candles `market
 - **Consumer supplies:** `candles` as `{ open, high, low, close }`.
 - **Don't** use it for analysis. It has no axes, volume or tooltip.
 - Candles with a non-finite value are skipped. The rise-in is off under `prefers-reduced-motion`.
+
+**Live demo:** [docs/index.html#comp-CandleStrip](../../docs/index.html#comp-CandleStrip)

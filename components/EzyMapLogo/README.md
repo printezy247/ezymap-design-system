@@ -16,3 +16,5 @@ The EzyMap gem mark: a faceted diamond (green crown, gold base) carrying a gold 
 - **Consumer supplies:** `title` for an accessible name; omit it when the word EzyMap is already beside the mark.
 - **Don't** recolour it, place it on busy photography, or use `animated` more than once per view.
 - **Static files:** matching SVGs live in `assets/logos/` (`ezymap-3d-mark.svg`, `ezymap-mark-animated.svg`, `ezymap-mark-line.svg`, lockups and app icons).
+
+**Live demo:** [docs/index.html#comp-EzyMapLogo](../../docs/index.html#comp-EzyMapLogo)

@@ -15,3 +15,5 @@ A hairline frame with gold corner brackets and mono labels notched into its edge
 - **Consumer supplies:** children, an optional `label` notched into the top edge (`eyebrow` style in `accent`) and an optional `meta` notched into the bottom (`muted-foreground`). The notches paint `background` behind the text, so place the frame directly on `background`.
 - **Tokens:** border in `frame-line`, corner brackets in `accent`, radius `radius-2xl`.
 - **Don't** nest frames, put one inside a Card, or frame decorative content.
+
+**Live demo:** [docs/index.html#comp-HudFrame](../../docs/index.html#comp-HudFrame)

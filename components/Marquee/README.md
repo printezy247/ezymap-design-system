@@ -17,3 +17,5 @@ Vanilla: load React 18 UMD, then `components/bundle.js`; use `window.EzyMap.Marq
 - Style the items yourself — the strip is unstyled chrome. Space them with `gap` on a wrapper or `margin` on each child.
 - Pauses on hover and keyboard focus; under `prefers-reduced-motion` the track does not animate and the strip becomes scrollable.
 - For live prices prefer `PriceTicker`, which adds symbol/value/delta styling.
+
+**Live demo:** [docs/index.html#comp-Marquee](../../docs/index.html#comp-Marquee)

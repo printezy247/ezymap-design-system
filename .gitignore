@@ -5,3 +5,4 @@ dist
 _site/
 .venvs/
 assets/generated/
+.openchamber/

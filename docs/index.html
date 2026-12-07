@@ -72,6 +72,25 @@
   @media (max-width: 640px) { h2 { font-size: 26px; } .type-row { grid-template-columns: 1fr; gap: 4px; } .space-row { grid-template-columns: 110px 56px 1fr; } nav { display: none; } }
   @media(max-width:640px){header.top nav{display:flex;max-width:100%;overflow:auto}nav a{white-space:nowrap;padding-block:12px}.intro{padding-top:40px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* live playground: one anchored card per component */
+  .comp h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .comp h3 .comp-src { font: 600 12px var(--font-mono); letter-spacing: .04em; color: var(--primary); text-decoration: none; white-space: nowrap; }
+  .comp h3 .comp-src:hover, .comp h3 .comp-src:focus-visible { text-decoration: underline; }
+  .comp { scroll-margin-top: 16px; }
+  .comp .note a.comp-anchor { color: var(--muted-foreground); text-decoration: none; margin-left: 6px; }
+  .comp .note a.comp-anchor:hover, .comp .note a.comp-anchor:focus-visible { color: var(--primary); }
+  .comp .snippet { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .comp .snippet code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; color: var(--body-text); }
+  .ctl-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; align-items: center; }
+  .ctl { display: flex; align-items: center; gap: 8px; }
+  .ctl-label { font: 600 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); white-space: nowrap; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .ctl-btn { font: 600 12px var(--font-mono); padding: 4px 11px; border: 1px solid var(--border); background: var(--surface); color: var(--body-text); cursor: pointer; border-radius: 999px; }
+  .seg .ctl-btn { border: 0; border-radius: 0; border-right: 1px solid var(--border); }
+  .seg .ctl-btn:last-child { border-right: 0; }
+  .ctl-btn[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .ctl input[type="range"] { accent-color: var(--primary); width: 120px; }
+  .ctl-btn:focus-visible, .ctl input[type="range"]:focus-visible, .comp-src:focus-visible, .comp-anchor:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 </style>
 <!-- meta:start -->
 <title>EzyMap design system</title>
@@ -192,7 +211,7 @@
   <section class="block" id="radii"><p class="eyebrow" style="color:var(--primary);margin:0">Foundations</p><h2>Radii</h2><div class="grid radii" id="radius"><!-- token:radius:start --><div class="rad"><i style="border-radius:var(--radius-sm)"></i><span class="mono">radius-sm · 4px</span></div><div class="rad"><i style="border-radius:var(--radius-md)"></i><span class="mono">radius-md · 6px</span></div><div class="rad"><i style="border-radius:var(--radius-lg)"></i><span class="mono">radius-lg · 8px</span></div><div class="rad"><i style="border-radius:var(--radius-button-lg)"></i><span class="mono">radius-button-lg · 10px</span></div><div class="rad"><i style="border-radius:var(--radius-xl)"></i><span class="mono">radius-xl · 16px</span></div><div class="rad"><i style="border-radius:var(--radius-2xl)"></i><span class="mono">radius-2xl · 20px</span></div><div class="rad"><i style="border-radius:var(--radius-3xl)"></i><span class="mono">radius-3xl · 24px</span></div><div class="rad"><i style="border-radius:var(--radius-full)"></i><span class="mono">radius-full · 9999px</span></div><!-- token:radius:end --></div></section>
   <section class="block" id="shadows"><p class="eyebrow" style="color:var(--primary);margin:0">Foundations</p><h2>Shadows and gradients</h2><div class="grid shadows" id="shadow"><!-- token:shadow:start --><div class="sh"><i style="box-shadow:var(--shadow-gold)"></i><span class="mono">shadow-gold</span></div><div class="sh"><i style="box-shadow:var(--shadow-green)"></i><span class="mono">shadow-green</span></div><div class="sh"><i style="box-shadow:var(--shadow-elevated)"></i><span class="mono">shadow-elevated</span></div><div class="sh"><i style="box-shadow:var(--shadow-glass)"></i><span class="mono">shadow-glass</span></div><div class="sh"><i style="box-shadow:var(--shadow-button-primary)"></i><span class="mono">shadow-button-primary</span></div><div class="sh"><i style="box-shadow:var(--shadow-card-hover)"></i><span class="mono">shadow-card-hover</span></div><div class="sh"><i style="box-shadow:var(--shadow-book)"></i><span class="mono">shadow-book</span></div><div class="sh"><i style="box-shadow:var(--shadow-holo)"></i><span class="mono">shadow-holo</span></div><!-- token:shadow:end --></div><h3>Gradients</h3><div class="grid grads" id="gradient"><!-- token:gradient:start --><div class="gr"><i style="background:var(--gradient-hero)"></i><span class="mono">gradient-hero</span></div><div class="gr"><i style="background:var(--gradient-metal)"></i><span class="mono">gradient-metal</span></div><div class="gr"><i style="background:var(--gradient-gold)"></i><span class="mono">gradient-gold</span></div><div class="gr"><i style="background:var(--gradient-green)"></i><span class="mono">gradient-green</span></div><div class="gr"><i style="background:var(--gradient-brand)"></i><span class="mono">gradient-brand</span></div><div class="gr"><i style="background:var(--gradient-hero-pill)"></i><span class="mono">gradient-hero-pill</span></div><div class="gr"><i style="background:var(--gradient-holo-glow)"></i><span class="mono">gradient-holo-glow</span></div><!-- token:gradient:end --></div></section>
 
-  <section class="block" id="components"><p class="eyebrow" style="color:var(--primary);margin:0">Components</p><h2>Components</h2><div id="root"></div></section>
+  <section class="block" id="components"><p class="eyebrow" style="color:var(--primary);margin:0">Components</p><h2>Components</h2><p class="lede" style="font-size:16px">All 31 components live, with controls for their props and a copy-paste install snippet each — this is the component registry. Every card links to its README in the repository.</p><div id="root"></div></section>
 
   <section class="block" id="motion"><p class="eyebrow" style="color:var(--primary);margin:0">Components</p><h2>Motion utilities</h2><p class="lede">From <code>assets/motion/ezymap-motion.css</code>, <code>ezymap-motion-3d.css</code>, <code>ezymap-motion-scroll.css</code>, <code>ezymap-motion-text.css</code>, <code>ezymap-motion-hero.css</code> and <code>ezymap-motion-product.css</code>. See the <a href="motion.html">motion playground</a> for live utilities and the <a href="studio.html">motion studio</a> for reusable scenes.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
     <div class="sw"><div class="chip" style="display:flex;align-items:center;justify-content:center;height:120px"><img src="../assets/logos/ezymap-mark-animated.svg" alt="Animated EzyMap mark" style="height:88px;width:auto" width="512" height="512"></div><div class="meta"><b>ezm-mark-animated</b><code>assets/logos/ezymap-mark-animated.svg</code><p>Float + orbit comet, once per view.</p></div></div>
@@ -396,73 +415,485 @@
     return;
   }
   var E = window.EzyMap, h = React.createElement;
-  function Comp(name, note, node) {
-    return h("div", { className: "comp", key: name },
-      h("h3", null, name),
-      h("div", { className: "stage" }, node),
-      h("p", { className: "note" }, note));
-  }
   var up = h("svg", { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, h("path", { d: "M3 17l6-6 4 4 8-8" }), h("path", { d: "M14 7h7v7" }));
+
+  // ---- live playground: one anchored card per component, prop controls,
+  // a copy-paste install snippet and a link to the component README ----
+  var REPO = "https://github.com/printezy247/ezymap-design-system/blob/main/components/";
+
+  function CopyBtn(props) {
+    var st = React.useState("Copy"), label = st[0], setLabel = st[1];
+    return h("button", {
+      type: "button", className: "ctl-btn",
+      onClick: function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(props.text).then(function () {
+          setLabel("Copied");
+          setTimeout(function () { setLabel("Copy"); }, 1200);
+        });
+      }
+    }, label);
+  }
+
+  function DemoCard(props) {
+    var cfg = props.cfg;
+    var st = React.useState(cfg.initial || {});
+    var state = st[0], setState = st[1];
+    function set(k, v) {
+      setState(function (s) {
+        var n = {};
+        for (var key in s) if (Object.prototype.hasOwnProperty.call(s, key)) n[key] = s[key];
+        n[k] = v;
+        return n;
+      });
+    }
+    var controls = (cfg.controls || []).map(function (c, i) {
+      if (c.kind === "select") {
+        return h("div", { key: i, className: "ctl" },
+          h("span", { className: "ctl-label" }, c.label),
+          h("div", { className: "seg" }, c.options.map(function (o) {
+            var val = typeof o === "object" ? o.value : o;
+            var lab = typeof o === "object" ? o.label : o;
+            return h("button", {
+              key: String(val), type: "button", className: "ctl-btn",
+              "aria-pressed": state[c.prop] === val ? "true" : "false",
+              onClick: function () { set(c.prop, val); }
+            }, lab);
+          })));
+      }
+      if (c.kind === "toggle") {
+        return h("div", { key: i, className: "ctl" },
+          h("span", { className: "ctl-label" }, c.label),
+          h("button", {
+            type: "button", className: "ctl-btn",
+            "aria-pressed": state[c.prop] ? "true" : "false",
+            onClick: function () { set(c.prop, !state[c.prop]); }
+          }, state[c.prop] ? "on" : "off"));
+      }
+      if (c.kind === "range") {
+        return h("div", { key: i, className: "ctl" },
+          h("span", { className: "ctl-label" }, c.label + " " + state[c.prop]),
+          h("input", {
+            type: "range", min: c.min, max: c.max, step: c.step || 1,
+            value: state[c.prop], "aria-label": c.label,
+            onChange: function (e) { set(c.prop, Number(e.target.value)); }
+          }));
+      }
+      if (c.kind === "action") {
+        return h("div", { key: i, className: "ctl" },
+          h("button", {
+            type: "button", className: "ctl-btn",
+            onClick: function () { c.run(state, set); }
+          }, c.label));
+      }
+      return null;
+    });
+    var snippet = 'import { ' + cfg.name + ' } from "@ezymap/design-system/react";';
+    return h("div", { className: "comp", id: "comp-" + cfg.name, key: cfg.name },
+      h("h3", null, cfg.name, h("a", { className: "comp-src", href: REPO + cfg.name + "/README.md" }, "README →")),
+      h("div", { className: "stage" }, cfg.render(state)),
+      controls.length ? h("div", { className: "ctl-row" }, controls) : null,
+      h("div", { className: "snippet" }, h("code", null, snippet), h(CopyBtn, { text: snippet })),
+      h("p", { className: "note" }, cfg.note + " · ",
+        h("a", { className: "comp-anchor", href: "#comp-" + cfg.name }, "permalink")));
+  }
+
+  function demo(cfg) { return h(DemoCard, { key: cfg.name, cfg: cfg }); }
+
+  // ---- sample data (illustrative, never real market data) ----
+  var sparkVals = [42, 44, 43, 46, 49, 47, 50, 53, 51, 55, 58, 56, 59, 62, 60, 64, 63, 66, 68, 67, 70];
+  var candles = (function () {
+    var a = [], v = 100, seed = 7;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    for (var i = 0; i < 40; i++) {
+      var o = v; v = v + (rnd() - 0.45) * 6;
+      var c = v;
+      a.push({ open: o, high: Math.max(o, c) + rnd() * 3, low: Math.min(o, c) - rnd() * 3, close: c });
+    }
+    return a;
+  })();
+  var book = (function () {
+    var bids = [], asks = [], p = 2395;
+    for (var i = 0; i < 8; i++) {
+      bids.push({ price: p - 0.4 * (i + 1), size: 3 + ((i * 7) % 5) });
+      asks.push({ price: p + 0.4 * (i + 1), size: 4 + ((i * 5) % 6) });
+    }
+    return { bids: bids, asks: asks };
+  })();
+  var heat = [
+    { label: "XAUUSD", change: 0.53 }, { label: "EURUSD", change: -0.19 },
+    { label: "BTCUSD", change: 1.84 }, { label: "GBPUSD", change: 0.07 },
+    { label: "USDJPY", change: -0.42 }, { label: "ETHUSD", change: 2.31 },
+    { label: "Silver", change: -0.88 }, { label: "Oil", change: 0.26 }
+  ];
+  var deckItems = [
+    { title: "Free channel", subtitle: "Live reads on Telegram" },
+    { title: "EzyMapPro", subtitle: "Full mapping breakdowns" },
+    { title: "Ebooks", subtitle: "Method, written down" },
+    { title: "Macro Bot", subtitle: "Fundamentals, automated" },
+    { title: "Calculators", subtitle: "Position sizing, fast" }
+  ];
+  var trades = {
+    buy: { entry: 2394.5, stopLoss: 2388.0, targets: [2401, 2408, 2415] },
+    sell: { entry: 2402.0, stopLoss: 2408.0, targets: [2396, 2390, 2384] }
+  };
+
   var items = [
-    Comp("Button", "primary, outline and ghost in sm, md and lg.", h("div", null,
-      h("div", { className: "ezm-row" }, h(E.Button, { size: "lg" }, "Join Free Channel"), h(E.Button, { variant: "outline", size: "lg" }, "See packages"), h(E.Button, { variant: "ghost", size: "lg" }, "Ask Sarah")),
-      h("div", { className: "ezm-row" }, h(E.Button, { size: "sm" }, "Small"), h(E.Button, null, "Medium"), h(E.Button, { variant: "outline", disabled: true }, "Disabled")))),
-    Comp("Card", "White panel with a quiet outline. Use holo for a featured panel.", h("div", { className: "ezm-row", style: { alignItems: "stretch" } },
-      h(E.Card, { eyebrow: "Inside the desk", title: "Full transparency" }, h("p", { className: "ezm-card__body" }, "Entry, stop and targets, posted live.")),
-      h(E.Card, { lift: true, eyebrow: "Lift", title: "Hover me" }, h("p", { className: "ezm-card__body" }, "The border strengthens on hover.")),
-      h(E.Card, { holo: true, eyebrow: "Holo", title: "Key panel" }, h("p", { className: "ezm-card__body" }, "One per view.")))),
-    Comp("HeroPill", "Hero badge or live stat.", h("div", { className: "ezm-row" }, h(E.HeroPill, { icon: up, value: "12,400" }, "members"), h(E.HeroPill, null, "Live format"))),
-    Comp("SignalFlag", "Running pulses, waiting blinks, closed states hold still.", h("div", { className: "ezm-row" },
-      ["pending", "running", "tp", "be", "sl", "cancelled"].map(function (s) { return h(E.SignalFlag, { key: s, status: s }); }))),
-    Comp("EzyMapLogo", "The EzyMap gem. Static, animated, and with wordmark.", h("div", { className: "ezm-row" },
-      h(E.EzyMapLogo, { style: { width: 72, height: 72 }, title: "EzyMap" }),
-      h(E.EzyMapLogo, { style: { width: 120, height: 120 }, animated: true, title: "EzyMap" }),
-      h(E.EzyMapLogo, { style: { width: 96, height: 96 }, withWordmark: true, title: "EzyMap" }))),
-    Comp("PriceTicker", "Scrolling live prices; pauses on hover, scrolls under reduced motion.", h(E.PriceTicker, {
-      items: [
-        { symbol: "XAUUSD", value: "2,395.120", delta: "+12.35 (+0.53%)", tone: "up" },
-        { symbol: "EURUSD", value: "1.0842", delta: "-0.0021 (-0.19%)", tone: "down" },
-        { symbol: "BTCUSD", value: "97,420", delta: "+1.8%", tone: "up" },
-        { symbol: "GBPUSD", value: "1.2711", delta: "+0.04%", tone: "up" }
-      ]
-    })),
-    Comp("HudFrame", "Hairline frame with gold corner brackets.", h("div", { style: { padding: "12px 0" } },
-      h(E.HudFrame, { label: "Jack's plan", meta: "XAUUSD · H1" }, h("p", { style: { margin: 0, color: "var(--body-text)" } }, "Hold > S1: look for continuation. Break and reclaim R1: watch R2.")))),
-    Comp("StatTile", "Mono data readout.", h("div", { className: "ezm-row" },
-      h(E.StatTile, { label: "XAUUSD", value: "2,395.120", tone: "up", delta: "+12.35 (+0.53%)" }),
-      h(E.StatTile, { label: "EURUSD", value: "1.0842", tone: "down", delta: "-0.0021 (-0.19%)" }),
-      h(E.StatTile, { label: "Sample signal", value: "1:3.2" }))),
-    Comp("GridFloor", "Perspective grid with a soft green glow behind the hero object.", h(E.GridFloor, { height: 280 },
-      h("img", { src: "../assets/logos/ezymap-3d-mark.svg", alt: "EzyMap mark", style: { height: 160, width: "auto" } }))),
-    Comp("Tilt", "Pointer-tracked 3D tilt with a cursor glare. Wrap any card or tile; honours prefers-reduced-motion.", h("div", { style: { maxWidth: 320 } },
-      h(E.Tilt, { max: 12 },
-        h(E.Card, { holo: true, eyebrow: "Tilt me", title: "3D hover" },
-          h("p", { className: "ezm-card__body" }, "Move the pointer across this card."))))),
-    Comp("Reveal", "Fades and rises into view on scroll — the JS fallback where animation-timeline is missing. Scroll to see it; honours prefers-reduced-motion.",
-      h("div", { style: { minHeight: 60 } },
-        h(E.Reveal, { delay: 80 },
-          h(E.Card, { eyebrow: "Scroll down", title: "This card revealed itself" },
-            h("p", { className: "ezm-card__body" }, "IntersectionObserver added .is-inview when the card entered the viewport."))))),
-    Comp("ProductIcon", "Ready-product tile with variant support: default, animated, extrude, glass. Pass basePath to where assets/products is served.", h("div", { className: "ezm-row", style: { alignItems: "center" } },
-      h(E.ProductIcon, { product: "channel", variant: "animated", basePath: "../assets/products", style: { width: 64, height: 64 } }),
-      h(E.ProductIcon, { product: "macro-bot", variant: "extrude", basePath: "../assets/products", style: { width: 64, height: 64 } }),
-      h(E.ProductIcon, { product: "pro", variant: "glass", basePath: "../assets/products", style: { width: 64, height: 64 } }),
-      h(E.ProductIcon, { product: "ticker", basePath: "../assets/products", style: { width: 64, height: 64 } }))),
-    Comp("LiveBadge", "Live status pill: green dot, optional expanding ping ring. Use only for genuinely live states.", h("div", { className: "ezm-row", style: { alignItems: "center" } },
-      h(E.LiveBadge, null, "Prices live"),
-      h(E.LiveBadge, { ping: false }, "Bot online"))),
-    Comp("Marquee", "Seamless scroll strip; duplicates children internally. direction, duration (s) and pauseOnHover props.", h(E.Marquee, { duration: 18, label: "Products", style: { borderBlock: "1px solid var(--border)", padding: "12px 0" } },
-      h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "EzyMap Algo"),
-      h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "EzyMapPro"),
-      h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "Macro Bot"),
-      h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "Ebooks"))),
-    Comp("Skeleton", "Shimmer loading placeholder — one block or stacked lines. Keep the footprint of the content it replaces.", h("div", { style: { maxWidth: 320 } },
-      h("div", { className: "ezm-row", style: { alignItems: "center" } },
-        h(E.Skeleton, { width: 48, height: 48, style: { borderRadius: 12 } }),
-        h("div", { style: { flex: 1 } }, h(E.Skeleton, { width: "70%", height: 14 }), h("div", { style: { height: 8 } }), h(E.Skeleton, { lines: 2, width: "90%" }))))),
-    Comp("GlowCard", "The premium surface: brushed-metal card with a breathing glow or rotating border beam. One per view.", h("div", { className: "ezm-row", style: { alignItems: "stretch" } },
-      h(E.GlowCard, { eyebrow: "Live desk", title: "Glow", style: { flex: 1 } }, h("p", { className: "ezm-card__body" }, "Breathing green/gold edge for live content.")),
-      h(E.GlowCard, { variant: "beam", eyebrow: "Hero", title: "Beam", style: { flex: 1 } }, h("p", { className: "ezm-card__body" }, "Rotating conic border for the one hero panel."))))
+    demo({
+      name: "Button", note: "Primary, outline and ghost in sm, md and lg. One primary action per view.",
+      initial: { variant: "primary", size: "md", disabled: false },
+      controls: [
+        { kind: "select", prop: "variant", label: "variant", options: ["primary", "outline", "ghost"] },
+        { kind: "select", prop: "size", label: "size", options: ["sm", "md", "lg"] },
+        { kind: "toggle", prop: "disabled", label: "disabled" }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.Button, { variant: s.variant, size: s.size, disabled: s.disabled }, "Join Free Channel"),
+          h(E.Button, { variant: s.variant, size: s.size, disabled: s.disabled }, "See packages"));
+      }
+    }),
+    demo({
+      name: "Card", note: "White panel with a quiet outline. lift strengthens the border on hover; holo marks the one key panel per view.",
+      initial: { lift: false, holo: false },
+      controls: [
+        { kind: "toggle", prop: "lift", label: "lift" },
+        { kind: "toggle", prop: "holo", label: "holo" }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row", style: { alignItems: "stretch" } },
+          h(E.Card, { lift: s.lift, holo: s.holo, eyebrow: "Inside the desk", title: "Full transparency" },
+            h("p", { className: "ezm-card__body" }, "Entry, stop and targets, posted live.")));
+      }
+    }),
+    demo({
+      name: "HeroPill", note: "Hero badge or live stat: mono green figure before the label.",
+      render: function () {
+        return h("div", { className: "ezm-row" },
+          h(E.HeroPill, { icon: up, value: "12,400" }, "members"),
+          h(E.HeroPill, null, "Live format"));
+      }
+    }),
+    demo({
+      name: "SignalFlag", note: "Running pulses, waiting blinks, target and stopped states hold still.",
+      initial: { status: "running" },
+      controls: [
+        { kind: "select", prop: "status", label: "status", options: ["pending", "running", "tp", "be", "sl", "cancelled"] }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.SignalFlag, { status: s.status }),
+          h("span", { className: "mono", style: { color: "var(--muted-foreground)", fontSize: 12 } }, "status=\"" + s.status + "\""));
+      }
+    }),
+    demo({
+      name: "EzyMapLogo", note: "The EzyMap gem. Static by default; animated and with-wordmark are opt-in.",
+      initial: { animated: false, withWordmark: false },
+      controls: [
+        { kind: "toggle", prop: "animated", label: "animated" },
+        { kind: "toggle", prop: "withWordmark", label: "withWordmark" }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.EzyMapLogo, {
+            style: { width: 96, height: 96 },
+            animated: s.animated, withWordmark: s.withWordmark, title: "EzyMap"
+          }));
+      }
+    }),
+    demo({
+      name: "PriceTicker", note: "Scrolling live prices; pauses on hover, scrolls statically under reduced motion.",
+      render: function () {
+        return h(E.PriceTicker, {
+          items: [
+            { symbol: "XAUUSD", value: "2,395.120", delta: "+12.35 (+0.53%)", tone: "up" },
+            { symbol: "EURUSD", value: "1.0842", delta: "-0.0021 (-0.19%)", tone: "down" },
+            { symbol: "BTCUSD", value: "97,420", delta: "+1.8%", tone: "up" },
+            { symbol: "GBPUSD", value: "1.2711", delta: "+0.04%", tone: "up" }
+          ]
+        });
+      }
+    }),
+    demo({
+      name: "HudFrame", note: "Hairline frame with gold corner brackets and optional mono labels.",
+      render: function () {
+        return h("div", { style: { padding: "12px 0" } },
+          h(E.HudFrame, { label: "Jack's plan", meta: "XAUUSD · H1" },
+            h("p", { style: { margin: 0, color: "var(--body-text)" } }, "Hold > S1: look for continuation. Break and reclaim R1: watch R2.")));
+      }
+    }),
+    demo({
+      name: "StatTile", note: "Mono data readout on a metal tile. tone up is green, down is gold — never red.",
+      initial: { tone: "up" },
+      controls: [
+        { kind: "select", prop: "tone", label: "tone", options: [{ label: "up", value: "up" }, { label: "down", value: "down" }, { label: "none", value: "" }] }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.StatTile, { label: "XAUUSD", value: "2,395.120", tone: s.tone || undefined, delta: s.tone === "down" ? "-4.10 (-0.17%)" : "+12.35 (+0.53%)" }),
+          h(E.StatTile, { label: "Sample signal", value: "1:3.2" }));
+      }
+    }),
+    demo({
+      name: "GridFloor", note: "Perspective grid with a soft green glow behind the hero object.",
+      initial: { glow: true },
+      controls: [{ kind: "toggle", prop: "glow", label: "glow" }],
+      render: function (s) {
+        return h(E.GridFloor, { height: 280, glow: s.glow },
+          h("img", { src: "../assets/logos/ezymap-3d-mark.svg", alt: "EzyMap mark", style: { height: 160, width: "auto" } }));
+      }
+    }),
+    demo({
+      name: "Tilt", note: "Pointer-tracked 3D tilt with a cursor glare. Wrap any card; honours prefers-reduced-motion.",
+      initial: { max: 12 },
+      controls: [{ kind: "range", prop: "max", label: "max°", min: 0, max: 20 }],
+      render: function (s) {
+        return h("div", { style: { maxWidth: 320 } },
+          h(E.Tilt, { max: s.max, disabled: s.max === 0 },
+            h(E.Card, { holo: true, eyebrow: "Tilt me", title: "3D hover" },
+              h("p", { className: "ezm-card__body" }, "Move the pointer across this card."))));
+      }
+    }),
+    demo({
+      name: "Reveal", note: "Fades and rises into view on scroll — the JS fallback where animation-timeline is missing. Content stays visible with scripting off.",
+      initial: { delay: 80, once: true },
+      controls: [
+        { kind: "range", prop: "delay", label: "delay ms", min: 0, max: 240, step: 20 },
+        { kind: "toggle", prop: "once", label: "once" }
+      ],
+      render: function (s) {
+        return h("div", { style: { minHeight: 60 } },
+          h(E.Reveal, { delay: s.delay, once: s.once },
+            h(E.Card, { eyebrow: "Scroll down", title: "This card revealed itself" },
+              h("p", { className: "ezm-card__body" }, "IntersectionObserver added .is-inview when the card entered the viewport."))));
+      }
+    }),
+    demo({
+      name: "ProductIcon", note: "Ready-product tile: nine products × four variants, straight from assets/products.",
+      initial: { product: "channel", variant: "animated" },
+      controls: [
+        { kind: "select", prop: "product", label: "product", options: ["channel", "miniapp", "bot", "ticker", "calculators", "exchanges", "pro", "ebooks", "macro-bot"] },
+        { kind: "select", prop: "variant", label: "variant", options: ["default", "animated", "extrude", "glass"] }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row", style: { alignItems: "center" } },
+          h(E.ProductIcon, { product: s.product, variant: s.variant, basePath: "../assets/products", style: { width: 88, height: 88 } }),
+          h("span", { className: "mono", style: { color: "var(--muted-foreground)", fontSize: 12 } }, s.product + " · " + s.variant));
+      }
+    }),
+    demo({
+      name: "LiveBadge", note: "Live status pill: green dot plus optional expanding ping ring. Use only for genuinely live states.",
+      initial: { ping: true },
+      controls: [{ kind: "toggle", prop: "ping", label: "ping" }],
+      render: function (s) {
+        return h("div", { className: "ezm-row", style: { alignItems: "center" } },
+          h(E.LiveBadge, { ping: s.ping }, "Prices live"),
+          h(E.LiveBadge, { ping: false }, "Bot online"));
+      }
+    }),
+    demo({
+      name: "Marquee", note: "Seamless scroll strip; duplicates children internally. Pauses on hover, static under reduced motion.",
+      initial: { direction: "left", duration: 18 },
+      controls: [
+        { kind: "select", prop: "direction", label: "direction", options: ["left", "right"] },
+        { kind: "range", prop: "duration", label: "duration s", min: 8, max: 40 }
+      ],
+      render: function (s) {
+        return h(E.Marquee, {
+          duration: s.duration, direction: s.direction, label: "Products",
+          style: { borderBlock: "1px solid var(--border)", padding: "12px 0" }
+        },
+          h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "EzyMap Algo"),
+          h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "EzyMapPro"),
+          h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "Macro Bot"),
+          h("span", { className: "mono", style: { color: "var(--body-text)", padding: "0 16px" } }, "Ebooks"));
+      }
+    }),
+    demo({
+      name: "Skeleton", note: "Shimmer loading placeholder — one block or stacked lines. Swap it out as soon as the data lands.",
+      initial: { lines: 2 },
+      controls: [{ kind: "range", prop: "lines", label: "lines", min: 1, max: 4 }],
+      render: function (s) {
+        return h("div", { style: { maxWidth: 320 } },
+          h("div", { className: "ezm-row", style: { alignItems: "center" } },
+            h(E.Skeleton, { width: 48, height: 48, style: { borderRadius: 12 } }),
+            h("div", { style: { flex: 1 } },
+              h(E.Skeleton, { width: "70%", height: 14 }),
+              h("div", { style: { height: 8 } }),
+              h(E.Skeleton, { lines: s.lines, width: "90%" }))));
+      }
+    }),
+    demo({
+      name: "GlowCard", note: "The premium surface: brushed-metal card with a breathing glow or a rotating border beam. One per view.",
+      initial: { variant: "glow" },
+      controls: [{ kind: "select", prop: "variant", label: "variant", options: ["glow", "beam"] }],
+      render: function (s) {
+        return h("div", { className: "ezm-row", style: { alignItems: "stretch" } },
+          h(E.GlowCard, { variant: s.variant, eyebrow: "Live desk", title: s.variant === "beam" ? "Beam" : "Glow", style: { flex: 1 } },
+            h("p", { className: "ezm-card__body" }, s.variant === "beam" ? "Rotating conic border for the one hero panel." : "Breathing green/gold edge for live content.")));
+      }
+    }),
+    demo({
+      name: "CardStack", note: "Apple-style 3D deck of glass cards; the front card springs up on hover. Links and buttons go on the front card only.",
+      initial: { max: 3 },
+      controls: [{ kind: "range", prop: "max", label: "max", min: 2, max: 5 }],
+      render: function (s) {
+        return h("div", { style: { minHeight: 220, display: "grid", placeItems: "center" } },
+          h(E.CardStack, { items: deckItems, max: s.max, gap: 12 }));
+      }
+    }),
+    demo({
+      name: "CursorSpotlight", note: "Page-level pointer spotlight: a soft green glow tracks the cursor. Decorative only — it renders no content.",
+      render: function () {
+        return h("div", { style: { position: "relative", height: 150, borderRadius: 16, overflow: "hidden", background: "var(--surface-quiet)", border: "1px solid var(--border)" } },
+          h(E.CursorSpotlight, { style: { position: "absolute", inset: 0 } }),
+          h("p", { style: { position: "relative", margin: 0, textAlign: "center", paddingTop: 62, color: "var(--body-text)", fontSize: 14 } },
+            "Move the pointer across this panel — the glow follows it."));
+      }
+    }),
+    demo({
+      name: "Carousel3D", note: "Slowly rotating 3D ring of glass cards; pauses on hover and focus, holds still under reduced motion. Decorative — anything critical goes in a normal grid.",
+      initial: { count: 5 },
+      controls: [{ kind: "range", prop: "count", label: "cards", min: 3, max: 6 }],
+      render: function (s) {
+        return h(E.Carousel3D, { items: deckItems.slice(0, s.count), itemWidth: 150, itemHeight: 190 });
+      }
+    }),
+    demo({
+      name: "Coin3D", note: "Gold coin spinning on its vertical axis; children render on the face. Decoration for reward moments — never a brand or product mark.",
+      initial: { size: 72 },
+      controls: [{ kind: "range", prop: "size", label: "size px", min: 48, max: 120, step: 4 }],
+      render: function (s) {
+        return h("div", { style: { padding: "16px 0", display: "grid", placeItems: "center" } },
+          h(E.Coin3D, { size: s.size }, h("b", { className: "mono", style: { fontSize: Math.round(s.size / 4) } }, "3")));
+      }
+    }),
+    demo({
+      name: "Parallax3D", note: "Pointer-driven depth container: sets --px/--py, and each .ezm-parallax-3d__layer moves by its --depth. Keep copy off the moving layers.",
+      render: function () {
+        return h(E.Parallax3D, {
+          style: {
+            position: "relative", height: 230, padding: 0, overflow: "hidden",
+            background: "var(--surface-quiet)", border: "1px solid var(--border)", borderRadius: 16
+          }
+        },
+          h("div", {
+            className: "ezm-parallax-3d__layer",
+            style: { "--depth": 0.4, position: "absolute", inset: 12, minHeight: 0, padding: 0, background: "transparent", border: "1px dashed var(--border)", boxShadow: "none" }
+          }),
+          h("div", {
+            className: "ezm-parallax-3d__layer",
+            style: { "--depth": 1, position: "absolute", inset: "34px 70px", minHeight: 0 }
+          },
+            h("div", { style: { textAlign: "center" } },
+              h("img", { src: "../assets/logos/ezymap-3d-mark.svg", alt: "EzyMap mark", style: { height: 72, width: "auto" } }),
+              h("p", { style: { margin: "8px 0 0", fontSize: 13, color: "var(--muted-foreground)" } }, "Move the pointer — layers shift by depth."))));
+      }
+    }),
+    demo({
+      name: "Sparkline", note: "Inline trend line that draws itself. tone auto follows first-to-last; area fills under the line.",
+      initial: { tone: "auto", area: true },
+      controls: [
+        { kind: "select", prop: "tone", label: "tone", options: ["auto", "up", "down", "neutral"] },
+        { kind: "toggle", prop: "area", label: "area" }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.Sparkline, { values: sparkVals, tone: s.tone, area: s.area, width: 160, height: 44, label: "Sample trend" }),
+          h("span", { className: "mono", style: { color: "var(--muted-foreground)", fontSize: 12 } }, "tone=\"" + s.tone + "\""));
+      }
+    }),
+    demo({
+      name: "DeltaBadge", note: "Signed change pill: arrow, sign and number, tinted by direction. Zero renders flat.",
+      initial: { value: 1.85 },
+      controls: [{ kind: "range", prop: "value", label: "value", min: -5, max: 5, step: 0.05 }],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.DeltaBadge, { value: s.value, decimals: 2 }),
+          h("span", { className: "mono", style: { color: "var(--muted-foreground)", fontSize: 12 } }, "value " + s.value.toFixed(2)));
+      }
+    }),
+    demo({
+      name: "PriceFlash", note: "Mono price that flashes green on a rise and gold on a fall. Sample data only.",
+      initial: { value: 2395.12 },
+      controls: [{
+        kind: "action", label: "Tick price", run: function (state, set) {
+          set("value", Math.round((state.value + (Math.random() - 0.45) * 3) * 100) / 100);
+        }
+      }],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.PriceFlash, { value: s.value, decimals: 2 }),
+          h("span", { className: "mono", style: { color: "var(--muted-foreground)", fontSize: 12 } }, "sample · click Tick price"));
+      }
+    }),
+    demo({
+      name: "OrderBook", note: "Depth ladder: asks above the spread, bids below, cumulative bars per row. Keep levels modest — it renders every row it keeps.",
+      initial: { levels: 6 },
+      controls: [{ kind: "range", prop: "levels", label: "levels", min: 3, max: 8 }],
+      render: function (s) {
+        return h("div", { style: { maxWidth: 360 } },
+          h(E.OrderBook, { bids: book.bids, asks: book.asks, levels: s.levels, decimals: 1 }));
+      }
+    }),
+    demo({
+      name: "RiskMeter", note: "Half-circle 0–100 gauge with role=\"meter\". Low below 34, medium below 67, high above.",
+      initial: { value: 42 },
+      controls: [{ kind: "range", prop: "value", label: "value", min: 0, max: 100 }],
+      render: function (s) {
+        return h(E.RiskMeter, { value: s.value, label: "Sample risk" });
+      }
+    }),
+    demo({
+      name: "TradeCard", note: "Signal card: pair, side, entry, stop, targets and risk-to-reward. Sample signal — never real market data. Don't nest it inside a Card.",
+      initial: { side: "buy", status: "running" },
+      controls: [
+        { kind: "select", prop: "side", label: "side", options: ["buy", "sell"] },
+        { kind: "select", prop: "status", label: "status", options: ["running", "pending", "tp", "cancelled"] }
+      ],
+      render: function (s) {
+        var t = trades[s.side];
+        return h("div", { style: { maxWidth: 360 } },
+          h(E.TradeCard, {
+            pair: "XAUUSD", side: s.side, entry: t.entry, stopLoss: t.stopLoss,
+            targets: t.targets, status: s.status, decimals: 2
+          }));
+      }
+    }),
+    demo({
+      name: "CandleStrip", note: "Mini candlestick chart, up green and down gold. A visual cue only — no axes, volume or tooltip, never for analysis.",
+      initial: { count: 24 },
+      controls: [{ kind: "range", prop: "count", label: "candles", min: 10, max: 40 }],
+      render: function (s) {
+        return h(E.CandleStrip, { candles: candles.slice(0, s.count), width: 300, height: 96, label: "Sample candles" });
+      }
+    }),
+    demo({
+      name: "SessionClock", note: "24-hour UTC strip of the Sydney, Tokyo, London and New York sessions with a gold current-time marker. Fixed UTC hours — no DST shift.",
+      render: function () {
+        return h("div", { style: { maxWidth: 480 } }, h(E.SessionClock, null));
+      }
+    }),
+    demo({
+      name: "HeatGrid", note: "Market heat map: one tile per instrument, tinted green or gold by the size of the move. Each tile prints its signed change — never rely on tint alone.",
+      initial: { columns: 4 },
+      controls: [{ kind: "range", prop: "columns", label: "columns", min: 2, max: 6 }],
+      render: function (s) {
+        return h(E.HeatGrid, { items: heat, columns: s.columns });
+      }
+    }),
+    demo({
+      name: "FeedStatus", note: "Data-feed health pill: live, delayed or offline, with latency. Pair with LiveBadge for what the feed is showing, not whether it is healthy.",
+      initial: { status: "live", latency: 120 },
+      controls: [
+        { kind: "select", prop: "status", label: "status", options: ["live", "delayed", "offline"] },
+        { kind: "range", prop: "latency", label: "latency ms", min: 40, max: 900, step: 20 }
+      ],
+      render: function (s) {
+        return h("div", { className: "ezm-row" },
+          h(E.FeedStatus, { status: s.status, latencyMs: s.latency }, "Market data"));
+      }
+    })
   ];
   ReactDOM.createRoot($("root")).render(h(React.Fragment, null, items));
 })();

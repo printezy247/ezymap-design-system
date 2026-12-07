@@ -15,3 +15,5 @@ A depth ladder: asks above the spread, bids below, each row with a cumulative de
 - **Consumer supplies:** `bids` and `asks` as `{ price, size }`. Order does not matter; the component sorts and keeps `levels` rows per side (default 6).
 - **Don't** pass hundreds of levels. It renders every row it keeps.
 - Bid rows use `market-up`, ask rows `market-down`. The bar width is each row's cumulative size over the larger side total.
+
+**Live demo:** [docs/index.html#comp-OrderBook](../../docs/index.html#comp-OrderBook)

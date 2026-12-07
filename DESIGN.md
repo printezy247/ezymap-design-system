@@ -98,6 +98,10 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `Button` | import "@ezymap/design-system/components/bundle.css"; |
 | `CandleStrip` | import "@ezymap/design-system/components/bundle.css"; |
 | `Card` | import "@ezymap/design-system/components/bundle.css"; |
+| `CardStack` | import "@ezymap/design-system/components/bundle.css"; |
+| `Carousel3D` | import "@ezymap/design-system/components/bundle.css"; |
+| `Coin3D` | import "@ezymap/design-system/components/bundle.css"; |
+| `CursorSpotlight` | import "@ezymap/design-system/components/bundle.css"; |
 | `DeltaBadge` | import "@ezymap/design-system/components/bundle.css"; |
 | `EzyMapLogo` | import "@ezymap/design-system/components/bundle.css"; |
 | `FeedStatus` | import "@ezymap/design-system/components/bundle.css"; |
@@ -109,6 +113,7 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `LiveBadge` | A small status pill — green dot plus label — with an optional expanding ping ring for anything that is genuinely live: prices, running signals, bot status. |
 | `Marquee` | A seamless scrolling strip for logos, product names, tickers or partner lists. Children are duplicated internally so the loop never shows a seam. |
 | `OrderBook` | import "@ezymap/design-system/components/bundle.css"; |
+| `Parallax3D` | import "@ezymap/design-system/components/bundle.css"; |
 | `PriceFlash` | import "@ezymap/design-system/components/bundle.css"; |
 | `PriceTicker` | import "@ezymap/design-system/components/bundle.css"; |
 | `ProductIcon` | import "@ezymap/design-system/components/bundle.css"; |

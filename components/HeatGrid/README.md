@@ -15,3 +15,5 @@ A market heat map: one tile per instrument, tinted green or gold by the size of 
 - **Consumer supplies:** `items` as `{ label, change }` with `change` in percent. `columns` defaults to 4 (2 on narrow screens), `max` (the move that reaches full tint) to 3.
 - **Don't** rely on tint alone. Each tile prints its signed change.
 - Tint is computed with `color-mix` against `surface`, so it follows the light theme tokens.
+
+**Live demo:** [docs/index.html#comp-HeatGrid](../../docs/index.html#comp-HeatGrid)

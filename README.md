@@ -106,7 +106,7 @@ The catalog ships **31 React components** (`components/react/*.tsx`), each also 
 | | | |
 |:--:|:--:|:--:|
 | <img src="assets/icons/ic-core.svg" width="72"><br>**Core UI**<br>16 components | <img src="assets/icons/ic-live.svg" width="72"><br>**Live data & trading**<br>10 components | <img src="assets/icons/ic-trading.svg" width="72"><br>**Risk & gauges**<br>1 component |
-| <img src="assets/icons/ic-motion.svg" width="72"><br>**3D & depth**<br>3 components | <img src="assets/icons/ic-brand.svg" width="72"><br>**Product & brand**<br>1 component | <img src="assets/icons/ic-core.svg" width="72"><br>**+ 26 READMEs**<br>per-component docs |
+| <img src="assets/icons/ic-motion.svg" width="72"><br>**3D & depth**<br>3 components | <img src="assets/icons/ic-brand.svg" width="72"><br>**Product & brand**<br>1 component | <img src="assets/icons/ic-core.svg" width="72"><br>**+ 31 READMEs**<br>per-component docs |
 
 </div>
 
@@ -333,9 +333,9 @@ A design system is a safety system: it exists so nobody ships a page that breaks
 - [x] **v2.6.0 — trading research assets** — `crypto` + `forex` product icons; `CardStack`, `CursorSpotlight`; more motion utilities
 - [x] **v2.6.1 — Macro Trader Bot** — fundamental glyph mark + gold/white/black variations
 - [x] **v2.7.0 — depth motion pack** — `Carousel3D`, `Coin3D`, `Parallax3D`; `ezymap-motion-depth.css`
-- [ ] **Unreleased — light-first foundations** — white surfaces, `data-theme="light"`, motion studio scenes (signal stack / range scan / signal relay), editable OBJ/MTL models
-- [ ] **Unreleased — live-data components** — `Sparkline`, `DeltaBadge`, `PriceFlash`, `OrderBook`, `RiskMeter`, `TradeCard`, `CandleStrip`, `SessionClock`, `HeatGrid`, `FeedStatus`
-- [ ] **Later — registry-style install** — per-component copy-paste snippets in docs (from `research/design-systems-2026.md` P1)
+- [x] **v2.7.0 — light-first foundations** — white surfaces, `data-theme="light"`, motion studio scenes (signal stack / range scan / signal relay), editable OBJ/MTL models
+- [x] **v2.7.0 — live-data components** — `Sparkline`, `DeltaBadge`, `PriceFlash`, `OrderBook`, `RiskMeter`, `TradeCard`, `CandleStrip`, `SessionClock`, `HeatGrid`, `FeedStatus`
+- [x] **Unreleased — registry-style install** — a copy-paste install snippet on every component card in the docs playground (from `research/design-systems-2026.md` P1)
 - [ ] **Later — versioned theme packs** — alternate token themes as `tokens.themes.json` → generated CSS (research P2)
 - [ ] **Later — real-time 3D evaluation** — Spline (web runtime) or Rive (state machines) only if a hero needs real-time 3D; SVG/PNG stays the fallback
 
@@ -352,10 +352,10 @@ gantt
     section Depth & motion
     v2.7.0 depth motion + 3D    :done, v27, after v24, 45d
     section Unreleased
-    Light-first foundations      :active, lf, after v27, 30d
-    Live-data components         :active, ld, after lf, 20d
+    Light-first foundations      :done, lf, after v27, 30d
+    Live-data components         :done, ld, after lf, 20d
     section Later
-    Registry-style install       :reg, after ld, 30d
+    Registry-style install       :done, reg, after ld, 30d
     Versioned theme packs        :th, after reg, 25d
 ```
 

@@ -16,3 +16,5 @@ A bevelled glass button: `primary` is green glass for the one action the view is
 - **Consumer supplies:** the label (sentence case, starting with a verb), an optional leading Lucide icon (16px), and `href` to render a link.
 - **States:** press scales to 0.97 and inverts the bevel. Focus is a 2px `accent` ring offset from `background`. Disabled sets 50% opacity.
 - **Don't** put two primaries side by side, recolour the outline to green, or drop the bevel shadows. The bevel is the 3D signature.
+
+**Live demo:** [docs/index.html#comp-Button](../../docs/index.html#comp-Button)
