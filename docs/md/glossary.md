@@ -5,7 +5,7 @@
 Canonical: https://printezy247.github.io/ezymap-design-system/docs/glossary.html
 
 ![EzyMap design system] (./)
- Showcase (index.html)Desk (desk.html)Motion (motion.html)Studio (studio.html)Design kit (design-kit.html) 
+ Showcase (index.html)Desk (desk.html)Motion (motion.html)Studio (studio.html)Design kit (design-kit.html)Voice (voice.html) 
 
  Reference
 

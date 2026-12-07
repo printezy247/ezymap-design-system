@@ -62,6 +62,12 @@
       "description": "The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts."
     },
     {
+      "file": "docs/voice.html",
+      "url": "/docs/voice.html",
+      "title": "Voice and tone · EzyMap",
+      "description": "EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model."
+    },
+    {
       "file": "docs/handoff.html",
       "url": "/docs/handoff.html",
       "title": "Agent handoff · EzyMap",

@@ -27,6 +27,7 @@ Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary l
 - Golden mascot 3D preview (`preview-mascot.html`) — Interactive 3D golden mascot hero for the EzyMap landing page.
 - Glossary · EzyMap (`docs/glossary.html`) — Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
 - Design kit · EzyMap (`docs/design-kit.html`) — The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts.
+- Voice and tone · EzyMap (`docs/voice.html`) — EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model.
 - Agent handoff · EzyMap (`docs/handoff.html`) — Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.
 - EzyMap 3D asset viewer (`assets/3d/preview.html`) — Interactive OBJ and GLB viewer for EzyMap 3D assets.
 

@@ -1,5 +1,7 @@
 # Voice
 
+> Rendered on the docs site as [`docs/voice.html`](voice.html) — edit both together.
+
 Two registers: the website (calm, experienced desk) and Telegram (Jack, casual Manglish). Copied from the brand book.
 
 

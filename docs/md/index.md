@@ -8,7 +8,7 @@ Landing experience preview → (showcase.html)Golden mascot 3D preview → (../p
 
  ![EzyMap]
 
- What's new (#whats-new)Colour (#colour)Type (#type)Spacing (#spacing)Radii (#radii)Shadows (#shadows)Components (#components)Motion (#motion)Depth (#depth)Motion studio (studio.html)Products (#products)Logos (#logos)Accessibility (#accessibility)Design kit (design-kit.html)Glossary (glossary.html)Handoff (handoff.html)
+ What's new (#whats-new)Colour (#colour)Type (#type)Spacing (#spacing)Radii (#radii)Shadows (#shadows)Components (#components)Motion (#motion)Depth (#depth)Motion studio (studio.html)Products (#products)Logos (#logos)Accessibility (#accessibility)Design kit (design-kit.html)Voice (voice.html)Glossary (glossary.html)Handoff (handoff.html)
 
  Design system · v2.7.0
 
@@ -20,6 +20,32 @@ Understand the signal.
  Explore the desk → (desk.html)
  Open motion studio (studio.html)
  ![Sample market overview showing instrument prices, daily moves and last updates] (desk.html)
+
+ Principles
+
+## Five rules the system never breaks
+
+ 01 
+### One brand, one source
+ EzyMap is the only brand, and every value starts in tokens/tokens.json . Generated files are never edited by hand.
+
+ 02 
+### Green leads, gold accents
+ Gold never takes focus or actions. Red ( status-stop ) appears only in SignalFlag, always with a label.
+
+ 03 
+### Calm, precise, premium
+ Depth comes from glass, metal gradients and offset-copy 3D — never from noise or heavy shadows.
+
+ 04 
+### Accessible by default
+ Contrast-checked pairs, visible focus rings, reduced-motion fallbacks, and content that stays visible without JS.
+
+ 05 
+### Honest data
+ Every price and status in a mockup is a labelled sample. Returns are never promised.
+
+ The full contract is DESIGN.md · wording is voice and tone (voice.html) · hard rules are in the repository README.
 
  Overview
 
