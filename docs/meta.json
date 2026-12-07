@@ -56,6 +56,12 @@
       "description": "Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest."
     },
     {
+      "file": "docs/handoff.html",
+      "url": "/docs/handoff.html",
+      "title": "Agent handoff · EzyMap",
+      "description": "Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system."
+    },
+    {
       "file": "assets/3d/preview.html",
       "url": "/assets/3d/preview.html",
       "title": "EzyMap 3D asset viewer",

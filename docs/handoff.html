@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/logos/ezymap-3d-favicon.svg">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/bundle.css">
+<link rel="stylesheet" href="handoff.css">
+<!-- meta:start -->
+<title>Agent handoff · EzyMap</title>
+<meta name="description" content="Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.">
+<link rel="canonical" href="https://printezy247.github.io/ezymap-design-system/docs/handoff.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EzyMap design system">
+<meta property="og:title" content="Agent handoff · EzyMap">
+<meta property="og:description" content="Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.">
+<meta property="og:url" content="https://printezy247.github.io/ezymap-design-system/docs/handoff.html">
+<meta property="og:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent handoff · EzyMap">
+<meta name="twitter:description" content="Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.">
+<meta name="twitter:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#organization",
+   "name": "EzyMap",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "logo": "https://printezy247.github.io/ezymap-design-system/assets/logos/ezymap-3d-appicon.svg",
+   "sameAs": [
+    "https://t.me/ezymap"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#website",
+   "name": "EzyMap design system",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "publisher": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://printezy247.github.io/ezymap-design-system/docs/handoff.html#page",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/handoff.html",
+   "name": "Agent handoff · EzyMap",
+   "description": "Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.",
+   "isPartOf": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#website"
+   },
+   "about": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./"><img src="../assets/logos/ezymap-3d-horizontal-on-light.svg" alt="EzyMap design system" width="132" height="38"></a>
+  <nav aria-label="Related pages"><a href="index.html">Showcase</a><a href="desk.html">Desk</a><a href="motion.html">Motion</a><a href="studio.html">Studio</a><a href="glossary.html">Glossary</a></nav>
+</header>
+
+<main class="handoff-wrap">
+  <section class="compose" aria-labelledby="compose-title">
+    <p class="eyebrow">Agent handoff</p>
+    <h1 id="compose-title">Hand a job to the design agent.</h1>
+    <p class="lead">Compose the request here. The agent plans against the design system, renders the asset, and waits for your approval before anything is published. Jobs live in this browser; download a job, run it with the CLI, then import its provenance to close the loop.</p>
+
+    <form id="job-form" class="job-form">
+      <div class="field-row">
+        <label>Kind
+          <select id="kind">
+            <option value="image">Image</option>
+            <option value="pdf">PDF</option>
+            <option value="office">Office deck</option>
+            <option value="comic">Mascot comic</option>
+          </select>
+        </label>
+        <label>Ratio
+          <select id="ratio">
+            <option>16/9</option><option>21/9</option><option>16/10</option>
+            <option>4/3</option><option>1/1</option><option>9/16</option>
+          </select>
+        </label>
+        <label>Drafts
+          <select id="drafts">
+            <option value="auto-run">auto-run</option>
+            <option value="human">human approval</option>
+          </select>
+        </label>
+      </div>
+      <fieldset>
+        <legend>Colour roles</legend>
+        <label><input type="checkbox" name="colour" value="primary" checked> primary</label>
+        <label><input type="checkbox" name="colour" value="accent"> accent</label>
+      </fieldset>
+      <label>Request
+        <textarea id="request" rows="4" required minlength="10" maxlength="4000" placeholder="Launch card for the golden mascot: green ground, gold accent, mascot on its plinth, one headline."></textarea>
+      </label>
+      <button type="submit" class="ezm-btn ezm-btn--md ezm-btn--primary">Queue job</button>
+      <p id="form-status" role="status" class="form-status"></p>
+    </form>
+
+    <h2>Jobs</h2>
+    <ol id="job-list" class="job-list"></ol>
+  </section>
+
+  <aside class="detail" aria-labelledby="detail-title">
+    <h2 id="detail-title">Activity</h2>
+    <p id="detail-empty" class="empty">Select a job to inspect it.</p>
+    <div id="detail" hidden>
+      <p class="job-id mono" id="detail-id"></p>
+      <p id="detail-request" class="detail-request"></p>
+      <p class="status-line">Status <span id="detail-status" class="status"></span></p>
+      <div class="actions">
+        <button id="run" type="button" class="ezm-btn ezm-btn--sm ezm-btn--primary">Run draft</button>
+        <button id="edit" type="button" class="ezm-btn ezm-btn--sm ezm-btn--outline">Edit</button>
+        <button id="approve" type="button" class="ezm-btn ezm-btn--sm ezm-btn--primary">Approve</button>
+        <button id="reject" type="button" class="ezm-btn ezm-btn--sm ezm-btn--outline">Reject</button>
+      </div>
+      <h3>Approval history</h3>
+      <ol id="events" class="events"></ol>
+      <h3>Artifacts</h3>
+      <ul id="artifacts" class="artifacts"></ul>
+      <div class="exchange">
+        <button id="export-job" type="button" class="ezm-btn ezm-btn--sm ezm-btn--outline">Download job JSON</button>
+        <label class="import">Import provenance
+          <input type="file" id="import" accept="application/json">
+        </label>
+      </div>
+    </div>
+  </aside>
+</main>
+<script src="handoff.js"></script>
+</body>
+</html>

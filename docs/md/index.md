@@ -8,7 +8,7 @@ Landing experience preview → (showcase.html)Golden mascot 3D preview → (../p
 
  ![EzyMap]
 
- What's new (#whats-new)Colour (#colour)Type (#type)Spacing (#spacing)Radii (#radii)Shadows (#shadows)Components (#components)Motion (#motion)Motion studio (studio.html)Products (#products)Logos (#logos)Accessibility (#accessibility)Glossary (glossary.html)
+ What's new (#whats-new)Colour (#colour)Type (#type)Spacing (#spacing)Radii (#radii)Shadows (#shadows)Components (#components)Motion (#motion)Depth (#depth)Motion studio (studio.html)Products (#products)Logos (#logos)Accessibility (#accessibility)Glossary (glossary.html)Handoff (handoff.html)
 
  Design system · v2.7.0
 
@@ -343,6 +343,24 @@ Understand the signal.
  ezm-live-ping .ezm-live-ping.is-live Expanding ping ring for live badges. Add .is-live to run.
 
  ezm-dash-flow .ezm-dash-flow Marching dashes for SVG rules and route lines.
+
+ Components
+
+## Depth
+ CSS 3D stages from ezymap-motion-3d.css , the 3D React components and the golden mascot stage ( components/mascot-stage.js ). Every animation stops under reduced motion. Print artifacts carry depth as rendered stills in the PDF deck.
+
+ ezm-cube-3d .ezm-cube-3d > .ezm-cube-face Rotating metal/green/gold cube.
+
+ ezm-orbit-3d .ezm-orbit-3d > .ezm-orbit-3d-marker Tilted ring of markers, set --i per marker.
+
+ front 
+ back 
+
+ ezm-flip .ezm-flip Hover/focus flip.
+
+ ezm-ring-3d .ezm-ring-3d Tilted orbit ring.
+
+ The golden mascot stage (../preview-mascot.html) mounts the same mascot-stage.js module with lazy three.js, an offscreen pause and a reduced-motion pose. The brand sheet deck (../decks/brand-sheet.html) renders to PDF with 3D stills.
 
  Brand
 

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printezy247.github.io/ezymap-design-system/handoff/schema.json",
+  "title": "EzyMap agent handoff job",
+  "description": "The contract between a human request and an agent pipeline that generates brand assets from the design system.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "request", "kind", "brand", "approval", "meta"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^job-[a-z0-9-]{3,40}$", "description": "Stable job id; also the output folder name." },
+    "request": { "type": "string", "minLength": 10, "maxLength": 4000 },
+    "kind": { "enum": ["image", "pdf", "office", "comic"] },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokenVersion"],
+      "properties": {
+        "tokenVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "theme": { "enum": ["dark", "light"], "default": "light" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 8,
+      "items": { "type": "string", "pattern": "^(logo|product|motion|model):[a-z0-9-]+$" },
+      "description": "Manifest references, e.g. logo:ezymap-3d-mark or product:pro."
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ratio": { "enum": ["21/9", "16/9", "16/10", "4/3", "1/1", "9/16"], "default": "16/9" },
+        "layout": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Registered deck layout id." },
+        "colours": {
+          "type": "array",
+          "maxItems": 3,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "description": "Token names to emphasise, e.g. primary, accent."
+        }
+      }
+    },
+    "storyboard": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pose", "caption"],
+        "properties": {
+          "pose": { "type": "string", "minLength": 2, "maxLength": 120 },
+          "camera": { "enum": ["front", "three-quarter", "side", "top"] },
+          "caption": { "type": "string", "minLength": 1, "maxLength": 160 }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokenEdits", "publish", "drafts"],
+      "properties": {
+        "tokenEdits": { "const": "human-only" },
+        "publish": { "const": "human-only" },
+        "drafts": { "enum": ["auto-run", "human"] }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requester", "createdAt"],
+      "properties": {
+        "requester": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+        "notes": { "type": "string", "maxLength": 500 }
+      }
+    }
+  }
+}
