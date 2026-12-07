@@ -1,8 +1,65 @@
 <!doctype html>
-<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market overview · EzyMap</title>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try { if(localStorage.getItem('ezymap-desk-theme')==='dark') document.documentElement.dataset.theme='dark' } catch {}</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../components/bundle.css"><link rel="stylesheet" href="desk.css"><script defer src="desk.js"></script>
+<!-- meta:start -->
+<title>Market overview</title>
 <meta name="description" content="Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.">
-<script>try { if(localStorage.getItem('ezymap-desk-theme')==='dark') document.documentElement.dataset.theme='dark' } catch {}</script>
-<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../components/bundle.css"><link rel="stylesheet" href="desk.css"><script defer src="desk.js"></script></head>
+<link rel="canonical" href="https://printezy247.github.io/ezymap-design-system/docs/desk.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EzyMap design system">
+<meta property="og:title" content="Market overview">
+<meta property="og:description" content="Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.">
+<meta property="og:url" content="https://printezy247.github.io/ezymap-design-system/docs/desk.html">
+<meta property="og:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Market overview">
+<meta name="twitter:description" content="Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.">
+<meta name="twitter:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#organization",
+   "name": "EzyMap",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "logo": "https://printezy247.github.io/ezymap-design-system/assets/logos/ezymap-3d-appicon.svg",
+   "sameAs": [
+    "https://t.me/ezymap"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#website",
+   "name": "EzyMap design system",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "publisher": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://printezy247.github.io/ezymap-design-system/docs/desk.html#page",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/desk.html",
+   "name": "Market overview",
+   "description": "Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.",
+   "isPartOf": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#website"
+   },
+   "about": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
+</head>
 <body><main class="desk"><header><a href="index.html">EzyMap / Design system</a><button id="theme" aria-pressed="false">Dark mode</button></header>
 <p class="eyebrow">Trading desk &nbsp; / &nbsp; Sample session</p><h1>Market overview</h1><p>Inspect a signal to see what changed. Prices are illustrative snapshots in USD.</p>
 <section aria-label="Market filters" class="filters"><label>Asset class<select id="asset"><option>All assets</option><option>Crypto</option><option>Forex</option><option>Metals</option></select></label><label>Signal<select id="signal"><option>All signals</option><option>Rising</option><option>Declining</option></select></label><label>Order<select id="order"><option>Desk order</option><option>Largest move first</option></select></label></section>

@@ -13,6 +13,7 @@ Repo: https://github.com/printezy247/ezymap-design-system (private; install via 
 - `../components/index.d.ts` typed props for every component
 - `../components/bundle.js` vanilla bundle; sets `window.EzyMap` (needs `window.React`)
 - `../assets/manifest.json` catalog of every logo, product, model and motion file
+- `../DESIGN.md` the design contract agents follow when generating UI, images or documents
 
 ## Pages
 
@@ -24,6 +25,7 @@ Repo: https://github.com/printezy247/ezymap-design-system (private; install via 
 - EzyMap design system preview v2 (`preview-v2.html`) — Component and token preview of the EzyMap design system.
 - EzyMap v3 preview (`preview-v3.html`) — EzyMap motion, 3D and product showcase.
 - Golden mascot 3D preview (`preview-mascot.html`) — Interactive 3D golden mascot hero for the EzyMap landing page.
+- Glossary · EzyMap (`docs/glossary.html`) — Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
 - EzyMap 3D asset viewer (`assets/3d/preview.html`) — Interactive OBJ and GLB viewer for EzyMap 3D assets.
 
 ## Quick rules

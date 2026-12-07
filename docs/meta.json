@@ -50,6 +50,12 @@
       "description": "Interactive 3D golden mascot hero for the EzyMap landing page."
     },
     {
+      "file": "docs/glossary.html",
+      "url": "/docs/glossary.html",
+      "title": "Glossary · EzyMap",
+      "description": "Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest."
+    },
+    {
       "file": "assets/3d/preview.html",
       "url": "/assets/3d/preview.html",
       "title": "EzyMap 3D asset viewer",
