@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EzyMap Design System v2.7.0 — Preview</title>
 <link rel="icon" type="image/svg+xml" href="./assets/logos/ezymap-3d-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="./tokens/tokens.css">
 <link rel="stylesheet" href="./components/bundle.css">
 <link rel="stylesheet" href="./assets/motion/ezymap-motion.css">
@@ -57,13 +57,70 @@
   .chip b { color: var(--primary); font-weight: 500; }
   footer { padding: 32px 0 56px; color: var(--muted-foreground); font-size: 12px; font-family: var(--font-mono); }
 </style>
+<!-- meta:start -->
+<title>EzyMap design system preview v2</title>
+<meta name="description" content="Component and token preview of the EzyMap design system.">
+<link rel="canonical" href="https://printezy247.github.io/ezymap-design-system/preview-v2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EzyMap design system">
+<meta property="og:title" content="EzyMap design system preview v2">
+<meta property="og:description" content="Component and token preview of the EzyMap design system.">
+<meta property="og:url" content="https://printezy247.github.io/ezymap-design-system/preview-v2.html">
+<meta property="og:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EzyMap design system preview v2">
+<meta name="twitter:description" content="Component and token preview of the EzyMap design system.">
+<meta name="twitter:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#organization",
+   "name": "EzyMap",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "logo": "https://printezy247.github.io/ezymap-design-system/assets/logos/ezymap-3d-appicon.svg",
+   "sameAs": [
+    "https://t.me/ezymap"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#website",
+   "name": "EzyMap design system",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "publisher": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://printezy247.github.io/ezymap-design-system/preview-v2.html#page",
+   "url": "https://printezy247.github.io/ezymap-design-system/preview-v2.html",
+   "name": "EzyMap design system preview v2",
+   "description": "Component and token preview of the EzyMap design system.",
+   "isPartOf": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#website"
+   },
+   "about": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
 </head>
 <body>
 <div class="wrap">
 
   <div class="header-band">
     <div>
-      <img src="./assets/logos/ezymap-3d-horizontal-on-light.svg" alt="EzyMap">
+      <img src="./assets/logos/ezymap-3d-horizontal-on-light.svg" alt="EzyMap" width="1210" height="400">
       <h1 style="margin-top:18px">Design system <span style="color:var(--accent)">v2.7.0</span></h1>
       <p class="sub" style="margin-bottom:0">EzyMap-only brand. Four new components (LiveBadge, Marquee, Skeleton, GlowCard), spring easings and an agent surface — llms.txt + a zero-dep MCP server — on top of the v2/v3 motion and 3D layers.</p>
     </div>
@@ -130,7 +187,7 @@
     <p class="sub"><code>assets/motion/ezymap-motion.css</code> + motion tokens (<code>--duration-*</code>, <code>--ease-*</code>, incl. spring easings). Transform/opacity only; everything stops under <code>prefers-reduced-motion</code>. Live demos of every utility: <a href="./docs/motion.html" style="color:var(--primary)">motion playground</a>. <a href="./docs/studio.html">Motion studio</a> for video frames and live scenes.</p>
     <div class="grid g3">
       <div class="card-box"><h3>ezm-float / ezm-blink / ezm-spin-slow</h3>
-        <div class="motion-demo"><div class="ezm-float"><img src="./assets/logos/ezymap-3d-mark.svg" style="height:72px;width:auto" alt=""></div></div>
+        <div class="motion-demo"><div class="ezm-float"><img src="./assets/logos/ezymap-3d-mark.svg" style="height:72px;width:auto" alt="" width="512" height="512"></div></div>
         <div class="motion-demo" style="margin-top:12px"><span class="ezm-blink" style="width:12px;height:12px;border-radius:99px;background:var(--primary);box-shadow:0 0 10px var(--primary)"></span><span class="mono" style="margin-left:12px;font-size:11px;color:var(--muted-foreground)">live dot</span><svg class="ezm-spin-slow" width="26" height="26" viewBox="0 0 26 26" style="margin-left:auto"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--border-hover)" stroke-width="2"/><path d="M13 3a10 10 0 0 1 10 10" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/></svg></div>
       </div>
       <div class="card-box"><h3>ezm-shimmer / ezm-pulse-ring / ezm-rise</h3>
@@ -138,12 +195,12 @@
         <div class="motion-demo" style="margin-top:12px"><span class="ezm-pulse-ring" style="display:block;width:44px;height:44px;border-radius:12px;background:var(--surface-elevated);border:1px solid var(--border)"></span><span class="ezm-rise mono" style="margin-left:12px;font-size:11px;color:var(--body-text)">rising panel</span></div>
       </div>
       <div class="card-box"><h3>ezm-marquee / animated logo</h3>
-        <div class="motion-demo" style="overflow:hidden"><img src="./assets/logos/ezymap-mark-animated.svg" style="height:84px;width:auto" alt="Animated EzyMap mark"></div>
+        <div class="motion-demo" style="overflow:hidden"><img src="./assets/logos/ezymap-mark-animated.svg" style="height:84px;width:auto" alt="Animated EzyMap mark" width="512" height="512"></div>
       </div>
       <div class="card-box"><h3>ezm-product-lift · ezm-sheen · ezm-live-ping · ezm-dash-flow · v2.3</h3>
         <div class="motion-demo" style="min-height:120px">
           <div class="ezm-product-lift ezm-sheen" style="border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px;background:var(--surface-elevated)">
-            <img src="./assets/products/ezymap-miniapp-icon.svg" style="width:64px;height:64px;display:block" alt="EzyMap Mini App">
+            <img src="./assets/products/ezymap-miniapp-icon.svg" style="width:64px;height:64px;display:block" alt="EzyMap Mini App" width="64" height="64">
           </div>
           <span class="ezm-live-ping is-live mono" style="margin-left:16px;padding:6px 12px;border-radius:9999px;border:1px solid var(--border);font-size:11px;color:var(--body-text)">LIVE</span>
         </div>

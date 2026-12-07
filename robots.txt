@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://printezy247.github.io/ezymap-design-system/sitemap.xml

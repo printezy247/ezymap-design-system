@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
+import { validate as validateHandoff, planFor as planHandoff, resolveManifestAssets } from "../scripts/handoff-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -115,6 +116,16 @@ const TOOLS = [
     description: "Hard brand and accessibility rules agents must follow.",
     inputSchema: { type: "object", properties: {} },
   },
+  {
+    name: "ezymap_handoff_validate",
+    description: "Validate a handoff job object against handoff/schema.json. Returns ok or the error list.",
+    inputSchema: { type: "object", properties: { job: { type: "object" } }, required: ["job"] },
+  },
+  {
+    name: "ezymap_handoff_plan",
+    description: "Validate a handoff job and return its plan: resolved assets, slot size, approval floors and the brand prompt snippet.",
+    inputSchema: { type: "object", properties: { job: { type: "object" } }, required: ["job"] },
+  },
 ];
 
 const RULES = `EzyMap rules:
@@ -135,7 +146,7 @@ function callTool(name, args = {}) {
         components: componentNames.length, motionFiles: motionFiles.length,
         manifest: manifest.totals,
         docs: ["docs/index.html (showcase)", "docs/motion.html (motion playground)", "docs/llms-full.txt (full reference)"],
-        install: 'npm install "github:printezy247/ezymap-design-system#v2.4.0"',
+        install: `npm install "github:printezy247/ezymap-design-system#v${tokens.version}"`,
       });
     case "ezymap_tokens": {
       const g = tokenGroups();
@@ -163,12 +174,23 @@ function callTool(name, args = {}) {
     }
     case "ezymap_rules":
       return text(RULES);
+    case "ezymap_handoff_validate": {
+      const errors = validateHandoff(args.job ?? {}, readJson("handoff/schema.json"));
+      return errors.length ? err(errors.join("\n")) : text({ ok: true });
+    }
+    case "ezymap_handoff_plan": {
+      const errors = validateHandoff(args.job ?? {}, readJson("handoff/schema.json"));
+      if (errors.length) return err(errors.join("\n"));
+      return text(planHandoff(args.job, resolveManifestAssets));
+    }
     default:
       return err(`unknown tool "${name}"`);
   }
 }
 
 const send = (msg) => process.stdout.write(JSON.stringify(msg) + "\n");
+// The client may close the pipe mid-reply; treat that as a normal shutdown.
+process.stdout.on("error", (e) => { if (e.code === "EPIPE") process.exit(0); throw e; });
 const reply = (id, result) => send({ jsonrpc: "2.0", id, result });
 const replyErr = (id, code, message) => send({ jsonrpc: "2.0", id, error: { code, message } });
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" >
+<title>Motion &amp; 3D icon</title>
+
+<rect width="72" height="72" rx="16" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
+<ellipse cx="36" cy="36" rx="20" ry="8" fill="none" stroke="#c9a13a" stroke-width="2"/>
+<ellipse cx="36" cy="36" rx="20" ry="8" fill="none" stroke="#c9a13a" stroke-width="1" transform="rotate(60 36 36)" opacity="0.6"/>
+<circle cx="36" cy="36" r="6" fill="#2fbf71"/>
+<circle cx="56" cy="36" r="3" fill="#c9a13a"/>
+<path d="M16 52 q10 -8 20 0 t20 0" fill="none" stroke="#2fbf71" stroke-width="2" opacity="0.7"/>
+
+</svg>

@@ -1,0 +1,70 @@
+/* EzyMap print stylesheet: HTML decks to A4 PDF via scripts/render-pdf.mjs.
+   Light theme only (print is white paper), motion removed, one idea per page. */
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+:root { color-scheme: light; }
+
+html[data-theme] { background: #fff; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--foreground, #1d1d1f);
+  font-family: var(--font-sans, sans-serif);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  box-sizing: border-box;
+  width: 182mm;
+  min-height: 267mm;
+  margin: 0 auto;
+  padding: 6mm 0;
+  break-after: page;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+}
+
+.page:last-child { break-after: auto; page-break-after: auto; }
+
+.page h1, .page h2 { margin: 0; font-family: var(--font-display, sans-serif); letter-spacing: -0.02em; }
+.page h1 { font-size: 34pt; line-height: 1.05; font-weight: 500; }
+.page h2 { font-size: 18pt; font-weight: 600; }
+.page p { margin: 0; color: var(--body-text, #3b4540); font-size: 10.5pt; line-height: 1.5; }
+.page .eyebrow { color: var(--primary, #0f7a4a); font: 700 7.5pt var(--font-mono, monospace); letter-spacing: .16em; text-transform: uppercase; }
+.page footer { margin-top: auto; display: flex; justify-content: space-between; font: 7pt var(--font-mono, monospace); color: var(--muted-foreground, #59645e); border-top: 1px solid var(--border, rgba(10,12,11,.12)); padding-top: 2mm; }
+
+.swatch-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
+.swatch { border: 1px solid var(--border, rgba(10,12,11,.12)); border-radius: 2mm; overflow: hidden; }
+.swatch i { display: block; height: 16mm; }
+.swatch span { display: block; padding: 1.5mm; font: 6.5pt var(--font-mono, monospace); }
+
+.type-specimen { display: grid; gap: 3mm; }
+.type-specimen div { display: grid; grid-template-columns: 30mm 1fr; align-items: baseline; gap: 4mm; border-top: 1px solid var(--border, rgba(10,12,11,.12)); padding-top: 2mm; }
+.type-specimen code { font: 7pt var(--font-mono, monospace); color: var(--muted-foreground, #59645e); }
+
+.depth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
+.depth-grid figure { margin: 0; display: grid; gap: 2mm; }
+.depth-grid img { width: 100%; height: auto; border: 1px solid var(--border, rgba(10,12,11,.12)); border-radius: 2mm; }
+.depth-grid figcaption { font: 7pt var(--font-mono, monospace); color: var(--muted-foreground, #59645e); }
+
+/* Static 3D faces for print: the same cube geometry rendered flat. */
+.cube {
+  width: 34mm; height: 34mm; margin: 4mm auto; position: relative; transform-style: preserve-3d;
+  transform: rotateX(-12deg) rotateY(-24deg);
+}
+.cube b { position: absolute; inset: 0; display: block; border: 1px solid rgba(10,12,11,.18); }
+.cube b:nth-child(1) { background: var(--gradient-metal, #f5f7f5); transform: translateZ(17mm); }
+.cube b:nth-child(2) { background: var(--gradient-green, #0f7a4a); transform: rotateY(90deg) translateZ(17mm); }
+.cube b:nth-child(3) { background: var(--gradient-gold, #c9a13a); transform: rotateY(-90deg) translateZ(17mm); }
+
+@media print {
+  .page { margin: 0; }
+  * { animation: none !important; transition: none !important; }
+}

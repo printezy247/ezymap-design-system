@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" >
+<title>Trading &amp; risk icon</title>
+
+<rect width="72" height="72" rx="16" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
+<path d="M36 14 A22 22 0 0 1 36 58 A22 22 0 0 1 36 14" fill="none" stroke="#c9a13a" stroke-width="2.5"/>
+<path d="M36 22 A14 14 0 0 1 36 50 A14 14 0 0 1 36 22" fill="none" stroke="#2fbf71" stroke-width="2.5"/>
+<circle cx="36" cy="36" r="4" fill="#2fbf71"/>
+<line x1="36" y1="36" x2="46" y2="30" stroke="#c9a13a" stroke-width="2"/>
+
+</svg>

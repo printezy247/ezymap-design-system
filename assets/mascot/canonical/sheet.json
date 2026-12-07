@@ -1,0 +1,15 @@
+{
+  "name": "golden-mascot",
+  "parent": "assets/3d/mascot.glb",
+  "reference": "assets/3d/turntable/angle-000.png",
+  "invariant": [
+    "face shape, eye placement and blink",
+    "body proportions and plinth stance",
+    "held EzyMap mark",
+    "gold body with green accents",
+    "clean line style, no texture noise"
+  ],
+  "changeable": ["pose", "camera angle", "background", "props", "lighting mood"],
+  "variants": [],
+  "variantRule": "Derived variants (night, costume) are children bound to this sheet as extra generator inputs, max 5 per parent. Add one only when a job needs it; never restyle the invariant fields."
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2042" height="56" viewBox="0 0 2042 56" role="img" >
+<title>EzyMap stack ticker: tokens, components, motion, assets, docs, mcp, scripts, research, llms.txt, palette</title>
+<rect width="2042" height="56" fill="none"/>
+<text x="0" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71">tokens</text>
+<circle cx="90" cy="29" r="2.5" fill="#7d8681"/>
+<text x="100" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a">components</text>
+<circle cx="226" cy="29" r="2.5" fill="#7d8681"/>
+<text x="236" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71">motion</text>
+<circle cx="326" cy="29" r="2.5" fill="#7d8681"/>
+<text x="336" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a">assets</text>
+<circle cx="426" cy="29" r="2.5" fill="#7d8681"/>
+<text x="436" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71">docs</text>
+<circle cx="508" cy="29" r="2.5" fill="#7d8681"/>
+<text x="518" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a">mcp</text>
+<circle cx="581" cy="29" r="2.5" fill="#7d8681"/>
+<text x="591" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71">scripts</text>
+<circle cx="690" cy="29" r="2.5" fill="#7d8681"/>
+<text x="700" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a">research</text>
+<circle cx="808" cy="29" r="2.5" fill="#7d8681"/>
+<text x="818" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71">llms.txt</text>
+<circle cx="926" cy="29" r="2.5" fill="#7d8681"/>
+<text x="936" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a">palette</text>
+<text x="1029" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71" opacity="0.35">tokens</text>
+<circle cx="1119" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1129" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a" opacity="0.35">components</text>
+<circle cx="1255" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1265" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71" opacity="0.35">motion</text>
+<circle cx="1355" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1365" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a" opacity="0.35">assets</text>
+<circle cx="1455" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1465" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71" opacity="0.35">docs</text>
+<circle cx="1537" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1547" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a" opacity="0.35">mcp</text>
+<circle cx="1610" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1620" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71" opacity="0.35">scripts</text>
+<circle cx="1719" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1729" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a" opacity="0.35">research</text>
+<circle cx="1837" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1847" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#2fbf71" opacity="0.35">llms.txt</text>
+<circle cx="1955" cy="29" r="2.5" fill="#7d8681" opacity="0.35"/>
+<text x="1965" y="34" font-family="Consolas, monospace" font-size="17" font-weight="bold" fill="#c9a13a" opacity="0.35">palette</text>
+</svg>

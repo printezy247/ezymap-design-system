@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" >
+<title>EzyMap metrics: 43 colour tokens, 17 type styles, 31 React components, 29 logo SVGs</title>
+
+<rect width="1200" height="420" fill="#ffffff"/>
+<rect y="300" width="1200" height="120" fill="#f4f6f4" opacity="0.4"/>
+<polygon points="300,90 355,62 410,90 355,118" fill="#0f7a4a" opacity="0.9"/>
+<polygon points="300,90 355,118 355,328 300,300" fill="#f4f6f4" stroke="#0f7a4a" stroke-width="1" opacity="0.85"/>
+<polygon points="410,90 355,118 355,328 410,300" fill="#f4f6f4" stroke="#0f7a4a" stroke-width="1" opacity="0.6"/>
+<text x="355" y="82" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#1d1d1f" text-anchor="middle">43</text>
+<text x="355" y="352" font-family="Verdana, sans-serif" font-size="14" fill="#3b4540" text-anchor="middle">Colour tokens</text>
+<polygon points="470,180 525,152 580,180 525,208" fill="#c9a13a" opacity="0.9"/>
+<polygon points="470,180 525,208 525,328 470,300" fill="#f4f6f4" stroke="#c9a13a" stroke-width="1" opacity="0.85"/>
+<polygon points="580,180 525,208 525,328 580,300" fill="#f4f6f4" stroke="#c9a13a" stroke-width="1" opacity="0.6"/>
+<text x="525" y="172" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#1d1d1f" text-anchor="middle">17</text>
+<text x="525" y="352" font-family="Verdana, sans-serif" font-size="14" fill="#3b4540" text-anchor="middle">Type styles</text>
+<polygon points="640,125 695,97 750,125 695,153" fill="#0f7a4a" opacity="0.9"/>
+<polygon points="640,125 695,153 695,328 640,300" fill="#f4f6f4" stroke="#0f7a4a" stroke-width="1" opacity="0.85"/>
+<polygon points="750,125 695,153 695,328 750,300" fill="#f4f6f4" stroke="#0f7a4a" stroke-width="1" opacity="0.6"/>
+<text x="695" y="117" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#1d1d1f" text-anchor="middle">31</text>
+<text x="695" y="352" font-family="Verdana, sans-serif" font-size="14" fill="#3b4540" text-anchor="middle">React components</text>
+<polygon points="810,135 865,107 920,135 865,163" fill="#c9a13a" opacity="0.9"/>
+<polygon points="810,135 865,163 865,328 810,300" fill="#f4f6f4" stroke="#c9a13a" stroke-width="1" opacity="0.85"/>
+<polygon points="920,135 865,163 865,328 920,300" fill="#f4f6f4" stroke="#c9a13a" stroke-width="1" opacity="0.6"/>
+<text x="865" y="127" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#1d1d1f" text-anchor="middle">29</text>
+<text x="865" y="352" font-family="Verdana, sans-serif" font-size="14" fill="#3b4540" text-anchor="middle">Logo SVGs</text>
+<text x="600" y="390" font-family="Verdana, sans-serif" font-size="15" fill="#59645e" text-anchor="middle">Counts read from tokens/tokens.json, components/react/index.ts and assets/manifest.json</text>
+</svg>

@@ -1,25 +1,39 @@
 # EzyMap design system
 
-Private design system for EzyMap (trading signals on Telegram). EzyMap is the only brand. Green (#2fbf71) and gold (#c9a13a) on near-black (#0a0c0b), white type. Version 2.7.0.
+Private design system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
+Green (#2fbf71) and gold (#c9a13a) on #0a0c0b. Version 2.7.0.
 
 Repo: https://github.com/printezy247/ezymap-design-system (private; install via `github:printezy247/ezymap-design-system#v2.7.0`)
 
 ## Files agents should read first
 
-- `llms-full.txt` — complete reference: tokens, components, motion classes, assets, scripts (this folder)
-- `../tokens/tokens.json` — source of truth for all tokens (edit here, never edit generated files)
-- `../tokens/tokens.css` — generated CSS variables + type classes
-- `../components/index.d.ts` — typed props for every component
-- `../components/bundle.js` — vanilla bundle; sets `window.EzyMap` (needs `window.React`)
-- `../assets/manifest.json` — catalog of every logo, product and motion file
-- `../research/design-systems-2026.md` — design research and roadmap notes
+- `llms-full.txt` complete reference: tokens, components, motion classes, assets, scripts (this folder)
+- `../tokens/tokens.json` source of truth for all tokens (edit here, never edit generated files)
+- `../tokens/tokens.css` generated CSS variables + type classes
+- `../components/index.d.ts` typed props for every component
+- `../components/bundle.js` vanilla bundle; sets `window.EzyMap` (needs `window.React`)
+- `../assets/manifest.json` catalog of every logo, product, model and motion file
+- `../DESIGN.md` the design contract agents follow when generating UI, images or documents
+
+## Pages
+
+- EzyMap design system (`docs/index.html`) — Tokens, components, motion and logo families for the EzyMap trading desk, all generated from one token source.
+- Motion playground (`docs/motion.html`) — Every EzyMap motion utility, live. Copy the class, paste the CSS.
+- EzyMap experience preview (`docs/showcase.html`) — EzyMap product and landing experience preview.
+- Motion studio (`docs/studio.html`) — Preview, scrub and frame EzyMap trading scenes for live interfaces and video capture.
+- Market overview (`docs/desk.html`) — Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.
+- EzyMap design system preview v2 (`preview-v2.html`) — Component and token preview of the EzyMap design system.
+- EzyMap v3 preview (`preview-v3.html`) — EzyMap motion, 3D and product showcase.
+- Golden mascot 3D preview (`preview-mascot.html`) — Interactive 3D golden mascot hero for the EzyMap landing page.
+- Glossary · EzyMap (`docs/glossary.html`) — Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
+- Agent handoff · EzyMap (`docs/handoff.html`) — Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.
+- EzyMap 3D asset viewer (`assets/3d/preview.html`) — Interactive OBJ and GLB viewer for EzyMap 3D assets.
 
 ## Quick rules
 
 - Brand name is "EzyMap", one word, capital E and M. Never use EzyAI or Macro Desk as brands.
 - Macro Bot is an EzyMap product, not a brand.
-- Tokens: edit `tokens/tokens.json`, run `node scripts/build-tokens.mjs`. Never edit `tokens.css`/`tokens.ts`/`tailwind-preset.js` by hand.
-- Assets: edit `scripts/build-assets.mjs`, run `node scripts/build-assets.mjs`.
+- Tokens: edit `tokens/tokens.json`, run `node scripts/build-tokens.mjs`. Never edit tokens.css/tokens.ts/tailwind-preset.js by hand.
 - Every animation needs a `prefers-reduced-motion` fallback; hidden states must be gated behind `html.js` so no-script content stays visible.
 - Losses/errors use gold, never red (`status-stop` red is SignalFlag-only).
 - One primary Button and one animated-edge GlowCard per view.
@@ -28,10 +42,5 @@ Repo: https://github.com/printezy247/ezymap-design-system (private; install via 
 
 - Build tokens: `node scripts/build-tokens.mjs`
 - Build assets: `node scripts/build-assets.mjs`
+- Regenerate llms docs: `node scripts/build-llms.mjs`
 - Resolve an asset: `node scripts/manifest.mjs --product pro --variant glass --format png`
-
-## Light-first assets
-
-- Motion studio and capture guide: docs/studio.html and docs/studio.md.
-- Editable models: assets/3d/ezymap-signal-stack.obj and assets/3d/ezymap-range-gate.obj, each with a paired MTL.
-- Use data-theme="light" for white product surfaces and themed shadows and gradients.

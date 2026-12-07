@@ -1,97 +1,391 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/logos/ezymap-3d-horizontal-on-light.png">
-  <img src="assets/logos/ezymap-3d-horizontal-on-light.png" alt="EzyMap" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg">
+  <img src="assets/hero-banner-dark.svg" alt="EzyMap design system — tokens, React components and brand assets for the EzyMap trading desk" width="100%">
 </picture>
 
-# EzyMap design system
+<br><br>
 
-**White canvas, forest-green actions and ink typography for the EzyMap trading desk.** [Explore the sample desk](docs/desk.html) or read the [light-first brand brief](docs/brand-brief.md). For the new interface, set `data-theme="light"` on `html`. Existing integrations retain their dark default. Browse the [motion studio](docs/studio.html), [capture guide](docs/studio.md) and [3D viewer](assets/3d/preview.html).
+<img src="assets/badges-strip.svg" alt="EzyMap design system badges: v2.7.0 · private package · React 18 · Tailwind v4 · 43 colour tokens · 31 components · zero build deps · GitHub Pages">
 
-![version](https://img.shields.io/badge/version-2.7.0-2fbf71?style=for-the-badge&labelColor=0a0c0b)
-![license](https://img.shields.io/badge/license-proprietary-c9a13a?style=for-the-badge&labelColor=0a0c0b)
-![react](https://img.shields.io/badge/React-18-2fbf71?style=for-the-badge&logo=react&logoColor=white&labelColor=0a0c0b)
-![tailwind](https://img.shields.io/badge/Tailwind-v4-c9a13a?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0a0c0b)
-![deps](https://img.shields.io/badge/build_deps-0-2fbf71?style=for-the-badge&labelColor=0a0c0b)
+<br><br>
 
-[**Showcase**](docs/index.html) · [**Motion playground**](docs/motion.html) · [**Tokens**](tokens/tokens.json) · [**Components**](components/) · [**Assets**](assets/) · [**Voice**](docs/voice.md) · [**Changelog**](CHANGELOG.md)
+<a href="#tokens"><img src="assets/nav/tokens.svg" alt="Tokens" height="38"></a>
+<a href="#components"><img src="assets/nav/components.svg" alt="Components" height="38"></a>
+<a href="#motion"><img src="assets/nav/motion.svg" alt="Motion" height="38"></a>
+<a href="#desk"><img src="assets/nav/desk.svg" alt="Desk" height="38"></a>
+<a href="#roadmap"><img src="assets/nav/roadmap.svg" alt="Roadmap" height="38"></a>
 
-<img src="assets/social/desk-preview.png" alt="EzyMap sample market overview" width="720">
+<br><br>
+
+<img src="assets/stack-ticker.svg" alt="tokens · components · motion · assets · docs · mcp · scripts · research · llms.txt · palette" width="100%">
+
+</div>
+
+<br>
+
+> [!IMPORTANT]
+> **Private package, not published to npm.** Install from the private GitHub repo named in `package.json`. The brand name is **EzyMap** — one word, capital E and M — and EzyMap is the only brand; never present EzyAI or Macro Desk as brands. Every price and status in the docs and previews is an illustrative sample, never real market data.
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## ⚡ What This Is
+
+The EzyMap design system is the single source of truth for how the EzyMap trading desk looks, moves and speaks: **tokens**, **React components**, a **vanilla bundle**, and the **brand asset family** — all generated from one source, all consistent with one palette.
+
+Everything follows the same shape: **one source of truth** (`tokens/tokens.json`), **generated artifacts** (CSS variables, TypeScript, a Tailwind v4 preset, SVG/PNG assets), and **zero runtime dependencies** — a drop-in script + CSS story that works in React, or without React at all. The same system serves the website, the Telegram channel, the desk previews and the agent surface (`llms.txt` + MCP).
+
+```mermaid
+flowchart LR
+    SRC[tokens/tokens.json<br/>source of truth] -->|node scripts/build-tokens.mjs| T[Generated tokens]
+    T --> TC[tokens.css<br/>CSS variables + type classes]
+    T --> TT[tokens.ts<br/>typed tokens]
+    T --> TP[tailwind-preset.js<br/>Tailwind v4 preset]
+    TC --> BC[components/bundle.css<br/>component styles + motion imports]
+    BC --> R[components/react/*.tsx<br/>31 components]
+    BC --> V[components/bundle.js<br/>window.EzyMap · no build step]
+    R --> D[components/index.d.ts<br/>typed props]
+    A[scripts/build-assets.mjs] --> M[assets/ + manifest.json<br/>logos · products · motion · 3D]
+    T --> DOC[docs/ + previews<br/>showcase · desk · motion · studio]
+    M --> DOC
+    AG[agents — llms.txt + MCP] --> R
+    AG --> M
+    AG --> DOC
+```
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## 🎨 Tokens
+
+<div align="center">
+
+| | Group | Count | What it holds |
+|:--:|:--|:--:|:--|
+| 🟩 | **Colour** | **43** | 2 themes (dark default, light under `data-theme="light"`): background, surface, primary green, accent gold, market states, border, ring, feed states |
+| 🔤 | **Type** | **17 styles · 4 families** | Clash Display (display) · General Sans (sans) · JetBrains Mono (mono) · Instrument Serif (accent) |
+| 📐 | **Spacing** | **14** | 4px Tailwind scale `space-1`…`space-20` + `control-sm/md/lg` (40/44/48px) |
+| 🟦 | **Radius** | **8** | `radius-sm` 4 → `radius-3xl` 24 · `radius-button-lg` 9999 |
+| 🌑 | **Shadow** | **8** | glass, elevated, button-primary, card-hover, book, holo, green, gold |
+| 🌈 | **Gradient** | **7** | metal, green, gold, brand (green→gold), hero, hero-pill, holo-glow |
+| 🎞️ | **Motion** | **11** | durations `instant/fast/base/slow/xl` · easings standard/emphasized/exit + spring trio |
+| 📏 | **Breakpoint** | **4** | `bp-sm` 640 · `bp-md` 768 · `bp-lg` 1024 · `bp-xl` 1280 |
+
+</div>
+
+Every token becomes a CSS variable (`var(--primary)`, `var(--radius-xl)`, `var(--shadow-glass)`, `var(--duration-base)`) and every type style a class (`.hero`, `.section-title`, `.price`, `.eyebrow`). The same values are typed for TypeScript and mapped onto the Tailwind v4 theme.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-3d-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/metrics-3d-light.svg">
+  <img src="assets/metrics-3d-dark.svg" alt="EzyMap metrics: 43 colour tokens, 17 type styles, 31 React components, 29 logo SVGs" width="100%">
+</picture>
 
 </div>
 
 > [!NOTE]
-> Private package, not published to npm. Brand name is **EzyMap**, one word, capital E and M.
+> **All counts above are read from `tokens/tokens.json`, never typed twice.** `node scripts/build-tokens.mjs` regenerates `tokens.css`, `tokens.ts`, `tailwind-preset.js` and `docs/palette.svg` from that one file — if a token is missing, the build fails loudly rather than emitting a partial system.
 
-## Contents
+<img src="assets/divider-flow.svg" alt="" width="100%">
 
-- [At a glance](#at-a-glance)
-- [Quick start](#quick-start)
-- [Palette](#palette)
-- [Components](#components)
-- [How it fits together](#how-it-fits-together)
-- [Repo map](#repo-map)
-- [Brand book](#brand-book)
+<br>
 
-## At a glance
+## 🧩 Components
+
+The catalog ships **31 React components** (`components/react/*.tsx`), each also available in the vanilla bundle (`components/bundle.js` → `window.EzyMap`, needs `window.React`), typed in `components/index.d.ts`, styled by `components/bundle.css`, and documented in `components/<Name>/README.md`.
+
+<div align="center">
+
+| | | |
+|:--:|:--:|:--:|
+| <img src="assets/icons/ic-core.svg" width="72"><br>**Core UI**<br>16 components | <img src="assets/icons/ic-live.svg" width="72"><br>**Live data & trading**<br>10 components | <img src="assets/icons/ic-trading.svg" width="72"><br>**Risk & gauges**<br>1 component |
+| <img src="assets/icons/ic-motion.svg" width="72"><br>**3D & depth**<br>3 components | <img src="assets/icons/ic-brand.svg" width="72"><br>**Product & brand**<br>1 component | <img src="assets/icons/ic-core.svg" width="72"><br>**+ 26 READMEs**<br>per-component docs |
+
+</div>
+
+<br>
+
+<details>
+<summary><b>🟩 Core UI</b> &nbsp;—&nbsp; 16 components &nbsp;·&nbsp; <i>everything a desk page is built from</i></summary>
+
+<br>
+
+**Problem** — Every EzyMap surface needs the same primitives: bevelled glass buttons, brushed-metal cards, status flags, the gem mark, hairline frames and loading states. Without a shared set, each page reinvents them and the brand drifts.
+
+**Solution** — `Button` (primary green glass / outline gold glass / ghost), `Card` (`lift` hover, `holo` key panel), `HeroPill`, `SignalFlag` (running · waiting · target · break-even · stopped), `EzyMapLogo` (`animated`, `withWordmark`), `HudFrame`, `StatTile`, `GridFloor`, `Tilt`, `Reveal`, `LiveBadge`, `Skeleton`, `GlowCard` (`glow` / `beam`), `CardStack`, `CursorSpotlight`, `Marquee`.
+
+**Platform** — 🧩 **Both.** React (`components/react/*.tsx`) and vanilla (`window.EzyMap` from `bundle.js`), styled by `bundle.css`, typed in `index.d.ts`. Each ships a README under `components/<Name>/`.
+
+**Free tier** — included in the package, no extra dependency, no build step required for the vanilla path.
+
+</details>
+
+<details>
+<summary><b>📈 Live data & trading</b> &nbsp;—&nbsp; 10 components &nbsp;·&nbsp; <i>prices, feeds and market views</i></summary>
+
+<br>
+
+**Problem** — Trading surfaces are data-dense: live prices, depth, sessions, heat maps, candles and feed health all need to read at a glance without breaking the brand.
+
+**Solution** — `PriceTicker` (seamless scrolling strip), `Sparkline`, `DeltaBadge`, `PriceFlash` (flashes green on a rise, gold on a fall), `OrderBook` (depth ladder with cumulative bars), `FeedStatus` (live / delayed / offline with latency), `SessionClock` (24-hour UTC strip), `HeatGrid`, `CandleStrip`, `TradeCard` (entry, stop, targets, risk-to-reward).
+
+**Platform** — 🧩 **Both.** React + vanilla, with `tone="up" | "down"` wired to `market-up` green and `market-down` gold — never red.
+
+**Free tier** — included. All data props are illustrative by contract; real feeds live in the consuming app, not in the components.
+
+</details>
+
+<details>
+<summary><b>🛡️ Risk & gauges</b> &nbsp;—&nbsp; 1 component &nbsp;·&nbsp; <i>the risk meter</i></summary>
+
+<br>
+
+**Problem** — Risk must be shown as a number a trader can act on, not a colour. A gauge that is only green/orange/red fails colour-blind users and the brand rule that losses are gold, never red.
+
+**Solution** — `RiskMeter`: a half-circle 0–100 gauge with `role="meter"`, a mono value and a labelled arc. The value is the message; the arc is decoration.
+
+**Platform** — 🧩 **Both.** React + vanilla, `components/RiskMeter/README.md`.
+
+**Free tier** — included.
+
+</details>
+
+<details>
+<summary><b>🧊 3D & depth</b> &nbsp;—&nbsp; 3 components &nbsp;·&nbsp; <i>the futuristic layer, in CSS</i></summary>
+
+<br>
+
+**Problem** — The brand brief asks for 3D depth — isometric forms, orbit rings, perspective grids — without a WebGL library, a main-thread compile stall, or a second codepath that most of the audience would fall back from.
+
+**Solution** — `Tilt` (pointer-tracked tilt + cursor glare), `Carousel3D` (rotating ring of glass cards, pauses on hover/focus), `Coin3D` (spinning gold coin), `Parallax3D` (pointer-driven depth container writing `--px`/`--py`). All are CSS `perspective`/`transform3d` — no 3D library.
+
+**Platform** — 🧩 **Both.** React + vanilla. Every animation honours `prefers-reduced-motion`.
+
+**Free tier** — included.
+
+</details>
+
+<details>
+<summary><b>💎 Product & brand</b> &nbsp;—&nbsp; 1 component + the asset family &nbsp;·&nbsp; <i>ready-product tiles</i></summary>
+
+<br>
+
+**Problem** — Every ready product (channel, Mini App, gated bot, live ticker, calculators, exchanges & bots, EzyMapPro, ebooks, Macro Bot, crypto, forex) needs an app-icon tile that matches the gem mark — and agents need to resolve the right variant without guessing.
+
+**Solution** — `ProductIcon` renders a tile by `product` + `variant` (`default` / `animated` / `extrude` / `glass`) + `format`, resolving through `assets/manifest.json`. The full family lives in `assets/products/` (45 SVGs, 44 PNGs).
+
+**Platform** — 🧩 **Both.** React + vanilla; `node scripts/manifest.mjs --product pro --variant glass --format png` resolves any asset from the CLI.
+
+**Free tier** — included. The asset manifest is generated, so a listed file always exists.
+
+</details>
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## 🎞️ Motion
+
+Motion is a foundation, not decoration: every utility ships as plain CSS under `assets/motion/`, honours `prefers-reduced-motion`, and is imported by `components/bundle.css` so one import brings the whole system.
+
+| File | What it holds |
+|:--|:--|
+| `ezymap-motion.css` | core utilities — float, blink, shimmer, pulse-ring, marquee, rise, spin-slow, kenburns, slide, scale-in, wiggle, aurora, grid-scroll, caret |
+| `ezymap-motion-3d.css` | stage, turn, wobble, ring-3d, flip, depth, beam, glow, reveal-3d + stagger, gold-flow |
+| `ezymap-motion-scroll.css` | scroll-progress, reveal, zoom, stagger, parallax, hero-out (gated behind `@supports` + reduced-motion) |
+| `ezymap-motion-text.css` | words, line, underline, rotator |
+| `ezymap-motion-hero.css` | spotlight, parallax, candle-rise, tick-up/down, draw, sparkle |
+| `ezymap-motion-product.css` | product-lift, sheen, live-ping, dash-flow, js-reveal |
+| `ezymap-motion-depth.css` | depth + 3D utilities (v2.7.0) |
+| `ezymap-motion-studio.css` | motion-studio scenes (signal stack, range scan, signal relay) |
+
+> [!NOTE]
+> **Every animation has a reduced-motion fallback**, and every hidden state is gated behind `html.js` so no-script content stays visible. `ezymap-hero-pointer.js` feeds `--px`/`--py`/`--mx`/`--my` to hero classes and does nothing under reduced motion.
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## 📊 Templates & Features
+
+The system ships three consumption surfaces — React, vanilla and CSS-only — plus an agent surface. All counts are read from the code, not typed twice.
+
+<div align="center">
 
 | | Count | Where |
-|---|:---:|---|
-| 🎨 Colour tokens | **34** | `tokens/tokens.json` |
-| 🔤 Type styles | **17** | Clash Display · General Sans · JetBrains Mono · Instrument Serif |
-| 📐 Spacing / radius | **14 / 8** | 4px Tailwind scale |
-| 🧊 Shadows / gradients | **8 / 7** | brushed-metal depth |
-| 🎞️ Motion tokens | **11** | durations + spring easings |
-| 📏 Breakpoints | **4** | mobile-first widths |
-| 🧩 Components | **16** | React + TypeScript + vanilla bundle |
-| 🖼️ Logos | **30** | 3D gem set, EzyMap only |
-| 🧩 Product icons | **11 products × 4 variants** | animated, extrude and glass tiles, SVG + PNG; `crypto` + `forex` from trading research |
-| 🤖 Agent surface | **llms.txt + MCP** | `docs/llms*.txt`, `mcp/server.mjs`, `scripts/manifest.mjs` |
+|:--|:--:|:--|
+| 🟩 Colour tokens | **43** | `tokens/tokens.json` |
+| 🔤 Type styles | **17** | 4 families · 4 groups |
+| 📐 Spacing / radius | **14 / 8** | 4px scale |
+| 🌑 Shadows / gradients | **8 / 7** | brushed-metal depth |
+| 🎞️ Motion tokens | **11** | durations + easings + springs |
+| 📏 Breakpoints | **4** | `bp-sm` → `bp-xl` |
+| 🧩 React components | **31** | `components/react/*.tsx` |
+| 📄 Component READMEs | **26** | `components/<Name>/README.md` |
+| 🖼️ Logo SVGs | **29** | `assets/logos/` |
+| 🧩 Product icon SVGs / PNGs | **45 / 44** | `assets/products/` · 11 products × 4 variants |
+| 🎞️ Motion stylesheets | **8** | `assets/motion/` |
+| 🧊 3D models | **5 OBJ+MTL** | `assets/3d/` + `mascot.glb` |
+| 📚 Docs files | **19** | `docs/` + previews |
+| 🤖 Agent surface | **llms.txt + MCP** | `docs/llms*.txt` · `mcp/server.mjs` |
 
-## Quick start
+</div>
 
-Install from the private GitHub repo named in `package.json` (`repository`), pinned to the `v2.7.0` tag:
+> [!NOTE]
+> **Every number above is validated, not hand-typed.** Colour/type/spacing/radius/shadow/gradient/motion/breakpoint counts come from `tokens/tokens.json`; component counts from `components/react/index.ts` and `components/index.d.ts`; asset counts from `assets/manifest.json` (generated by `scripts/build-assets.mjs`). If a listed file ever goes missing, `node scripts/manifest.mjs --list` fails — the catalog cannot silently drift.
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## 🖥️ Desk
+
+The docs are a working desk, not slides: every page is a real surface built from the tokens and components, and each one demonstrates a different control pattern.
+
+| Surface | File | Controls it demonstrates |
+|:--|:--|:--|
+| 🏛️ Showcase | [docs/index.html](docs/index.html) | light-first gallery, theme switch, section navigation |
+| 📊 Market overview desk | [docs/desk.html](docs/desk.html) | asset class / signal / order filters, Dark mode button, signal inspector dialog, feed-state specimens |
+| 🎞️ Motion playground | [docs/motion.html](docs/motion.html) | every motion utility live, with reduced-motion behaviour |
+| 🎬 Motion studio | [docs/studio.html](docs/studio.html) | scene picker, format, frame scrubber, **Open current frame** |
+| 🧊 3D viewer | [assets/3d/preview.html](assets/3d/preview.html) | `?model=ezymap-signal-stack&t=2` frozen poses, OBJ/MTL + GLB |
+| 👀 Experience preview | [docs/showcase.html](docs/showcase.html) | landing experience |
+| 📼 Preview v2 / v3 | [preview-v2.html](preview-v2.html) · [preview-v3.html](preview-v3.html) | v2.7.0 and motion/3D/product previews |
+| 🥇 Mascot preview | [preview-mascot.html](preview-mascot.html) | golden mascot 3D landing stage |
+
+### 🎛️ Theme control
+
+The package root supplies **dark defaults** for existing integrations. New public surfaces are **light-first**: set `data-theme="light"` on `html` to opt into the white canvas, forest-green actions and quiet elevation. The desk stores its own preference (`localStorage` `ezymap-desk-theme`) independently of the showcase.
+
+### 🔢 Data control
+
+All prices in the desk are illustrative snapshots in USD. Every data component labels its status — loading, waiting for first quote, empty, delayed, offline, recovered — so a stale value always sits next to its last-known time. Sample data is labelled "Sample signal" / "Live format"; never present it as real market data.
+
+### 🎬 Motion control
+
+Scenes start in a static pose until played. `data-motion="ready"` opts into a loop where the user has allowed motion; omit it for a still. With reduced motion enabled, the studio shows the static pose and disables playback and scrubbing. Video capture uses `studio.html?scene=stack&format=landscape&frame=1200` frame links (0–3999 ms over a four-second cycle).
+
+### 📦 Asset control
+
+`assets/manifest.json` catalogs every logo, product file and motion stylesheet. `node scripts/manifest.mjs` resolves assets from the CLI (`--product`, `--logo`, `--motion`, `--list`). Regenerate everything from source with `node scripts/build-assets.mjs` — never hand-edit generated outputs.
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## 🛡️ Safety
+
+A design system is a safety system: it exists so nobody ships a page that breaks the brand or the accessibility bar. The rules below are the hard rules — the same ones the MCP `ezymap_rules` tool returns to agents.
+
+| Rule | Enforced by |
+|:--|:--|
+| EzyMap is the only brand. Never present EzyAI or Macro Desk as brands; Macro Bot is an EzyMap product | `AGENTS.md`, `docs/llms.txt`, MCP rules |
+| Green leads (`#2fbf71`); gold is the premium accent, at most ~20% of any view | brand brief, tokens |
+| Losses and errors use gold, never red. The single red `status-stop` appears only in a SignalFlag reading "Stopped" | tokens, component docs |
+| Every animation honours `prefers-reduced-motion`; hidden states are gated behind `html.js` so no-script content stays visible | motion CSS, components |
+| One primary Button and one animated-edge GlowCard per view | component READMEs |
+| Never promise returns. Real figures use `mono`/`price` with tabular numerals; illustrative data is labelled | `docs/voice.md`, brand brief |
+| No emoji in UI, website or marketing headings — Lucide line icons at stroke 1.75 carry meaning | brand book |
+| Generated files are never hand-edited: edit the source (`tokens/tokens.json`, scripts) and regenerate | `AGENTS.md`, `docs/llms.txt` |
+| Text pairs must pass contrast: `muted-foreground` on `surface-elevated` is 4.25:1 — use it there only at 24px+ | tokens usage notes |
+
+### 🚨 Emergency — a wrong mark, colour or claim shipped
+
+1. **Revert the generated file first**: `git checkout -- tokens/tokens.css tokens/tokens.ts tokens/tailwind-preset.js assets/manifest.json` — they are derived and safe to restore.
+2. **Fix the source**: edit `tokens/tokens.json` or the script that generated the asset, then regenerate with `node scripts/build-tokens.mjs` / `node scripts/build-assets.mjs`.
+3. **Re-run the three gates**: `node scripts/build-tokens.mjs`, `node scripts/build-assets.mjs`, `node scripts/manifest.mjs --list`.
+4. **If a legacy brand appears** (EzyAI, Macro Desk, old money-and-arrow logo), replace it with the current lockup from `assets/logos/` and re-check every page that referenced it.
+5. **If a preview shows a stale value**, label it or remove it — an unlabelled number reads as real. Support and brand questions go to Sarah on Telegram (t.me/ezysarah).
+
+### 📜 Rights — fails-closed
+
+- **Private package, `UNLICENSED`.** Not published to npm; all rights reserved. Install only via the private GitHub repo (`github:printezy247/ezymap-design-system#v2.7.0`).
+- **Fails closed.** If a token or asset is missing, the build scripts error loudly rather than emitting a partial system. If JS is off, content stays visible (`html.js` gating). If motion is reduced, animations stop at their static poses.
+- **One source of truth.** `tokens/tokens.json` is the only file you edit for tokens; `scripts/build-assets.mjs` is the only place hand-tuned SVGs are edited. The MCP `ezymap_rules` tool returns the hard rules so agents cannot silently drift.
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## 🗺️ Roadmap
+
+<div align="center">
+
+<img src="assets/roadmap-orbit.svg" alt="Roadmap orbit: Now v2.7.0, Next light-first previews, Later registry install and theme packs" width="420">
+
+</div>
+
+- [x] **v1.0.0 — initial release** — 34 colour tokens, 8 components, the 3D gem logo set, static showcase
+- [x] **v2.0.0 — brand refresh** — EzyMap becomes the only brand; motion tokens + breakpoints; `EzyMapLogo`, `PriceTicker`; asset generator
+- [x] **v2.1.0 — type + 3D** — Clash Display / General Sans / JetBrains Mono / Instrument Serif; `Tilt`; extrude/glass/neon/ghost logo variants
+- [x] **v2.2.0 — hero motion** — animated logos, 10 motion utilities, `docs/motion.html` playground
+- [x] **v2.2.1 — 3D motion pack** — `-3d`, `-scroll`, `-text`, `-hero` stylesheets; hero gold/fintech logos; Macro Bot assets
+- [x] **v2.3.0 — product asset family** — 9 products × 4 variants; `Reveal`, `ProductIcon`; `assets/manifest.json` + `manifest.mjs`
+- [x] **v2.4.0 — agent surface** — `docs/llms*.txt`, `mcp/server.mjs`, spring tokens, `LiveBadge`, `Marquee`, `Skeleton`, `GlowCard`
+- [x] **v2.5.0 — Apple-inspired language** — type/spacing/radius/motion values refreshed
+- [x] **v2.6.0 — trading research assets** — `crypto` + `forex` product icons; `CardStack`, `CursorSpotlight`; more motion utilities
+- [x] **v2.6.1 — Macro Trader Bot** — fundamental glyph mark + gold/white/black variations
+- [x] **v2.7.0 — depth motion pack** — `Carousel3D`, `Coin3D`, `Parallax3D`; `ezymap-motion-depth.css`
+- [ ] **Unreleased — light-first foundations** — white surfaces, `data-theme="light"`, motion studio scenes (signal stack / range scan / signal relay), editable OBJ/MTL models
+- [ ] **Unreleased — live-data components** — `Sparkline`, `DeltaBadge`, `PriceFlash`, `OrderBook`, `RiskMeter`, `TradeCard`, `CandleStrip`, `SessionClock`, `HeatGrid`, `FeedStatus`
+- [ ] **Later — registry-style install** — per-component copy-paste snippets in docs (from `research/design-systems-2026.md` P1)
+- [ ] **Later — versioned theme packs** — alternate token themes as `tokens.themes.json` → generated CSS (research P2)
+- [ ] **Later — real-time 3D evaluation** — Spline (web runtime) or Rive (state machines) only if a hero needs real-time 3D; SVG/PNG stays the fallback
+
+```mermaid
+gantt
+    title Build order — foundations first, then agent surface, then depth
+    dateFormat YYYY-MM-DD
+    axisFormat %Y-%m
+    section Foundations
+    v1.0.0 initial release      :done, v1, 2026-01-01, 30d
+    v2.0.0 brand refresh        :done, v2, after v1, 40d
+    section Agent surface
+    v2.4.0 llms + MCP + manifest :done, v24, after v2, 30d
+    section Depth & motion
+    v2.7.0 depth motion + 3D    :done, v27, after v24, 45d
+    section Unreleased
+    Light-first foundations      :active, lf, after v27, 30d
+    Live-data components         :active, ld, after lf, 20d
+    section Later
+    Registry-style install       :reg, after ld, 30d
+    Versioned theme packs        :th, after reg, 25d
+```
+
+<img src="assets/divider-flow.svg" alt="" width="100%">
+
+<br>
+
+## 🚀 Quickstart
 
 ```bash
-npm install "github:<owner>/ezymap-design-system#v2.7.0"
+# install from the private repo, pinned to the v2.7.0 tag
+npm install "github:printezy247/ezymap-design-system#v2.7.0"
+
+# 1 · tokens → CSS variables, TypeScript, Tailwind preset, palette.svg
+node scripts/build-tokens.mjs
+
+# 2 · assets → SVG variants, PNG renders, manifest.json
+node scripts/build-assets.mjs
+
+# 3 · browse the local docs (tokens, components, logos, motion)
+npm run docs
 ```
 
-<details open>
-<summary><b>1 · Tokens</b> — CSS variables, type classes, TypeScript</summary>
-
-&nbsp;
+Use it in CSS, Tailwind v4, or React:
 
 ```css
 @import "@ezymap/design-system/tokens.css";
-```
-
-Every token becomes a CSS variable (`var(--primary)`, `var(--radius-xl)`, `var(--shadow-glass)`) and each type style a class (`.hero`, `.section-title`, `.price`). The same values are typed:
-
-```ts
-import { tokens } from "@ezymap/design-system/tokens";
-tokens.color.primary; // "#2fbf71"
-```
-
-</details>
-
-<details>
-<summary><b>2 · Tailwind v4</b> — map tokens onto the theme</summary>
-
-&nbsp;
-
-```css
-@import "tailwindcss";
-@import "@ezymap/design-system/tokens.css";
+@import "@ezymap/design-system/components/bundle.css"; /* includes all motion files */
 @config "@ezymap/design-system/tailwind-preset";
 ```
-
-</details>
-
-<details>
-<summary><b>3 · React components</b> — styled by <code>bundle.css</code></summary>
-
-&nbsp;
 
 ```tsx
 import "@ezymap/design-system/components/bundle.css";
@@ -103,194 +397,131 @@ import { Button, Card, SignalFlag } from "@ezymap/design-system/react";
 </Card>
 ```
 
-Prefer no build step? Load `components/bundle.js` (a classic script that sets `window.EzyMap` and expects `window.React`).
+No React? Load `components/bundle.js` (a classic script that sets `window.EzyMap` and expects `window.React`) — no build step.
 
-</details>
+### Pages
+
+| Page | File | What it is |
+|:--|:--|:--|
+| 🏛️ Showcase | [docs/index.html](docs/index.html) | tokens, components, logos, motion — light-first |
+| 📊 Market overview | [docs/desk.html](docs/desk.html) | sample session with filters and signal inspector |
+| 🎞️ Motion playground | [docs/motion.html](docs/motion.html) | every motion utility, live |
+| 🎬 Motion studio | [docs/studio.html](docs/studio.html) | scene capture + 3D orbit |
+| 👀 Experience preview | [docs/showcase.html](docs/showcase.html) | landing experience |
+| 📼 Preview v2 / v3 | [preview-v2.html](preview-v2.html) · [preview-v3.html](preview-v3.html) | v2.7.0 · motion/3D/product |
+| 🥇 Mascot preview | [preview-mascot.html](preview-mascot.html) | golden mascot 3D stage |
+| 🧊 3D viewer | [assets/3d/preview.html](assets/3d/preview.html) | OBJ/MTL + GLB models |
 
 <details>
-<summary><b>4 · Regenerate tokens</b> — after editing <code>tokens/tokens.json</code></summary>
+<summary><b>🛠 Verify the install</b></summary>
 
-&nbsp;
+<br>
 
 ```bash
-node scripts/build-tokens.mjs
+# tokens landed
+grep -- "--primary" tokens/tokens.css
+
+# the vanilla bundle exposes the components
+node -e "const b = require('./components/bundle.js'); console.log('bundle loads OK')"
+
+# every asset resolves through the manifest
+node scripts/manifest.mjs --list | head
+
+# agents can read the system
+head -20 docs/llms.txt
 ```
 
-Writes `tokens.css`, `tokens.ts`, `tailwind-preset.js` and `docs/palette.svg`. Node only, no dependencies. Motion and breakpoint tokens land as `--duration-*`, `--ease-*` and `--bp-*` variables, and in the Tailwind preset as `transitionDuration`, `transitionTimingFunction` and `screens`.
+The MCP server (`mcp/server.mjs`) is zero-dependency and answers `ezymap_summary`, `ezymap_tokens`, `ezymap_components`, `ezymap_motion`, `ezymap_assets` and `ezymap_rules` over stdio — see [mcp/README.md](mcp/README.md).
 
 </details>
 
-<details>
-<summary><b>5 · Motion + logo assets</b> — regenerate the animated set</summary>
+<img src="assets/divider-flow.svg" alt="" width="100%">
 
-&nbsp;
+<br>
 
-```bash
-node scripts/build-assets.mjs
+## 🧱 Repo Map
+
 ```
-
-Writes the animated mark, light app icon, line mark, stacked-on-light lockup and the eight product icons in `assets/`. Hand-tuned SVGs; edit the script, not the outputs.
-
-</details>
-
-> [!TIP]
-> Run `npm run docs` from the repository root and open `/docs/` on the local server to browse the tokens, components, logos and motion scenes.
-
-## Palette
-
-<p align="center"><img src="docs/palette.svg" alt="EzyMap colour palette" width="100%"></p>
-
-> [!IMPORTANT]
-> Green leads, gold is the premium accent (about 20% of any view at most). Losses use gold, never red. The single red, `status-stop`, appears only in a SignalFlag reading "Stopped".
-
-## Components
-
-| Component | Use it for | Docs |
-|---|---|---|
-| `Button` | primary (green glass), outline (gold glass), ghost | [README](components/Button/README.md) |
-| `Card` | brushed-metal panel; `lift` for clickable, `holo` for the one key panel | [README](components/Card/README.md) |
-| `HeroPill` | hero badge or live stat | [README](components/HeroPill/README.md) |
-| `SignalFlag` | signal status: running, waiting, target, break-even, stopped | [README](components/SignalFlag/README.md) |
-| `EzyMapLogo` | the EzyMap gem mark; `animated` and `withWordmark` variants | [README](components/EzyMapLogo/README.md) |
-| `PriceTicker` | scrolling live-price strip | [README](components/PriceTicker/README.md) |
-| `HudFrame` | hairline frame with gold corner brackets | [README](components/HudFrame/README.md) |
-| `StatTile` | mono data readout | [README](components/StatTile/README.md) |
-| `GridFloor` | perspective grid stage with green glow | [README](components/GridFloor/README.md) |
-| `Tilt` | pointer-tracked 3D tilt with cursor glare | [README](components/Tilt/README.md) |
-| `Reveal` | scroll-into-view reveal (JS fallback) | [README](components/Reveal/README.md) |
-| `ProductIcon` | ready-product tile, four variants | [README](components/ProductIcon/README.md) |
-| `LiveBadge` | live status pill with ping ring | [README](components/LiveBadge/README.md) |
-| `Marquee` | seamless scroll strip | [README](components/Marquee/README.md) |
-| `Skeleton` | shimmer loading placeholder | [README](components/Skeleton/README.md) |
-| `GlowCard` | card with breathing glow or border beam | [README](components/GlowCard/README.md) |
-| `CardStack` | Apple-style 3D stacked cards; the front card springs up on hover | [README](components/CardStack/README.md) |
-| `CursorSpotlight` | page-level pointer spotlight: a soft green glow follows the cursor | [README](components/CursorSpotlight/README.md) |
-
-Motion utilities ship as plain CSS in six files under `assets/motion/` (`ezymap-motion.css`, `-3d`, `-scroll`, `-text`, `-hero`, `-product`) — import them after `tokens.css` on any page, React or not. Live demos are on the [motion playground](docs/motion.html). `assets/manifest.json` catalogs every asset.
-
-### For AI agents
-
-- [`docs/llms.txt`](docs/llms.txt) / [`docs/llms-full.txt`](docs/llms-full.txt) — LLM-readable reference (tokens, components, motion, rules).
-- [`mcp/server.mjs`](mcp/server.mjs) — zero-dependency MCP server (`ezymap_summary`, `ezymap_tokens`, `ezymap_components`, `ezymap_motion`, `ezymap_assets`, `ezymap_rules`); see [mcp/README.md](mcp/README.md).
-- `node scripts/manifest.mjs` — CLI asset resolver (`--product`, `--logo`, `--motion`, `--list`).
-
-Motion utilities (`ezm-float`, `ezm-blink`, `ezm-shimmer`, `ezm-pulse-ring`, `ezm-marquee`, `ezm-rise`, `ezm-spin-slow`) ship as plain CSS in `assets/motion/ezymap-motion.css` — import it after `tokens.css` on any page, React or not.
-
-## How it fits together
-
-```mermaid
-flowchart LR
-  A[tokens/tokens.json<br/>source of truth] -->|build-tokens.mjs| B[tokens.css]
-  A --> C[tokens.ts]
-  A --> D[tailwind-preset.js]
-  B --> E[components/bundle.css]
-  E --> F[components/react/*.tsx]
-  B --> G[docs/index.html]
-  E --> G
-```
-
-## Repo map
-
-<details>
-<summary><b>Show the folder tree</b></summary>
-
-```text
 ezymap-design-system/
-├── tokens/        tokens.json (source) · tokens.css · tokens.ts · tailwind-preset.js
-├── components/    bundle.js/.css · index.d.ts · react/*.tsx · <Name>/README.md
-├── assets/        logos · products · motion · telegram · social · website · ambassador · imagery · illustrations
-├── docs/          index.html showcase · voice.md · brand-brief.md · palette.svg
-├── scripts/       build-tokens.mjs · build-assets.mjs
-└── .github/       workflows/pages.yml
+├── tokens/
+│   ├── tokens.json               source of truth — the only file you edit for tokens
+│   ├── tokens.css                generated CSS variables + type classes
+│   ├── tokens.ts                 generated typed tokens
+│   └── tailwind-preset.js        generated Tailwind v4 preset
+├── components/
+│   ├── react/*.tsx               31 React components (source)
+│   ├── bundle.js                 vanilla bundle — sets window.EzyMap (needs window.React)
+│   ├── bundle.css                all component styles + motion imports
+│   ├── index.d.ts                typed props for every component
+│   └── <Name>/README.md          26 per-component docs
+├── assets/
+│   ├── logos/                    29 SVGs · 3D gem set, brand lockups, marks
+│   ├── products/                 45 SVGs · 44 PNGs — 11 products × 4 variants
+│   ├── motion/                   8 stylesheets + hero-pointer.js
+│   ├── 3d/                       5 OBJ+MTL pairs · mascot.glb · poster · preview.html
+│   ├── telegram/ · social/ · website/ · ambassador/ · imagery/ · illustrations/
+│   ├── ezyai-logos/             reference assets for the docs page — not a brand
+│   └── manifest.json             generated catalog of every asset
+├── docs/
+│   ├── index.html                showcase
+│   ├── desk.html/.css/.js        market overview desk
+│   ├── motion.html               motion playground
+│   ├── studio.html/.css/.js + studio.md   motion studio + capture guide
+│   ├── showcase.html/.css/.js    experience preview
+│   ├── voice.md · brand-brief.md · 3d-pipeline-decision.md · mascot-landing-integration.md
+│   ├── llms.txt · llms-full.txt  LLM-readable reference
+│   ├── palette.svg               generated palette
+│   └── evidence/                 capture evidence
+├── scripts/
+│   ├── build-tokens.mjs          tokens.json → css/ts/tailwind/palette
+│   ├── build-assets.mjs          SVG variants + PNG renders + manifest.json
+│   ├── build-macro-logos.mjs · build-mascot-glb.mjs · generate-3d-assets.py · render-telegram-pfp.py
+│   └── manifest.mjs              CLI asset resolver
+├── mcp/                          server.mjs · README.md
+├── research/                     design-systems-2026.md
+├── .github/workflows/pages.yml   GitHub Pages deploy (main)
+├── preview-v2.html · preview-v3.html · preview-mascot.html · showcase-v2.png
+├── AGENTS.md · CHANGELOG.md · LICENSE · package.json · README.md
 ```
 
-</details>
+<div align="center">
 
----
+| | Count |
+|:--|:--:|
+| 🟩 Colour tokens | **43** |
+| 🔤 Type styles | **17** |
+| 🧩 React components | **31** |
+| 📄 Component READMEs | **26** |
+| 🖼️ Logo SVGs | **29** |
+| 🧩 Product icon SVGs / PNGs | **45 / 44** |
+| 🎞️ Motion stylesheets | **8** |
+| 🧊 3D models | **5** |
+| 📚 Docs files | **19** |
+| 🤖 Agent surface | **llms.txt + MCP** |
 
-## Brand book
+</div>
 
-EzyMap is a trading desk that lives inside Telegram. The public interface follows the [light-first brand brief](docs/brand-brief.md). The following guidance documents the original dark art direction for legacy integrations and campaign artwork.
+> [!NOTE]
+> The tree above lists only paths that exist in this repo. Generated files (`tokens.css`, `tokens.ts`, `tailwind-preset.js`, `assets/manifest.json`, palette) are outputs — edit their sources and regenerate, never hand-edit them.
 
-### Brand facts
+<img src="assets/divider-flow.svg" alt="" width="100%">
 
-- **Brand name:** EzyMap. Write it exactly so: capital E, capital M, one word. The product/desk name is **EzyMap ALGO** on the website and **EzyMap Algo** for the Telegram channel.
-- **Main platform:** the Telegram channel **EzyMap Algo**. Every primary CTA leads there ("Join Free Channel").
-- **One name only:** the brand is EzyMap and nothing else. Never show the channel's previous name, its old money-and-arrow logo or old social handles in any work. Visible CTAs point to t.me/ezymap; the website's current domain is used only as a link target, never as visible branding.
-- **Ambassador:** **Jack**, founder of EzyMap ALGO and a 10+ year trading veteran. Present Jack by name, role and track record. Never describe Jack's appearance or how he is shown. Do not call him faceless, anonymous or hidden.
-- **Admin / support:** **Sarah**, on Telegram at t.me/ezysarah. Use "Ask Sarah" or "Message Sarah on Telegram" for help and support links.
-- **Theme:** 3D, professional and futuristic. Use brushed metal, bevels, depth and isometric forms, plus a light layer of tech detail: perspective grid floors, hairline frames with gold corner brackets, orbit rings and mono data labels. Keep it restrained; the futuristic layer supports the content and never competes with it. Avoid flat, playful or cartoonish styles, neon overload and sci-fi clichés.
+<div align="center">
 
-### Content fundamentals
+<br>
 
-- **Voice: two registers.**
-  - **Website, ebooks and product UI:** a calm, experienced desk speaking to you. Use confident, specific, plain English, and back claims with mechanics, not hype. For example: "Every call carries entry, stop and targets, posted live with a timestamp you can verify."
-  - **Telegram channel posts:** Jack speaking to his members, in casual Manglish (Malay and English mixed). Keep lines short and punchy, ask the reader a question, and close with an engagement call ("Tap 🔥 for the indicator", "Nak lagi ke mapping harini?"). Emoji are welcome here, usually one or two per post (🤔 😱 😉 😁 🔥 📈). Real examples: "Hmmm... Gold otw to 3,950 kah 🤔", "Berhabuk dah channel ni... 😷 Bagi Jack sapu² jap, then I'll upload the mapping for today. Standby!", "Jangan jadi haloba sebab nak withdraw. Be discipline."
-- **Mapping post format:** a header line (`EZYMAP | 01 Oct 2026 | 📈`), then "Jack's Plan:" with one bullet per level reaction (Hold > S1 → look for continuation; Break & reclaim R1 → watch R2; Rejection at R1 → wait S1 pullback; S1 break → bullish weakens → S2), then an "Invalidation:" line with the exact price. Setup posts list confluences as a numbered list (Daily SBR level, H4 fresh resistance, M30 multiple rejections) and end with hashtags (#EzyMap #XAUUSD #JackMappingSetup). Chart screenshots carry the t.me/ezymap watermark.
-- **Person:** address the reader as "you". The desk speaks as "we" or in the third person ("the desk trades"). Jack is quoted in the first person only inside his quote ("Consistent wins come from consistent methodology.").
-- **Casing:** use sentence case for headings and buttons ("Join Free Channel" and "See packages" are the house exceptions, so copy them as written). Uppercase only via `label-caps`, `eyebrow` and `flag` styles, never typed in caps.
-- **Numbers:** show real figures in `mono` (`price` style) with tabular numerals. Never promise returns. Use "Sample signal" and "Live format" labels for illustrative data.
-- **Emoji:** none in UI, the website, ebooks or marketing headings, where Lucide line icons carry meaning instead. Telegram posts are the exception (see Voice).
-- **Real copy to model:**
-  - Hero: "Professional trading signals, delivered live to your phone."
-  - Sub: "Forex, commodities and crypto analysis from a 10-year veteran trader, delivered on Telegram with full entry, stop and target transparency."
-  - Close: "Start with the free channel today." / "No payment, no commitment."
+<img src="assets/logos/ezymap-3d-mark.svg" alt="" width="110">
 
-### Visual foundations
+### EzyMap design system
 
-#### Colour
-- Ground every page on `background`, panels on `surface`, raised panels on `surface-elevated`. The palette is green, gold, black and white only. Never add blue, purple or rainbow accents.
-- **Green leads.** `primary` (#2fbf71) is for primary CTAs, live states, links and eyebrows. `primary-glow` (#0f7a4a) is the preferred deep green for large fills, the dark end of `gradient-green` and button bevels. Never use `primary-glow` as text on dark grounds.
-- **Gold is the premium accent.** `accent` (#c9a13a) is for outline CTAs, prices, premium tiers, numerals and focus rings. Use it on no more than about 20% of any view.
-- **White** is `foreground` for headings and key figures. Paragraphs use `body-text`, and secondary labels use `muted-foreground`.
-- Losses and errors use gold (`market-down`, `destructive`), not red. Always pair them with an arrow, sign or word, because up and down differ by hue alone. The single red, `status-stop`, appears only in a SignalFlag reading "Stopped".
-- Text pairs that pass: `foreground`, `body-text`, `primary` and `accent` on any surface; `primary-foreground` on `primary`; `accent-foreground` on `accent`. `muted-foreground` on `surface-elevated` is 4.25:1, so use it there only at 24px or larger.
+<sub>Tokens · React · Tailwind v4 · vanilla bundle · motion · 3D assets · llms.txt + MCP</sub>
 
-#### Depth: the 3D feel
-- Cards use `gradient-metal` with a `border` hairline and `shadow-glass`, which adds an inset top highlight and a bevelled bottom for brushed-metal depth. On hover (`Card lift`), raise the card 3px and use `shadow-card-hover`.
-- Primary buttons are bevelled glass. The gradient runs from a lighter green into `primary` and then `primary-glow`, with `shadow-button-primary`. Pressing a button scales it to 0.97 and inverts the bevel.
-- Floating layers (modals, popovers) use `shadow-elevated`. Shadows are neutral black. The only coloured halo is the green under primary buttons and lifted cards.
-- Isometric cubes, stepped order books, stacked isometric slabs (the tier images) and 3D-tilted ebook covers (`shadow-book`, rotateY −18°) are the house motifs. Use perspective transforms, not drop-shadow stacks.
-- The futuristic layer: a perspective grid floor in `primary` at 12–14% opacity fading into `background`, hairline frames in `accent` at about 22% opacity with solid gold corner brackets, and a soft radial `primary` glow behind the hero object. Use one of these per surface, two at most. In components: `GridFloor` is the grid floor plus glow stage, `HudFrame` is the bracketed frame, `Card holo` is the one glowing key panel per view, and `StatTile` is the mono data readout.
-- Use `gradient-brand` (green → gold) at most once per page, for the CTA band, a gradient tick or one brand phrase.
+<sub>**Private package — not published to npm.** Sample data is illustrative, never real market data. EzyMap is the only brand.</sub>
 
-#### Type
-- Fonts load from Fontshare (Clash Display 400–700, General Sans 400–700) and Google Fonts (Instrument Serif, JetBrains Mono 400–600). `tokens.css` and `bundle.css` already `@import` both; the previous families (Space Grotesk, Inter Tight, IBM Plex Mono) stay loaded as fallbacks.
-- Set headings in `display` (Clash Display 400–600, −0.022em): `hero` for the h1 (1.1 leading) and `section-title` for h2s (1.15). On mobile, step down to `hero-mobile` and `section-title-mobile`. One italic `display-accent` (Instrument Serif) per view is allowed inside a headline.
-- Set UI and copy in `sans` (General Sans): `body` for paragraphs and `body-sm` for most UI.
-- Set numbers, prices and eyebrows in `mono` (JetBrains Mono). Each section opens with an `eyebrow` in `primary`, then a `section-title`, then a `lead` or `body` subtitle in `body-text`.
+<sub>UNLICENSED · © EzyMap · [Changelog](CHANGELOG.md)</sub>
 
-#### Spacing, radii, layout
-- Use the 4px Tailwind scale. Pad cards with `space-6`, gap grids with `space-8` and pad sections vertically with `space-20`. On phones, use a `space-4` gutter.
-- Controls are at least `control-md` (44px) tall.
-- Radii: buttons use 8px corners at sm and md and 10px at lg (`radius-button-lg`), cards use `radius-xl` (16px), hero panels and modals use `radius-2xl` (20px), and pills and flags use `radius-full`.
-- Centre content in a max-width column. Section headers are centred, with a max width of about 672px.
+<br>
 
-#### Motion
-- Motion is functional: a running signal's dot pulses, a pending one blinks, live rails sweep, and the logo's orbit comet circles once per view. Durations and easings are tokens (`duration-*`, `ease-*`); animate transform and opacity only, and remove every transform and loop under `prefers-reduced-motion`. Ready-made utilities live in `assets/motion/ezymap-motion.css`.
+<img src="assets/divider-flow.svg" alt="" width="100%">
 
-#### States
-- Focus: a 2px `accent` ring offset by 2px from `background`.
-- Disabled: 50% opacity, no pointer.
-- Hover: borders go from `border` to `border-hover`, and lifted cards pick up a green underglow.
-
-### Iconography
-- Use Lucide icons at stroke width 1.75, coloured with `primary` or `accent` and sized 14–20px beside text. No emoji and no filled icon sets.
-- Logos live in `assets/logos`. The primary mark is the 3D EzyMap gem: a faceted diamond with a green crown and gold base, carrying a gold rising route line and wrapped in a gold orbit ring. Use `ezymap-3d-horizontal-on-dark.svg` as the default lockup, the app icon for avatars and Telegram, and the ring-less favicon below 48px. EzyMap is the only brand. Earlier brand marks are not part of this system. One icon tile per ready product (channel, Mini App, gated bot, live ticker, calculators, exchanges & bots, EzyMapPro, ebooks, Macro Bot) lives in `assets/products` — each in four variants (base, animated, extruded 3D, glass) as SVG plus a 256px PNG.
-
-### Imagery
-- Product photography is cinematic, dark and low-key, lit in green and gold, showing trading desks, monitors and devices. See `assets/imagery`.
-- Jack appears only in the `assets/ambassador` images. Show him as a successful, composed professional: tailored suits, a trading desk with a city skyline, a luxury car, a high-rise balcony at golden hour. Warm gold light is the common thread. Caption with his name and role ("Jack, founder of EzyMap ALGO") and never comment on how he is pictured. Never use stock faces or generate new likenesses of him.
-- Only the photos in `assets/ambassador` show Jack; never use any other person or silhouette as Jack. In social posts and Telegram banners, the golden-hour lifestyle images work well with a `background` panel or `gradient-metal` card holding the copy.
-- Product diagrams in `assets/illustrations` are isometric and drawn in the brand palette on `background`.
-- `assets/website` holds the four package tier images (16:9, one stacked slab per tier level, green for Beginner and Pro, gold for Premium and Elite) and the two ebook covers. `assets/telegram` and `assets/social` holds the Telegram channel banner (1280×320) and the social share image (1200×630).
-
-<details>
-<summary><b>Not synced</b> — what this release leaves out</summary>
-
-- The 3D gem set in `assets/logos` is the only logo set. No legacy logo or favicon is included.
-- Fonts are CDN-hosted (Fontshare + Google Fonts), so no font files are stored.
-- Components are authored in this repo (`components/react/*.tsx`) and compiled to `bundle.js`/`bundle.css` by hand — no build step. Button, Card, HeroPill, SignalFlag, EzyMapLogo, HudFrame, StatTile, GridFloor, PriceTicker, Tilt, Reveal, ProductIcon, LiveBadge, Marquee, Skeleton and GlowCard each ship a React version, vanilla-bundle export and README. Select, Sonner, SignalCard and landing-page sections were not brought in.
-- Skipped variables: `--gradient-glow`, `--gradient-gold-glow` and `--shadow-inset-gold` (all `none`). Animated neon CTA styles were also skipped.
-
-</details>
+</div>

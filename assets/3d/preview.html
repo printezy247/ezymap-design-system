@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EzyMap 3D asset preview</title>
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <style>
   html, body { margin: 0; height: 100%; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
@@ -34,6 +33,63 @@
   }
 }
 </script>
+<!-- meta:start -->
+<title>EzyMap 3D asset viewer</title>
+<meta name="description" content="Interactive OBJ and GLB viewer for EzyMap 3D assets.">
+<link rel="canonical" href="https://printezy247.github.io/ezymap-design-system/assets/3d/preview.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EzyMap design system">
+<meta property="og:title" content="EzyMap 3D asset viewer">
+<meta property="og:description" content="Interactive OBJ and GLB viewer for EzyMap 3D assets.">
+<meta property="og:url" content="https://printezy247.github.io/ezymap-design-system/assets/3d/preview.html">
+<meta property="og:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EzyMap 3D asset viewer">
+<meta name="twitter:description" content="Interactive OBJ and GLB viewer for EzyMap 3D assets.">
+<meta name="twitter:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#organization",
+   "name": "EzyMap",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "logo": "https://printezy247.github.io/ezymap-design-system/assets/logos/ezymap-3d-appicon.svg",
+   "sameAs": [
+    "https://t.me/ezymap"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#website",
+   "name": "EzyMap design system",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "publisher": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://printezy247.github.io/ezymap-design-system/assets/3d/preview.html#page",
+   "url": "https://printezy247.github.io/ezymap-design-system/assets/3d/preview.html",
+   "name": "EzyMap 3D asset viewer",
+   "description": "Interactive OBJ and GLB viewer for EzyMap 3D assets.",
+   "isPartOf": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#website"
+   },
+   "about": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
 </head>
 <body>
 <header>
@@ -54,7 +110,7 @@
 <div id="error" hidden></div>
 <div id="stage"></div>
 <p id="fallback">If the 3D viewer is unavailable, preview the scenes and download the models in the <a href="../../docs/studio.html">motion studio</a>.</p>
-<section id="file-fallback" aria-live="polite"><img src="./mascot-poster.webp" alt="Golden mascot poster"><p><strong>Poster preview shown.</strong> Browser security blocks local OBJ/MTL fetches from a <code>file://</code> tab. Open the <a href="../../preview-mascot.html">golden mascot preview</a> for the landing-page hero, or serve this docs folder over HTTP for interactive OBJ controls.</p></section>
+<section id="file-fallback" aria-live="polite"><img src="./mascot-poster.webp" alt="Golden mascot poster" width="768" height="768"><p><strong>Poster preview shown.</strong> Browser security blocks local OBJ/MTL fetches from a <code>file://</code> tab. Open the <a href="../../preview-mascot.html">golden mascot preview</a> for the landing-page hero, or serve this docs folder over HTTP for interactive OBJ controls.</p></section>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>EzyMap golden mascot · 3D preview</title>
   <link rel="icon" type="image/svg+xml" href="./assets/logos/ezymap-3d-favicon.svg">
-  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="./tokens/tokens.css">
   <style>
-    :root { --ink:#f7fbf8; --muted:#b5c9bc; --line:#355441; --green:#8ade65; --gold:#d0a84c; --dark:#0b150f; }
+    :root { --ink:var(--foreground); --muted:var(--muted-foreground); --line:var(--border); --green:var(--primary); --gold:var(--accent); --dark:var(--background); }
     * { box-sizing:border-box; } html,body { margin:0; min-height:100%; background:var(--dark); color:var(--ink); font-family:var(--font-sans); } body { overflow-x:hidden; }
     .shell { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; background:radial-gradient(circle at 50% 35%,#204631 0,#0b150f 55%); }
     header { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(1rem,4vw,3.5rem); border-bottom:1px solid #35544180; background:#0b150fcc; backdrop-filter:blur(16px); }
@@ -20,25 +20,73 @@
     @media(prefers-reduced-motion:reduce) { button,a.button { transition:none; } .poster--fallback img { animation:none; transform:none; } }
   </style>
   <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<!-- meta:start -->
+<title>Golden mascot 3D preview</title>
+<meta name="description" content="Interactive 3D golden mascot hero for the EzyMap landing page.">
+<link rel="canonical" href="https://printezy247.github.io/ezymap-design-system/preview-mascot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EzyMap design system">
+<meta property="og:title" content="Golden mascot 3D preview">
+<meta property="og:description" content="Interactive 3D golden mascot hero for the EzyMap landing page.">
+<meta property="og:url" content="https://printezy247.github.io/ezymap-design-system/preview-mascot.html">
+<meta property="og:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golden mascot 3D preview">
+<meta name="twitter:description" content="Interactive 3D golden mascot hero for the EzyMap landing page.">
+<meta name="twitter:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#organization",
+   "name": "EzyMap",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "logo": "https://printezy247.github.io/ezymap-design-system/assets/logos/ezymap-3d-appicon.svg",
+   "sameAs": [
+    "https://t.me/ezymap"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#website",
+   "name": "EzyMap design system",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "publisher": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://printezy247.github.io/ezymap-design-system/preview-mascot.html#page",
+   "url": "https://printezy247.github.io/ezymap-design-system/preview-mascot.html",
+   "name": "Golden mascot 3D preview",
+   "description": "Interactive 3D golden mascot hero for the EzyMap landing page.",
+   "isPartOf": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#website"
+   },
+   "about": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
 </head>
 <body><div class="shell">
-  <header><a href="./preview-v3.html"><img src="./assets/logos/ezymap-3d-horizontal-on-dark.svg" alt="EzyMap design system"></a><nav><a href="./docs/showcase.html">Experience preview</a><a href="./docs/mascot-landing-integration.md">Landing handoff note</a><a href="./assets/3d/preview.html">3D asset viewer</a></nav></header>
-  <main><section class="copy"><p class="eyebrow">EzyMap / golden mascot</p><h1>Give the desk a <em>face.</em></h1><p class="lead">A reusable 3D hero for the landing page. The mascot scans the scene, finds the mark, and settles into a calm loop that still reads when the motion is paused.</p><div class="actions"><button id="motion" class="primary" type="button">Pause motion</button><button id="reset" type="button">Reset camera</button><a class="button" href="./docs/showcase.html#products">See product stories ↗</a></div></section><section class="stage" id="stage" aria-label="Interactive 3D golden mascot preview"><div class="grid"></div><div class="poster"><img src="./assets/3d/mascot-poster.webp" alt="Golden mascot poster"></div><div class="stage-label"><span>Scene / 01</span><b>Golden mascot</b></div><div class="stage-status" id="status" role="status">Loading 3D…</div><div class="stage-footer"><span>Drag to orbit · scroll to zoom</span><span>Landing hero candidate</span></div></section></main>
+  <header><a href="./preview-v3.html"><img src="./assets/logos/ezymap-3d-horizontal-on-dark.svg" alt="EzyMap design system" width="1210" height="400"></a><nav><a href="./docs/showcase.html">Experience preview</a><a href="./docs/mascot-landing-integration.md">Landing handoff note</a><a href="./assets/3d/preview.html">3D asset viewer</a></nav></header>
+  <main><section class="copy"><p class="eyebrow">EzyMap / golden mascot</p><h1>Give the desk a <em>face.</em></h1><p class="lead">A reusable 3D hero for the landing page. The mascot scans the scene, finds the mark, and settles into a calm loop that still reads when the motion is paused.</p><div class="actions"><button id="motion" class="primary" type="button">Pause motion</button><button id="reset" type="button">Reset camera</button><a class="button" href="./docs/showcase.html#products">See product stories ↗</a></div></section><section class="stage" id="stage" aria-label="Interactive 3D golden mascot preview"><div class="grid"></div><div class="poster"><img src="./assets/3d/mascot-poster.webp" alt="Golden mascot poster" width="768" height="768"></div><div class="stage-label"><span>Scene / 01</span><b>Golden mascot</b></div><div class="stage-status" id="status" role="status">Loading 3D…</div><div class="stage-footer"><span>Drag to orbit · scroll to zoom</span><span>Landing hero candidate</span></div></section></main>
   <footer><span>EzyMap design system · 3D preview</span><a href="./docs/studio.html">Open motion studio ↗</a></footer>
 </div>
 <script type="module">
-  import * as THREE from 'three';
-  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-  const stage=document.querySelector('#stage'), status=document.querySelector('#status'), motionButton=document.querySelector('#motion'), resetButton=document.querySelector('#reset');
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'); let motionOn=!reduced.matches;
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.setClearColor(0,0); stage.append(renderer.domElement); renderer.domElement.id='canvas';
-  const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(35,1,.01,100); camera.position.set(0,.35,3.2); const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.minDistance=1.6; controls.maxDistance=5; controls.target.set(0,.1,0);
-  scene.add(new THREE.HemisphereLight(0xfff1c6,0x0b160e,2)); const key=new THREE.DirectionalLight(0xfff4ce,3); key.position.set(2,3,4); scene.add(key); const rim=new THREE.DirectionalLight(0x8ade65,1.2); rim.position.set(-3,1,-2); scene.add(rim);
-  const ground=new THREE.Mesh(new THREE.CircleGeometry(1.5,64),new THREE.MeshBasicMaterial({color:0x8ade65,transparent:true,opacity:.08,side:THREE.DoubleSide})); ground.rotation.x=-Math.PI/2; ground.position.y=-.7; scene.add(ground);
-  let mascot,baseY=0,animateMascot=()=>{}; const clock=new THREE.Clock();
-  function resize(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();} addEventListener('resize',resize); resize();
-  function frameMascot(){ if(!mascot) return; const box=new THREE.Box3().setFromObject(mascot); const size=box.getSize(new THREE.Vector3()); const center=box.getCenter(new THREE.Vector3()); const radius=Math.max(size.x,size.y,size.z)/2||1; controls.target.copy(center); camera.position.copy(center).add(new THREE.Vector3(radius*.22,radius*.18,radius*2.15)); camera.near=radius/100; camera.far=radius*100; camera.updateProjectionMatrix(); controls.update(); }
+  import { mountMascotStage } from './components/mascot-stage.js';
+  const stage=document.querySelector('#stage'), motionButton=document.querySelector('#motion'), resetButton=document.querySelector('#reset');
+  // Part-level mascot choreography stays page-specific; the stage owns the plumbing.
   function buildMascotAnimator(root){
     const named=(prefix)=>{const found=[];root.traverse((node)=>{if(node.isMesh&&node.name.startsWith(prefix))found.push(node);});return found;};
     const head=named('head'), eyes=named('eye_'), logo=named('logo_'), torso=named('torso'), road=[...named('road_dash_'),...named('road_traveler')];
@@ -48,7 +96,7 @@
       // Match the original mascot scene: the mascot breathes, scans, blinks and locks onto the mark.
       root.rotation.y=0.22*Math.sin(t*.7);
       root.rotation.x=0.035*Math.sin(t*.55);
-      root.position.y=baseY+Math.sin(t*1.15)*.035;
+      root.position.y=root.userData.baseY+Math.sin(t*1.15)*.035;
       head.forEach((mesh)=>{mesh.rotation.y=.24*Math.sin(t*.75);mesh.rotation.x=.08+.06*Math.sin(t*.9);});
       eyes.forEach((mesh)=>{mesh.rotation.y=.08*Math.sin(t*1.1);});
       const blink=Math.max(0,Math.sin(t*1.46))*Math.max(0,Math.sin(t*1.46));
@@ -58,8 +106,8 @@
       baseRoad.forEach(({mesh,z},index)=>{mesh.position.z=z+((t*(index%2?.12:.08))%0.22);});
     };
   }
-  new GLTFLoader().load('./assets/3d/mascot.glb',(gltf)=>{ mascot=gltf.scene; mascot.traverse((n)=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}}); mascot.scale.setScalar(1.25); mascot.position.y=-.45; baseY=mascot.position.y; scene.add(mascot); animateMascot=buildMascotAnimator(mascot); frameMascot(); stage.classList.add('is-ready'); status.textContent='Ready · mascot animating'; },undefined,()=>{ document.querySelector('.poster').classList.add('poster--fallback'); status.textContent='Poster motion · serve docs for 3D controls'; });
-  function frame(){controls.reset();camera.position.set(0,.35,3.2);controls.target.set(0,.05,0);controls.update();} resetButton.onclick=frame; motionButton.onclick=()=>{motionOn=!motionOn;motionButton.textContent=motionOn?'Pause motion':'Play motion';}; reduced.addEventListener('change',()=>{motionOn=!reduced.matches;motionButton.textContent=motionOn?'Pause motion':'Play motion';});
-  function loop(){requestAnimationFrame(loop); const t=clock.getElapsedTime(); if(mascot&&motionOn) animateMascot(t); controls.update();renderer.render(scene,camera);} loop();
+  const stage3d=mountMascotStage(stage,{ model:'./assets/3d/mascot.glb', animate:buildMascotAnimator });
+  motionButton.onclick=()=>{ const off=stage.toggleAttribute('data-motion-off'); motionButton.textContent=off?'Play motion':'Pause motion'; };
+  resetButton.onclick=()=>stage3d.resetCamera();
 </script></body>
 </html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EzyMap brand sheet · deck</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../docs/print.css">
+</head>
+<body>
+<section class="page" data-layout="cover">
+  <p class="eyebrow">EzyMap design system · print specimen</p>
+  <h1>One palette.<br>Every surface.</h1>
+  <p>Brand sheet generated from <code>tokens/tokens.json</code>. The PDF is rendered by <code>scripts/render-pdf.mjs</code> through headless Chrome, so this HTML is the single source for web and print.</p>
+  <div data-slot="hero">
+    <img src="../assets/social/banner-og-1200x630.png" data-ratio="16/9" width="1200" height="630" alt="EzyMap social banner">
+  </div>
+  <footer><span>EzyMap design system</span><span>Cover</span></footer>
+</section>
+
+<section class="page" data-layout="palette">
+  <p class="eyebrow">Colour</p>
+  <h2>Palette</h2>
+  <p>Green leads, gold accents, grounded on the near-black stage or the white work surface.</p>
+  <div class="swatch-row">
+    <div class="swatch"><i style="background:var(--primary)"></i><span>primary</span></div>
+    <div class="swatch"><i style="background:var(--accent)"></i><span>accent</span></div>
+    <div class="swatch"><i style="background:var(--background)"></i><span>background</span></div>
+    <div class="swatch"><i style="background:var(--surface-elevated)"></i><span>surface-elevated</span></div>
+    <div class="swatch"><i style="background:var(--foreground)"></i><span>foreground</span></div>
+    <div class="swatch"><i style="background:var(--status-stop)"></i><span>status-stop</span></div>
+  </div>
+  <p>Losses use gold, never red. <code>status-stop</code> red appears only in SignalFlag "Stopped".</p>
+  <footer><span>EzyMap design system</span><span>Palette</span></footer>
+</section>
+
+<section class="page" data-layout="type">
+  <p class="eyebrow">Type</p>
+  <h2>Type scale</h2>
+  <div class="type-specimen">
+    <div><code>hero</code><span class="hero">See the move.</span></div>
+    <div><code>section-title</code><span class="section-title">Everything lands in one Telegram feed</span></div>
+    <div><code>lead</code><span class="lead">Professional trading signals, delivered live to your phone.</span></div>
+    <div><code>body</code><span class="body">Body copy for paragraphs, set in General Sans with generous line height.</span></div>
+    <div><code>price</code><span class="price">64,120.00</span></div>
+    <div><code>eyebrow</code><span class="eyebrow">Eyebrow label</span></div>
+  </div>
+  <footer><span>EzyMap design system</span><span>Type</span></footer>
+</section>
+
+<section class="page" data-layout="depth">
+  <p class="eyebrow">Depth</p>
+  <h2>3D on paper</h2>
+  <p>PDF cannot carry live 3D, so depth ships as rendered stills plus flat 3D faces. The interactive stage stays on the web page this deck links from.</p>
+  <div class="depth-grid">
+    <figure data-slot="still">
+      <img src="../assets/3d/turntable/angle-000.png" data-ratio="1/1" width="1200" height="1200" alt="Golden mascot 3D model, front angle">
+      <figcaption>mascot.glb · rendered turntable still</figcaption>
+    </figure>
+    <figure>
+      <div class="cube" aria-hidden="true"><b></b><b></b><b></b></div>
+      <figcaption>ezm-cube-3d · flat print faces</figcaption>
+    </figure>
+  </div>
+  <footer><span>EzyMap design system</span><span>Depth</span></footer>
+</section>
+</body>
+</html>

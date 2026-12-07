@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EzyMap motion — playground</title>
-<meta name="description" content="Every EzyMap motion utility, live. Copy the class, paste the CSS.">
 <link rel="icon" type="image/svg+xml" href="../assets/logos/ezymap-3d-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="../tokens/tokens.css">
 <link rel="stylesheet" href="../components/bundle.css">
 <style>
@@ -43,11 +42,68 @@
   a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   @media (max-width: 640px) { h1 { font-size: 34px; } h2 { font-size: 26px; } nav { display: none; } }
 </style>
+<!-- meta:start -->
+<title>Motion playground</title>
+<meta name="description" content="Every EzyMap motion utility, live. Copy the class, paste the CSS.">
+<link rel="canonical" href="https://printezy247.github.io/ezymap-design-system/docs/motion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EzyMap design system">
+<meta property="og:title" content="Motion playground">
+<meta property="og:description" content="Every EzyMap motion utility, live. Copy the class, paste the CSS.">
+<meta property="og:url" content="https://printezy247.github.io/ezymap-design-system/docs/motion.html">
+<meta property="og:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Motion playground">
+<meta name="twitter:description" content="Every EzyMap motion utility, live. Copy the class, paste the CSS.">
+<meta name="twitter:image" content="https://printezy247.github.io/ezymap-design-system/assets/social/banner-og-1200x630.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#organization",
+   "name": "EzyMap",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "logo": "https://printezy247.github.io/ezymap-design-system/assets/logos/ezymap-3d-appicon.svg",
+   "sameAs": [
+    "https://t.me/ezymap"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://printezy247.github.io/ezymap-design-system/#website",
+   "name": "EzyMap design system",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/",
+   "publisher": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://printezy247.github.io/ezymap-design-system/docs/motion.html#page",
+   "url": "https://printezy247.github.io/ezymap-design-system/docs/motion.html",
+   "name": "Motion playground",
+   "description": "Every EzyMap motion utility, live. Copy the class, paste the CSS.",
+   "isPartOf": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#website"
+   },
+   "about": {
+    "@id": "https://printezy247.github.io/ezymap-design-system/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- meta:end -->
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a href="index.html"><img src="../assets/logos/ezymap-3d-horizontal-on-light.svg" alt="EzyMap"></a>
+    <a href="index.html"><img src="../assets/logos/ezymap-3d-horizontal-on-light.svg" alt="EzyMap" width="1210" height="400"></a>
     <nav aria-label="Sections">
       <a href="index.html">Showcase</a><a href="#core">Core</a><a href="#3d">3D</a><a href="#scroll">Scroll</a><a href="#text">Text</a><a href="#hero">Hero</a><a href="#product">Product</a>
     </nav>
@@ -165,7 +221,7 @@
     <h2>Product motion</h2>
     <p class="file-note">Tile hovers, sheen, live pings, dash flow and the Reveal component's styles.</p>
     <div class="grid">
-      <div class="tile"><div class="stage"><div class="ezm-product-lift ezm-sheen" tabindex="0" style="width:88px;height:88px;border-radius:20px;background:var(--gradient-metal);border:1px solid var(--border);display:flex;align-items:center;justify-content:center"><img src="../assets/products/ezymap-channel-icon.svg" alt="" style="width:56px;height:56px"></div></div><div class="meta"><b>ezm-product-lift + ezm-sheen</b><code>.ezm-product-lift .ezm-sheen</code><p>Hover lift + sheen sweep.</p></div></div>
+      <div class="tile"><div class="stage"><div class="ezm-product-lift ezm-sheen" tabindex="0" style="width:88px;height:88px;border-radius:20px;background:var(--gradient-metal);border:1px solid var(--border);display:flex;align-items:center;justify-content:center"><img src="../assets/products/ezymap-channel-icon.svg" alt="" style="width:56px;height:56px" width="64" height="64"></div></div><div class="meta"><b>ezm-product-lift + ezm-sheen</b><code>.ezm-product-lift .ezm-sheen</code><p>Hover lift + sheen sweep.</p></div></div>
       <div class="tile"><div class="stage"><span class="ezm-live-ping is-live" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9999px;border:1px solid var(--border);background:var(--surface-elevated);font-size:13px;font-weight:600"><span style="width:8px;height:8px;border-radius:99px;background:var(--primary)"></span>LIVE</span></div><div class="meta"><b>ezm-live-ping</b><code>.ezm-live-ping.is-live</code><p>Expanding ping ring.</p></div></div>
       <div class="tile"><div class="stage"><svg width="200" height="48" viewBox="0 0 200 48" aria-hidden="true"><defs><linearGradient id="mg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fbf71"/><stop offset="1" stop-color="#e0bc63"/></linearGradient></defs><path class="ezm-dash-flow" d="M8 32 L60 14 L112 36 L164 16 L192 26" fill="none" stroke="url(#mg2)" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10"/></svg></div><div class="meta"><b>ezm-dash-flow</b><code>.ezm-dash-flow</code><p>Marching SVG dashes.</p></div></div>
     </div>

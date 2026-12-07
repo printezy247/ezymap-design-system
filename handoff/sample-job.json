@@ -1,0 +1,10 @@
+{
+  "id": "job-mascot-launch-card",
+  "request": "Launch card for the golden mascot landing hero: green ground, gold accent, the mascot on its plinth, one headline.",
+  "kind": "image",
+  "brand": { "tokenVersion": "2.7.0", "theme": "dark" },
+  "assets": ["logo:ezymap-3d-mark", "model:mascot"],
+  "constraints": { "ratio": "16/9", "colours": ["primary", "accent"] },
+  "approval": { "tokenEdits": "human-only", "publish": "human-only", "drafts": "auto-run" },
+  "meta": { "requester": "Jack", "createdAt": "2026-12-07T16:00:00Z", "notes": "Sample job for the dashboard and the generator self-check." }
+}

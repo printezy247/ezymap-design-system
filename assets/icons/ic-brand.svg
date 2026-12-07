@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" >
+<title>Brand &amp; product icon</title>
+
+<rect width="72" height="72" rx="16" fill="#141817" stroke="#2fbf71" stroke-width="1.5"/>
+<polygon points="36,16 48,26 36,36 24,26" fill="#2fbf71" opacity="0.9"/>
+<polygon points="36,36 48,26 56,36 36,48 16,36 24,26" fill="#c9a13a" opacity="0.85"/>
+<ellipse cx="36" cy="26" rx="26" ry="9" fill="none" stroke="#c9a13a" stroke-width="1.5" opacity="0.6"/>
+
+</svg>

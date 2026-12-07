@@ -1,0 +1,71 @@
+{
+  "baseUrl": "https://printezy247.github.io/ezymap-design-system",
+  "pages": [
+    {
+      "file": "docs/index.html",
+      "url": "/docs/",
+      "title": "EzyMap design system",
+      "description": "Tokens, components, motion and logo families for the EzyMap trading desk, all generated from one token source."
+    },
+    {
+      "file": "docs/motion.html",
+      "url": "/docs/motion.html",
+      "title": "Motion playground",
+      "description": "Every EzyMap motion utility, live. Copy the class, paste the CSS."
+    },
+    {
+      "file": "docs/showcase.html",
+      "url": "/docs/showcase.html",
+      "title": "EzyMap experience preview",
+      "description": "EzyMap product and landing experience preview."
+    },
+    {
+      "file": "docs/studio.html",
+      "url": "/docs/studio.html",
+      "title": "Motion studio",
+      "description": "Preview, scrub and frame EzyMap trading scenes for live interfaces and video capture."
+    },
+    {
+      "file": "docs/desk.html",
+      "url": "/docs/desk.html",
+      "title": "Market overview",
+      "description": "Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative."
+    },
+    {
+      "file": "preview-v2.html",
+      "url": "/preview-v2.html",
+      "title": "EzyMap design system preview v2",
+      "description": "Component and token preview of the EzyMap design system."
+    },
+    {
+      "file": "preview-v3.html",
+      "url": "/preview-v3.html",
+      "title": "EzyMap v3 preview",
+      "description": "EzyMap motion, 3D and product showcase."
+    },
+    {
+      "file": "preview-mascot.html",
+      "url": "/preview-mascot.html",
+      "title": "Golden mascot 3D preview",
+      "description": "Interactive 3D golden mascot hero for the EzyMap landing page."
+    },
+    {
+      "file": "docs/glossary.html",
+      "url": "/docs/glossary.html",
+      "title": "Glossary · EzyMap",
+      "description": "Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest."
+    },
+    {
+      "file": "docs/handoff.html",
+      "url": "/docs/handoff.html",
+      "title": "Agent handoff · EzyMap",
+      "description": "Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system."
+    },
+    {
+      "file": "assets/3d/preview.html",
+      "url": "/assets/3d/preview.html",
+      "title": "EzyMap 3D asset viewer",
+      "description": "Interactive OBJ and GLB viewer for EzyMap 3D assets."
+    }
+  ]
+}

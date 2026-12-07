@@ -43,6 +43,19 @@ Reasons:
 Either way: keep SVG/PNG variants as the always-available fallback and list any new
 runtime assets in `assets/manifest.json` with their format and weight.
 
+## Addendum (v3)
+
+The golden mascot stage (`components/mascot-stage.js`, used by
+[preview-mascot.html](../preview-mascot.html) and the Depth section of the showcase)
+is now a first-class web surface: lazy three.js import, poster-first, pause when
+offscreen or hidden, reduced-motion static pose, light colours read from CSS tokens.
+
+Print outputs (PDF decks) cannot carry live 3D reliably. Depth in print ships as
+rendered turntable stills (`assets/3d/turntable/`, captured by
+`scripts/capture-turntable.mjs`) plus flat 3D faces, and every PDF links to the
+interactive HTML page. Spline/Rive stay deferred with explicit triggers:
+interactive mascot moods → Rive; marketing hero product shot → Spline.
+
 ## Light-first scenes
 
 The [motion studio](studio.html) provides CSS illustrations for lightweight
