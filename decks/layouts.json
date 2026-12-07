@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "comment": "Locked layout registry for EzyMap decks. scripts/validate-deck.mjs rejects any data-layout not listed here, and any [data-slot] image whose data-ratio is not allowed for that slot.",
+  "slotRatios": ["21/9", "16/10", "16/9", "4/3", "1/1", "9/16"],
+  "layouts": {
+    "cover": { "slots": { "hero": ["16/9"] } },
+    "palette": { "slots": {} },
+    "type": { "slots": {} },
+    "depth": { "slots": { "still": ["1/1"] } }
+  }
+}
