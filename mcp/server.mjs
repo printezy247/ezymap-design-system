@@ -21,6 +21,7 @@ const componentNames = readdirSync(componentsDir, { withFileTypes: true })
   .sort();
 const motionDir = join(root, "assets/motion");
 const motionFiles = readdirSync(motionDir).filter((f) => f.endsWith(".css"));
+const selection = readJson("docs/selection.json");
 
 const PRODUCTS = {
   channel: "ezymap-channel-icon", miniapp: "ezymap-miniapp-icon", bot: "ezymap-bot-icon",
@@ -117,6 +118,23 @@ const TOOLS = [
     inputSchema: { type: "object", properties: {} },
   },
   {
+    name: "ezymap_surfaces",
+    description: "List the selectable surfaces (web page, desk UI, Telegram post, video, 3D, PDF, deck, chat, email) with their ids.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "ezymap_select",
+    description: "Pick the right design-system elements for a surface. Returns ground, type, colour roles, components, motion, assets and reference docs. surface: one of the ezymap_surfaces ids; need filters sections (ground|type|colours|components|motion|assets|references|invariants); omit need for everything.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        surface: { type: "string", description: "surface id from ezymap_surfaces, e.g. video, desk-ui, telegram-post" },
+        need: { type: "array", items: { type: "string", enum: ["ground", "type", "colours", "components", "motion", "assets", "references", "invariants"] } },
+      },
+      required: ["surface"],
+    },
+  },
+  {
     name: "ezymap_handoff_validate",
     description: "Validate a handoff job object against handoff/schema.json. Returns ok or the error list.",
     inputSchema: { type: "object", properties: { job: { type: "object" } }, required: ["job"] },
@@ -129,9 +147,11 @@ const TOOLS = [
 ];
 
 const RULES = `EzyMap rules:
-- Brand: "EzyMap" only — never EzyAI or Macro Desk. Macro Bot is a product, not a brand.
-- Palette: green leads, gold is the premium accent (~20% of a view), losses use gold never red.
+- Brand: "EzyMap" only, never EzyAI or Macro Desk. Macro Bot is a product, not a brand.
+- White ground everywhere: set data-theme="light" on every new surface (#ffffff background, #1d1d1f foreground); dark root defaults are legacy only.
+- Palette: green leads, gold is the premium accent (~20% of a view), losses use gold with a sign never red.
 - status-stop red appears only in SignalFlag "Stopped".
+- No em dashes (\u2014) in any copy: rewrite with a comma, full stop, colon, parentheses or a line break.
 - Never tint the full-colour logo; never recolour it.
 - One primary Button and one animated-edge GlowCard per view.
 - Every animation needs prefers-reduced-motion handling; hidden states need html.js gating.
@@ -174,6 +194,23 @@ function callTool(name, args = {}) {
     }
     case "ezymap_rules":
       return text(RULES);
+    case "ezymap_surfaces":
+      return text({
+        surfaces: selection.surfaces.map((s) => ({ id: s.id, label: s.label })),
+        invariants: selection.invariants.map((i) => i.name),
+      });
+    case "ezymap_select": {
+      const s = selection.surfaces.find((x) => x.id === args.surface);
+      if (!s) return err(`unknown surface "${args.surface}". Expected: ${selection.surfaces.map((x) => x.id).join(", ")}`);
+      const want = args.need ?? ["ground", "type", "colours", "components", "motion", "assets", "references"];
+      const out = {};
+      const map = { ground: s.ground, type: s.type, colours: s.colours, components: s.components, motion: s.motion, assets: s.assets, references: s.references };
+      for (const k of want) if (k !== "invariants") out[k] = map[k] ?? null;
+      if (want.includes("invariants")) out.invariants = selection.invariants;
+      out.surface = s.id;
+      out.label = s.label;
+      return text(out);
+    }
     case "ezymap_handoff_validate": {
       const errors = validateHandoff(args.job ?? {}, readJson("handoff/schema.json"));
       return errors.length ? err(errors.join("\n")) : text({ ok: true });

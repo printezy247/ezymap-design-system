@@ -88,6 +88,14 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 
 Prop docs: `components/index.d.ts` and per-component READMEs under `components/<Name>/`.
 
+## Selection guide (which elements per surface)
+
+- Source: docs/selection.json (10 surfaces, 5 invariants); human view: docs/selection.md.
+- MCP: ezymap_surfaces lists ids; ezymap_select {"surface":"video"} returns ground, type,
+  colours, components, motion, assets and references for that surface.
+- Surfaces: web-page, desk-ui, telegram-post, social-image, video, 3d-scene, pdf, office-deck, chat-assets, email
+
+
 ## Motion utilities (assets/motion/)
 
 Import after tokens.css (bundle.css already imports every stylesheet).

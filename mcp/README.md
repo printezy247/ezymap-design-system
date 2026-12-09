@@ -14,6 +14,8 @@ plain Node.
 | `ezymap_motion` | `file?` | motion stylesheets, or the class list inside one |
 | `ezymap_assets` | `kind` (logo/product/motion), `name?`, `variant?`, `format?` | resolved asset paths from the manifest |
 | `ezymap_rules` | — | the hard brand/a11y rules agents must follow |
+| `ezymap_surfaces` | — | selectable surfaces with ids (web page, desk UI, Telegram post, video, 3D, PDF, deck, chat, email) |
+| `ezymap_select` | `surface`, `need?` | the ground, type, colour roles, components, motion, assets and references to use for that surface (from docs/selection.json) |
 
 ## Register it
 
