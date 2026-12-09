@@ -35,7 +35,7 @@ Understand the signal.
 
  03 
 ### Calm, precise, premium
- Depth comes from glass, metal gradients and offset-copy 3D — never from noise or heavy shadows.
+ Depth comes from glass, metal gradients and offset-copy 3D: never from noise or heavy shadows.
 
  04 
 ### Accessible by default
@@ -258,7 +258,7 @@ Understand the signal.
  Components
 
 ## Components
- All 31 components live, with controls for their props and a copy-paste install snippet each — this is the component registry. Every card links to its README in the repository.
+ All 31 components live, with controls for their props and a copy-paste install snippet each: this is the component registry. Every card links to its README in the repository.
 
  Components
 
@@ -392,7 +392,7 @@ Understand the signal.
  Brand
 
 ## Product icons
- One app-icon tile per ready product, from assets/products/ . Every product also ships -animated , -extrude and -glass variants in SVG and 256px PNG — see the variant grid below.
+ One app-icon tile per ready product, from assets/products/ . Every product also ships -animated , -extrude and -glass variants in SVG and 256px PNG: see the variant grid below.
 
 ### Variants
 
@@ -404,11 +404,11 @@ Understand the signal.
  Use a dark surface for compatible logo proofs 
  White is the default canvas. Switch backgrounds to inspect white and gold variants. Select a filename to open the original artwork.
 
-### EzyMap — main mark
+### EzyMap: main mark
 
-### Macro Fundamentals — glyph variations
+### Macro Fundamentals: glyph variations
 
-### Macro Fundamentals — logo set
+### Macro Fundamentals: logo set
 
 #### Marks
 
@@ -468,7 +468,7 @@ Understand the signal.
  Banner, 1280×320 
  macro-banner-1280x320.svg 
 
-### EzyAI — reference logo variations
+### EzyAI: reference logo variations
 
 #### Marks
 
@@ -528,7 +528,7 @@ Understand the signal.
 
 ## Built to be usable by everyone
 
-- Reduced motion. The motion utilities provide static poses under prefers-reduced-motion: reduce — loops freeze at rest, entrances show the final frame, scroll-driven classes don't run. Try it: enable "reduce motion" in your OS accessibility settings and reload this page.
+- Reduced motion. The motion utilities provide static poses under prefers-reduced-motion: reduce : loops freeze at rest, entrances show the final frame, scroll-driven classes don't run. Try it: enable "reduce motion" in your OS accessibility settings and reload this page.
 
 - No JavaScript. Content is never hidden without scripting. The Reveal component's hidden state only applies after mount adds html.js ; scroll-driven motion is gated behind @supports (animation-timeline) and no-preference .
 

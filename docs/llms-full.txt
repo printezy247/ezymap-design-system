@@ -1,8 +1,8 @@
-# EzyMap design system — full reference (v2.7.0)
+# EzyMap design system, full reference (v2.7.0)
 
-Public repository, proprietary licence (see LICENSE) — the system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
-Palette: green #2fbf71 leads, gold #c9a13a is the premium accent,
-ground #0a0c0b, type #f2f4f2. Losses use gold, never red.
+Public repository, proprietary licence (see LICENSE), the system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
+Palette: green #0f7a4a leads, gold #765919 is the premium accent,
+ground #ffffff, type #1d1d1f. Losses use gold, never red.
 
 ## Source of truth and build
 
@@ -29,9 +29,9 @@ React: `import { Button, Card } from "@ezymap/design-system/react";`
 Vanilla: load React 18 UMD + `components/bundle.js`, then `window.EzyMap.Button`.
 Tailwind v4: `@config "@ezymap/design-system/tailwind-preset";` next to the tokens.css import.
 
-## Colour tokens (43, dark default; light under [data-theme="light"])
+## Colour tokens (43, light default on a white ground; set data-theme="light")
 
-wordmark-ink #f7faf8 · wordmark-accent #e3bd5e · background #0a0c0b · foreground #f2f4f2 · body-text #a8b0ab · muted-foreground #7d8681 · muted-foreground-elevated #8a928d · surface #141817 · surface-elevated #1e2321 · card #141817 · card-foreground #f2f4f2 · popover #121514 · popover-foreground #f2f4f2 · primary #2fbf71 · primary-foreground #06120c · primary-glow #0f7a4a · primary-tint rgba(47, 191, 113, 0.12) · accent #c9a13a · accent-foreground #100f06 · accent-glow #a8862c · accent-tint rgba(201, 161, 58, 0.12) · secondary #161a18 · secondary-foreground #f2f4f2 · muted #161a18 · destructive #ff8982 · destructive-foreground #0a0c0b · border rgba(255, 255, 255, 0.09) · border-hover rgba(255, 255, 255, 0.16) · input #727e77 · ring #2fbf71 · market-up #2fbf71 · market-down #c9a13a · status-neutral #8b948f · status-stop #ff8982 · surface-quiet #141817 · control-border #727e77 · selected-bg #162a20 · feed-live #2fbf71 · feed-delayed #9da8a0 · feed-offline #ff8982 · grid-line rgba(47, 191, 113, 0.12) · frame-line rgba(201, 161, 58, 0.22) · holo-edge rgba(47, 191, 113, 0.45)
+wordmark-ink #0a0c0b · wordmark-accent #0f7a4a · background #ffffff · foreground #1d1d1f · body-text #3b4540 · muted-foreground #59645e · muted-foreground-elevated #56615b · surface #ffffff · surface-elevated #ebefeb · card #ffffff · card-foreground #0a0c0b · popover #ffffff · popover-foreground #0a0c0b · primary #0f7a4a · primary-foreground #ffffff · primary-glow #0a5c38 · primary-tint rgba(15, 122, 74, 0.10) · accent #765919 · accent-foreground #ffffff · accent-glow #6e5a1e · accent-tint rgba(143, 112, 36, 0.12) · secondary #edf0ec · secondary-foreground #0a0c0b · muted #edf0ec · destructive #a52828 · destructive-foreground #ffffff · border rgba(10, 12, 11, 0.12) · border-hover rgba(10, 12, 11, 0.22) · input #748178 · ring #0f7a4a · market-up #0f7a4a · market-down #765919 · status-neutral #5f6b65 · status-stop #a52828 · surface-quiet #f5f7f5 · control-border #748178 · selected-bg #e6f3eb · feed-live #0f7a4a · feed-delayed #5f6b65 · feed-offline #a52828 · grid-line rgba(15, 122, 74, 0.10) · frame-line rgba(15, 122, 74, 0.22) · holo-edge rgba(15, 122, 74, 0.35)
 
 ## Type styles (classes in tokens.css)
 
@@ -119,23 +119,25 @@ Every file honours prefers-reduced-motion. See docs/motion.html for live demos.
 ## Docs site
 
 GitHub Pages from main: https://printezy247.github.io/ezymap-design-system/
-- EzyMap design system (`docs/index.html`) — Tokens, components, motion and logo families for the EzyMap trading desk, all generated from one token source.
-- Motion playground (`docs/motion.html`) — Every EzyMap motion utility, live. Copy the class, paste the CSS.
-- EzyMap experience preview (`docs/showcase.html`) — EzyMap product and landing experience preview.
-- Motion studio (`docs/studio.html`) — Preview, scrub and frame EzyMap trading scenes for live interfaces and video capture.
-- Market overview (`docs/desk.html`) — Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.
-- EzyMap design system preview v2 (`preview-v2.html`) — Component and token preview of the EzyMap design system.
-- EzyMap v3 preview (`preview-v3.html`) — EzyMap motion, 3D and product showcase.
-- Golden mascot 3D preview (`preview-mascot.html`) — Interactive 3D golden mascot hero for the EzyMap landing page.
-- Glossary · EzyMap (`docs/glossary.html`) — Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
-- Design kit · EzyMap (`docs/design-kit.html`) — The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts.
-- Voice and tone · EzyMap (`docs/voice.html`) — EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model.
-- Agent handoff · EzyMap (`docs/handoff.html`) — Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.
-- EzyMap 3D asset viewer (`assets/3d/preview.html`) — Interactive OBJ and GLB viewer for EzyMap 3D assets.
+- EzyMap design system (`docs/index.html`), Tokens, components, motion and logo families for the EzyMap trading desk, all generated from one token source.
+- Motion playground (`docs/motion.html`), Every EzyMap motion utility, live. Copy the class, paste the CSS.
+- EzyMap experience preview (`docs/showcase.html`), EzyMap product and landing experience preview.
+- Motion studio (`docs/studio.html`), Preview, scrub and frame EzyMap trading scenes for live interfaces and video capture.
+- Market overview (`docs/desk.html`), Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.
+- EzyMap design system preview v2 (`preview-v2.html`), Component and token preview of the EzyMap design system.
+- EzyMap v3 preview (`preview-v3.html`), EzyMap motion, 3D and product showcase.
+- Golden mascot 3D preview (`preview-mascot.html`), Interactive 3D golden mascot hero for the EzyMap landing page.
+- Glossary · EzyMap (`docs/glossary.html`), Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
+- Design kit · EzyMap (`docs/design-kit.html`), The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts.
+- Voice and tone · EzyMap (`docs/voice.html`), EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model.
+- Agent handoff · EzyMap (`docs/handoff.html`), Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.
+- EzyMap 3D asset viewer (`assets/3d/preview.html`), Interactive OBJ and GLB viewer for EzyMap 3D assets.
 
 ## Hard rules for agents
 
+- White ground everywhere: set `data-theme="light"` on every new surface; dark root defaults are legacy only.
 - Never introduce EzyAI, Macro Desk or any second brand.
-- Never edit generated files (tokens.css/.ts, tailwind-preset.js, manifest.json, llms*.txt, sitemap.xml, robots.txt, generated SVG/PNG) — edit the source and rebuild.
+- Never edit generated files (tokens.css/.ts, tailwind-preset.js, manifest.json, llms*.txt, sitemap.xml, robots.txt, generated SVG/PNG), edit the source and rebuild.
 - Every animation ships with prefers-reduced-motion handling; progressive-enhancement hidden states require html.js.
 - Don't tint the full-colour logo; don't use status-stop red outside SignalFlag; don't promise trading returns in copy.
+- No em dashes (—) in any copy: titles, body, captions, alt text, chips, footers. Rewrite the sentence with a comma, full stop, colon, parentheses or a line break.

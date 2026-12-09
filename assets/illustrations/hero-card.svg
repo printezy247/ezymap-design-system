@@ -164,9 +164,9 @@
   </g>
 
   <g class="view s2">
-    <text x="64" y="314" class="row">Reward : risk</text>
+    <text x="64" y="314" class="row">Reward: risk</text>
     <text x="352" y="314" class="mono note" text-anchor="end">to Target 1</text>
-    <text x="446" y="314" class="mono val up" text-anchor="end">1 : 1.5</text>
+    <text x="446" y="314" class="mono val up" text-anchor="end">1: 1.5</text>
     <text x="64" y="333" class="row">Risk to the stop</text>
     <text x="352" y="333" class="mono note" text-anchor="end">0.74 ATR</text>
     <text x="446" y="333" class="mono val gold" text-anchor="end">34 pips</text>
@@ -180,7 +180,7 @@
   <g class="view s3">
     <circle cx="72" cy="312" r="8" fill="#2fbf71" fill-opacity=".15"></circle>
     <text x="72" y="316" class="mono up" font-size="9.5" font-weight="800" text-anchor="middle">1</text>
-    <text x="90" y="316" class="row">Fill inside the zone — never chase above it.</text>
+    <text x="90" y="316" class="row">Fill inside the zone: never chase above it.</text>
     <circle cx="72" cy="331" r="8" fill="#2fbf71" fill-opacity=".15"></circle>
     <text x="72" y="335" class="mono up" font-size="9.5" font-weight="800" text-anchor="middle">2</text>
     <text x="90" y="335" class="row">The stop goes on with the fill, and never moves.</text>
@@ -196,7 +196,7 @@
   <text x="512" y="52" fill="#e8f2ec" font-size="15" font-weight="800">One setup. Four views. No second set of numbers.</text>
   <text x="512" y="74" class="row" font-size="12">Every figure on every panel is derived from the one sample in</text>
   <text x="512" y="92" class="mono note" font-size="11">src/lib/use-demo-price.ts</text>
-  <text x="512" y="112" class="row" font-size="12">— so the card cannot quote a level the analysis disagrees with.</text>
+  <text x="512" y="112" class="row" font-size="12">: so the card cannot quote a level the analysis disagrees with.</text>
 
   <g>
     <rect x="512" y="136" width="448" height="52" rx="7" fill="none" stroke="#2a322d"></rect>

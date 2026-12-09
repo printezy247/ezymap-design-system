@@ -6,3 +6,4 @@ _site/
 .venvs/
 assets/generated/
 .openchamber/
+work/

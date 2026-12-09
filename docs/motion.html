@@ -115,7 +115,7 @@
     <p class="eyebrow" style="color:var(--primary);margin:0 0 8px">Motion · v2.7.0</p>
     <h1>Motion playground</h1>
     <p><a href="studio.html">Open the motion studio for scenes, video frames and 3D downloads</a></p>
-    <p class="lede">Every EzyMap motion utility, live. Each class is plain CSS — copy the class name, the stylesheet already ships in <code>bundle.css</code>. Everything stops under <code>prefers-reduced-motion</code>.</p>
+    <p class="lede">Every EzyMap motion utility, live. Each class is plain CSS: copy the class name, the stylesheet already ships in <code>bundle.css</code>. Everything stops under <code>prefers-reduced-motion</code>.</p>
   </div>
 
   <section class="block" id="core">
@@ -174,7 +174,7 @@
   <section class="block" id="scroll">
     <p class="eyebrow" style="color:var(--primary);margin:0">ezymap-motion-scroll.css</p>
     <h2>Scroll-driven</h2>
-    <p class="file-note">Gated behind <code>@supports (animation-timeline)</code> and <code>no-preference</code> — unsupported browsers get the final state. Scroll down: the cards reveal, zoom and stagger. Set <code>--i</code> on stagger children, <code>--ezm-parallax</code> for drift distance.</p>
+    <p class="file-note">Gated behind <code>@supports (animation-timeline)</code> and <code>no-preference</code>: unsupported browsers get the final state. Scroll down: the cards reveal, zoom and stagger. Set <code>--i</code> on stagger children, <code>--ezm-parallax</code> for drift distance.</p>
     <div class="scroll-zone">
       <div class="ezm-scroll-stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:min(720px,92%)">
         <div class="tile ezm-scroll-reveal" style="--i:0"><div class="stage"><div class="demo-box demo-green ezm-scroll-zoom"></div></div><div class="meta"><b>ezm-scroll-reveal</b><code>.ezm-scroll-reveal</code><p>Fade + rise on entry.</p></div></div>
@@ -230,7 +230,7 @@
   <section class="block">
     <p class="eyebrow" style="color:var(--primary);margin:0">Accessibility</p>
     <h2>Reduced motion</h2>
-    <p class="lede" style="font-size:16px">Every utility above stops animating under <code>prefers-reduced-motion: reduce</code> — loops freeze at their rest state, entrances show the final frame, and scroll-driven classes simply don't run. The Reveal component's hidden state only applies after JavaScript adds <code>html.js</code>, so content is never invisible with scripting off.</p>
+    <p class="lede" style="font-size:16px">Every utility above stops animating under <code>prefers-reduced-motion: reduce</code>: loops freeze at their rest state, entrances show the final frame, and scroll-driven classes simply don't run. The Reveal component's hidden state only applies after JavaScript adds <code>html.js</code>, so content is never invisible with scripting off.</p>
   </section>
 </main>
 

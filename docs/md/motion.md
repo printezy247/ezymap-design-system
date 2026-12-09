@@ -14,7 +14,7 @@ Canonical: https://printezy247.github.io/ezymap-design-system/docs/motion.html
 
  Open the motion studio for scenes, video frames and 3D downloads (studio.html)
 
- Every EzyMap motion utility, live. Each class is plain CSS — copy the class name, the stylesheet already ships in bundle.css . Everything stops under prefers-reduced-motion .
+ Every EzyMap motion utility, live. Each class is plain CSS: copy the class name, the stylesheet already ships in bundle.css . Everything stops under prefers-reduced-motion .
 
  ezymap-motion.css
 
@@ -122,7 +122,7 @@ Canonical: https://printezy247.github.io/ezymap-design-system/docs/motion.html
 
 ## Scroll-driven
 
- Gated behind @supports (animation-timeline) and no-preference — unsupported browsers get the final state. Scroll down: the cards reveal, zoom and stagger. Set --i on stagger children, --ezm-parallax for drift distance.
+ Gated behind @supports (animation-timeline) and no-preference : unsupported browsers get the final state. Scroll down: the cards reveal, zoom and stagger. Set --i on stagger children, --ezm-parallax for drift distance.
 
  ezm-scroll-reveal .ezm-scroll-reveal Fade + rise on entry.
 
@@ -187,6 +187,6 @@ Canonical: https://printezy247.github.io/ezymap-design-system/docs/motion.html
 
 ## Reduced motion
 
- Every utility above stops animating under prefers-reduced-motion: reduce — loops freeze at their rest state, entrances show the final frame, and scroll-driven classes simply don't run. The Reveal component's hidden state only applies after JavaScript adds html.js , so content is never invisible with scripting off.
+ Every utility above stops animating under prefers-reduced-motion: reduce : loops freeze at their rest state, entrances show the final frame, and scroll-driven classes simply don't run. The Reveal component's hidden state only applies after JavaScript adds html.js , so content is never invisible with scripting off.
 
  EzyMap design system v2.7.0 · Showcase (index.html) · llms.txt (llms.txt)
