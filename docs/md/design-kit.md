@@ -17,7 +17,7 @@ Canonical: https://printezy247.github.io/ezymap-design-system/docs/design-kit.ht
 
 ## Tokens for Tokens Studio
 
- 43 colours × 2 themes, 17 type styles, spacing, radii, gradients — import with the Tokens Studio plugin.
+ 43 colours × 2 themes, 17 type styles, spacing, radii, gradients: import with the Tokens Studio plugin.
 
  tokens/tokens.studio.json (../tokens/tokens.studio.json)
  PDF 
@@ -52,7 +52,7 @@ Canonical: https://printezy247.github.io/ezymap-design-system/docs/design-kit.ht
 
 - Apply colours as styles or variables. Type styles import as typography tokens; spacing and radii as dimensions.
 
- Honest limits. Figma has no equivalent for a few tokens, so they arrive as text ( type: other ) instead of being dropped: motion durations and easings, breakpoints, and multi-layer CSS shadows (copy the string into a Figma effect manually). The hero type style is responsive ( clamp() ) — set it to 60px on desktop frames, 32px on mobile.
+ Honest limits. Figma has no equivalent for a few tokens, so they arrive as text ( type: other ) instead of being dropped: motion durations and easings, breakpoints, and multi-layer CSS shadows (copy the string into a Figma effect manually). The hero type style is responsive ( clamp() ): set it to 60px on desktop frames, 32px on mobile.
 
 ## What is in the kit
 

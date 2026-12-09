@@ -8,9 +8,9 @@ EzyMap ships product and brand assets in SVG + PNG today, with an `-extrude` var
 (offset-copy 3D depth) and animated SVGs (float, orbit ring, dash flow). The 2026
 research survey (`research/design-systems-2026.md`) flagged two agent-native 3D tools:
 
-- **Spline** — browser 3D editor with an MCP server; agents can build editable scenes
+- **Spline**: browser 3D editor with an MCP server; agents can build editable scenes
   that ship to web (WebGPU/WebGL), iOS and Android.
-- **Rive** — interactive vector runtime (.riv) with state machines and data binding;
+- **Rive**: interactive vector runtime (.riv) with state machines and data binding;
   a CLI lets coding agents build .riv files; runs on web, mobile, desktop, consoles.
 
 ## Decision

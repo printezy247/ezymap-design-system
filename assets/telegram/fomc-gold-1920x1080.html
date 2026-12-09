@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>FOMC × XAU/USD: Tonight 3:00 AM MYT</title>
+<meta name="viewport" content="width=1920">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<style>
+  html,body{margin:0;padding:0;background:#ffffff}
+  body{width:1920px;height:1080px}
+  .sheet{
+    width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;
+    padding:44px 64px 30px;
+    background:
+      radial-gradient(900px 560px at 78% 36%, rgba(118,89,25,.09), transparent 62%),
+      radial-gradient(800px 520px at 10% 8%, rgba(15,122,74,.07), transparent 60%),
+      linear-gradient(180deg,#ffffff 0%,#fbfcfb 55%,#f4f7f4 100%);
+    color:#1d1d1f;font-family:var(--font-sans);
+    display:flex;flex-direction:column;
+  }
+  /* perspective grid floor */
+  .floor{position:absolute;left:-10%;right:-10%;bottom:-40px;height:380px;pointer-events:none;opacity:.5;
+    background:
+      linear-gradient(transparent 0, rgba(15,122,74,.12) 1px, transparent 1px) 0 0/100% 44px,
+      linear-gradient(90deg, transparent 0, rgba(15,122,74,.09) 1px, transparent 1px) 0 0/72px 100%;
+    transform:perspective(700px) rotateX(62deg);transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(to top,#000 30%,transparent 92%);mask-image:linear-gradient(to top,#000 30%,transparent 92%);}
+  .sheet>*:not(.floor){position:relative;z-index:2}
+
+  /* topline */
+  .topline{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:16px}
+  .mark{width:52px;height:52px}
+  .wordmark{display:block;font-family:var(--font-display);font-weight:600;font-size:30px;letter-spacing:-.02em;line-height:1;color:#0a0c0b}
+  .wordmark b{color:#0f7a4a;font-weight:600}
+  .prod{display:block;margin-top:5px;font-family:var(--font-mono);font-size:11px;letter-spacing:.20em;text-transform:uppercase;color:#0f7a4a}
+  .stamp{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#5f6b65;border:1px solid rgba(10,12,11,.14);border-radius:999px;padding:10px 18px;background:#f5f7f5}
+  .stamp b{color:#1d1d1f}
+
+  .main{flex:1;display:grid;grid-template-columns:840px 1fr;gap:36px;margin-top:26px;min-height:0}
+
+  /* LEFT */
+  .left{display:flex;flex-direction:column}
+  .pill{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:rgba(165,40,40,.08);border:1px solid rgba(165,40,40,.45);color:#a52828;border-radius:999px;padding:10px 20px 10px 14px;font-family:var(--font-mono);font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .pill i{width:11px;height:11px;border-radius:50%;background:#a52828;box-shadow:0 0 0 5px rgba(165,40,40,.14),0 0 14px rgba(165,40,40,.5);display:block}
+  h1{margin:22px 0 0;font-family:var(--font-display);font-weight:700;font-size:128px;line-height:.92;letter-spacing:-.035em;color:#1d1d1f}
+  h1 .gold{background:linear-gradient(135deg,#e7cf82,#c9a13a 40%,#8f7024 75%,#dbb855);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 .x{color:#0f7a4a;font-weight:600}
+  .sub{margin:20px 0 0;font-size:27px;line-height:1.28;color:#3b4540;max-width:780px}
+  .sub b{color:#1d1d1f}
+  .sub .g{color:#765919;font-weight:600}
+
+  .times{display:flex;gap:16px;margin-top:28px}
+  .tchip{flex:1;border-radius:20px;padding:20px 24px;border:1px solid rgba(10,12,11,.12);background:#ffffff;box-shadow:0 10px 30px rgba(10,12,11,.06), inset 0 1px 0 rgba(10,12,11,.03)}
+  .tchip .k{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5f6b65}
+  .tchip .v{display:block;margin-top:6px;font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1;color:#1d1d1f}
+  .tchip .v small{font-size:20px;color:#5f6b65;font-weight:600;letter-spacing:.04em}
+  .tchip.hot{border-color:rgba(118,89,25,.55);background:linear-gradient(160deg,rgba(201,161,58,.16),rgba(201,161,58,.05))}
+  .tchip.hot .v{color:#6e5a1e}
+  .tchip .d{display:block;margin-top:7px;font-size:16px;color:#3b4540}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+  .stat{border-radius:20px;padding:20px 22px;background:#ffffff;border:1px solid rgba(10,12,11,.12);box-shadow:0 8px 24px rgba(10,12,11,.05)}
+  .stat .k{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#5f6b65;display:block}
+  .stat .v{font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-.02em;margin-top:6px;line-height:1;color:#1d1d1f}
+  .stat .v small{font-size:19px;font-weight:600}
+  .stat .d{font-size:15px;color:#3b4540;margin-top:7px;line-height:1.3}
+  .up{color:#0f7a4a}.goldt{color:#765919}.redt{color:#a52828}
+
+  .bias{margin-top:auto;display:flex;align-items:center;gap:18px;border-radius:20px;padding:20px 26px;border:1px solid rgba(118,89,25,.4);background:linear-gradient(90deg,rgba(201,161,58,.14),rgba(15,122,74,.07))}
+  .bias .tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#765919;white-space:nowrap}
+  .bias .txt{font-size:24px;line-height:1.25;color:#1d1d1f}
+  .bias .txt b{color:#0a0c0b}
+
+  /* RIGHT visual */
+  .right{position:relative;min-width:0}
+  .panel{position:absolute;inset:8px 0 88px 0;border-radius:32px;border:1px solid rgba(10,12,11,.14);
+    background:linear-gradient(165deg,#ffffff,#f4f7f5);
+    box-shadow:0 24px 60px rgba(10,12,11,.14), inset 0 1px 0 rgba(10,12,11,.03);overflow:hidden}
+  .panel-head{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(10,12,11,.10)}
+  .panel-head .sym{font-family:var(--font-mono);font-size:17px;letter-spacing:.14em;color:#1d1d1f}
+  .panel-head .sym span{color:#5f6b65}
+  .live{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;color:#0f7a4a}
+  .live i{width:9px;height:9px;border-radius:50%;background:#0f7a4a;box-shadow:0 0 0 4px rgba(15,122,74,.16)}
+  .chart{position:absolute;left:18px;right:18px;top:78px;height:calc(100% - 170px)}
+  .chart svg{width:100%;height:100%;display:block}
+  .mascot-wrap{position:absolute;right:6px;bottom:118px;width:560px;height:500px;pointer-events:none}
+  .mascot-wrap img{width:100%;height:100%;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 22px 24px rgba(10,12,11,.28)) drop-shadow(0 0 26px rgba(201,161,58,.18))}
+  .glowring{position:absolute;right:70px;bottom:132px;width:420px;height:110px;border-radius:50%;border:3px solid rgba(118,89,25,.5);box-shadow:0 0 30px rgba(201,161,58,.30), inset 0 0 24px rgba(201,161,58,.16);transform:rotate(-4deg)}
+  .float{position:absolute;border-radius:18px;padding:14px 20px 12px;border:1px solid rgba(10,12,11,.14);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 14px 34px rgba(10,12,11,.16);z-index:5}
+  .float .k{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5f6b65}
+  .float .v{display:block;font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1.05;margin-top:3px;color:#1d1d1f}
+  .f1{left:-14px;top:96px}
+  .f2{right:26px;top:84px;border-color:rgba(118,89,25,.55)}
+  .f2 .v{color:#765919}
+  .f3{left:26px;bottom:150px;border-color:rgba(15,122,74,.5)}
+  .f3 .v{color:#0f7a4a}
+
+  /* bottom scenarios */
+  .scen{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;z-index:6}
+  .sc{border-radius:22px;padding:18px 26px;display:flex;align-items:center;gap:18px;border:1px solid rgba(10,12,11,.12);background:#ffffff;box-shadow:0 12px 30px rgba(10,12,11,.08)}
+  .sc.bull{background:linear-gradient(90deg,rgba(15,122,74,.14),rgba(15,122,74,.04));border-color:rgba(15,122,74,.35)}
+  .sc.bear{background:linear-gradient(90deg,rgba(201,161,58,.14),rgba(201,161,58,.03));border-color:rgba(118,89,25,.4)}
+  .sc .arr{font-family:var(--font-display);font-size:52px;font-weight:700;line-height:1}
+  .sc.bull .arr{color:#0f7a4a}.sc.bear .arr{color:#765919}
+  .sc .k{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .sc.bull .k{color:#0f7a4a}.sc.bear .k{color:#765919}
+  .sc .v{display:block;font-family:var(--font-display);font-size:29px;font-weight:600;margin-top:4px;letter-spacing:-.01em;color:#1d1d1f}
+  .sc .v span{color:#5f6b65;font-size:19px;font-weight:500}
+
+  .footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(10,12,11,.12);padding-top:16px}
+  .fine{font-size:14px;color:#59645e}
+  .fine b{color:#3b4540}
+  .tme{font-family:var(--font-mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#5f6b65}
+  .tme b{color:#765919}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="floor"></div>
+
+  <div class="topline">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5be39a"/><stop offset=".45" stop-color="#2fbf71"/><stop offset="1" stop-color="#13804d"/></linearGradient>
+        <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset=".55" stop-color="#0f7a4a"/><stop offset="1" stop-color="#073d25"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a0"/><stop offset=".4" stop-color="#e0bc63"/><stop offset="1" stop-color="#b38e2f"/></linearGradient>
+        <linearGradient id="g4" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a13a"/><stop offset=".6" stop-color="#8f7024"/><stop offset="1" stop-color="#5a4615"/></linearGradient>
+        <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc93"/><stop offset=".35" stop-color="#e0bc63"/><stop offset=".7" stop-color="#c9a13a"/><stop offset="1" stop-color="#a3802a"/></linearGradient>
+      </defs>
+        <polygon points="256,44 92,250 256,316" fill="url(#g1)"/><polygon points="256,44 256,316 420,250" fill="url(#g2)"/>
+        <polygon points="92,250 256,470 256,316" fill="url(#g3)"/><polygon points="256,316 256,470 420,250" fill="url(#g4)"/>
+        <polygon points="256,44 174,147 256,180" fill="#fff6d6" opacity=".18"/><polygon points="92,250 174,360 256,316" fill="#fff6d6" opacity=".18"/>
+        <path d="M50 262 A206 58 0 0 1 462 262" fill="none" stroke="url(#g5)" stroke-width="7"/>
+        <circle cx="420" cy="296" r="9" fill="#f4dc93"/><polyline points="92,250 256,316 420,250" fill="none" stroke="url(#g5)" stroke-width="6"/>
+      </svg>
+      <div><span class="wordmark">Ezy<b>Map</b></span><span class="prod">Signal Desk · Trade Journal</span></div>
+    </div>
+    <span class="stamp">Wed <b>9 Dec 2026</b> · Malaysia · Tonight</span>
+  </div>
+
+  <div class="main">
+    <!-- LEFT : headline + few numbers -->
+    <section class="left">
+      <span class="pill"><i></i>High impact · Tonight</span>
+      <h1>FOMC <span class="x">×</span><br><span class="gold">XAU/USD</span></h1>
+      <p class="sub">The hike is priced in. <b>Guidance, dot plot &amp; presser</b> decide gold’s next leg.</p>
+
+      <div class="times">
+        <div class="tchip hot"><span class="k">3:00 AM MYT · Thu 10 Dec</span><span class="v">DECISION</span><span class="d">Rate + projections + dot plot</span></div>
+        <div class="tchip"><span class="k">3:30 AM MYT</span><span class="v">PRESSER <small>→ 2nd wave</small></span><span class="d">Where direction usually settles</span></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="k">Gold · 5:44 PM MYT</span><div class="v">$3,779.42</div><div class="d"><span class="up">▲ +0.53%</span> intraday</div></div>
+        <div class="stat"><span class="k">Expected move</span><div class="v goldt">+25 <small>bps</small></div><div class="d"><b style="color:#1d1d1f">94%</b> priced · → <b style="color:#1d1d1f">4.00–4.25%</b></div></div>
+        <div class="stat"><span class="k">FOMC volatility</span><div class="v">~$67</div><div class="d">Median 2-hr range · <span class="redt"><b>3.9×</b> normal</span></div></div>
+      </div>
+
+      <div class="bias"><span class="tag">Pre-FOMC bias</span><span class="txt"><b>Neutral–bearish</b> below <b>3800</b>, so wait for the 2-candle confirm.</span></div>
+    </section>
+
+    <!-- RIGHT : chart + 3D mascot -->
+    <section class="right">
+      <div class="panel">
+        <div class="panel-head"><span class="sym">XAU/USD <span>· reaction zones</span></span><span class="live"><i></i>TONIGHT 3:00 AM</span></div>
+        <div class="chart">
+          <svg viewBox="0 0 820 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="upG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset="1" stop-color="#0a5c38"/></linearGradient>
+              <linearGradient id="dnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a13a"/><stop offset="1" stop-color="#8f7024"/></linearGradient>
+              <linearGradient id="pathUp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f7a4a"/><stop offset="1" stop-color="#14935a"/></linearGradient>
+              <linearGradient id="pathDn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#765919"/><stop offset="1" stop-color="#a3802a"/></linearGradient>
+              <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+
+            <!-- grid -->
+            <g stroke="rgba(10,12,11,.08)" stroke-width="1">
+              <line x1="70" y1="50" x2="700" y2="50"/><line x1="70" y1="140" x2="700" y2="140"/>
+              <line x1="70" y1="230" x2="700" y2="230"/><line x1="70" y1="320" x2="700" y2="320"/>
+              <line x1="70" y1="410" x2="700" y2="410"/><line x1="70" y1="490" x2="700" y2="490"/>
+            </g>
+            <g font-family="JetBrains Mono,monospace" font-size="15" fill="#59645e" text-anchor="end">
+              <text x="60" y="55">4000</text><text x="60" y="145">3900</text><text x="60" y="235">3800</text>
+              <text x="60" y="325">3700</text><text x="60" y="415">3600</text>
+            </g>
+
+            <!-- reaction zones (bands) -->
+            <rect x="70" y="118" width="630" height="34" fill="rgba(201,161,58,.16)"/>
+            <rect x="70" y="190" width="630" height="24" fill="rgba(201,161,58,.26)"/>
+            <rect x="70" y="298" width="630" height="20" fill="rgba(15,122,74,.13)"/>
+            <rect x="70" y="340" width="630" height="26" fill="rgba(15,122,74,.19)"/>
+            <g font-family="JetBrains Mono,monospace" font-size="14" font-weight="600" letter-spacing="1">
+              <text x="692" y="140" text-anchor="end" fill="#765919">3860–3890</text>
+              <text x="692" y="207" text-anchor="end" fill="#765919">3800–3820</text>
+              <text x="692" y="313" text-anchor="end" fill="#0a5c38">3725–3740</text>
+              <text x="692" y="358" text-anchor="end" fill="#0a5c38">3679–3700</text>
+            </g>
+
+            <!-- scenario paths -->
+            <path d="M120,262 C260,250 330,210 430,196 C540,180 620,120 690,86" fill="none" stroke="url(#pathUp)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+            <path d="M690,86 L664,82 L682,108 Z" fill="#0f7a4a"/>
+            <path d="M120,262 C250,278 320,320 430,342 C540,364 620,410 688,448" fill="none" stroke="url(#pathDn)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+            <path d="M688,448 L660,438 L684,424 Z" fill="#a3802a"/>
+
+            <!-- 3D-ish candles -->
+            <g>
+              <g transform="translate(105,0)">
+                <line x1="16" y1="250" x2="16" y2="330" stroke="#0f7a4a" stroke-width="4"/>
+                <polygon points="4,262 22,262 30,254 12,254" fill="#4fd68d"/><polygon points="22,262 28,262 36,254 30,254" fill="#085230"/>
+                <rect x="4" y="262" width="18" height="52" fill="url(#upG)"/><polygon points="22,262 28,262 28,314 22,314" fill="#084d2e"/>
+              </g>
+              <g transform="translate(165,0)">
+                <line x1="16" y1="235" x2="16" y2="305" stroke="#0f7a4a" stroke-width="4"/>
+                <polygon points="4,245 22,245 30,237 12,237" fill="#4fd68d"/><rect x="4" y="245" width="18" height="45" fill="url(#upG)"/><polygon points="22,245 28,245 28,290 22,290" fill="#084d2e"/>
+              </g>
+              <g transform="translate(225,0)">
+                <line x1="16" y1="258" x2="16" y2="318" stroke="#a3802a" stroke-width="4"/>
+                <polygon points="4,268 22,268 30,260 12,260" fill="#e7cf82"/><rect x="4" y="268" width="18" height="36" fill="url(#dnG)"/><polygon points="22,268 28,268 28,304 22,304" fill="#6e5a1e"/>
+              </g>
+              <g transform="translate(285,0)">
+                <line x1="16" y1="240" x2="16" y2="315" stroke="#0f7a4a" stroke-width="4"/>
+                <polygon points="4,250 22,250 30,242 12,242" fill="#4fd68d"/><rect x="4" y="250" width="18" height="48" fill="url(#upG)"/><polygon points="22,250 28,250 28,298 22,298" fill="#084d2e"/>
+              </g>
+              <g transform="translate(345,0)">
+                <line x1="16" y1="232" x2="16" y2="300" stroke="#0f7a4a" stroke-width="4"/>
+                <polygon points="4,242 22,242 30,234 12,234" fill="#4fd68d"/><rect x="4" y="242" width="18" height="40" fill="url(#upG)"/><polygon points="22,242 28,242 28,282 22,282" fill="#084d2e"/>
+              </g>
+              <g transform="translate(405,0)">
+                <line x1="16" y1="248" x2="16" y2="312" stroke="#a3802a" stroke-width="4"/>
+                <polygon points="4,258 22,258 30,250 12,250" fill="#e7cf82"/><rect x="4" y="258" width="18" height="34" fill="url(#dnG)"/><polygon points="22,258 28,258 28,292 22,292" fill="#6e5a1e"/>
+              </g>
+            </g>
+
+            <!-- current price -->
+            <line x1="70" y1="262" x2="700" y2="262" stroke="#c9a13a" stroke-width="2.5" stroke-dasharray="7 6"/>
+            <circle cx="440" cy="262" r="10" fill="#ffffff" stroke="#c9a13a" stroke-width="4" filter="url(#glow)"/>
+            <g font-family="JetBrains Mono,monospace">
+              <rect x="452" y="238" width="168" height="48" rx="12" fill="#c9a13a"/>
+              <text x="536" y="269" text-anchor="middle" font-size="23" font-weight="700" fill="#100f06">3,779 ▲</text>
+            </g>
+            <text x="78" y="528" font-family="JetBrains Mono,monospace" font-size="14" letter-spacing="2" fill="#59645e">WAIT FOR CONFIRM · 2 CLOSES</text>
+
+            <!-- gold bars mini (3D) bottom-left of chart -->
+            <g transform="translate(86,430)">
+              <polygon points="0,34 52,34 62,22 10,22" fill="#f4dc93"/><polygon points="52,34 62,22 62,44 52,56" fill="#8f7024"/><rect x="0" y="34" width="52" height="22" fill="#c9a13a"/>
+              <polygon points="58,24 110,24 120,12 68,12" fill="#f7e3a0"/><polygon points="110,24 120,12 120,34 110,46" fill="#8f7024"/><rect x="58" y="24" width="52" height="22" fill="#e0bc63"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="glowring"></div>
+      <div class="mascot-wrap"><img src="fomc-mascot-cutout.png" alt="3D EzyMap mascot"></div>
+
+      <div class="float f1"><span class="k">Resistance decides</span><span class="v">3800<span style="color:#5f6b65;font-size:20px">–3820</span></span></div>
+      <div class="float f2"><span class="k">Priced in</span><span class="v">+25 bps · 94%</span></div>
+      <div class="float f3"><span class="k">If it breaks up</span><span class="v">→ 3943</span></div>
+
+      <div class="scen">
+        <div class="sc bull"><span class="arr">▲</span><div><span class="k">Dovish hike · Bullish gold</span><span class="v">3820 → 3860 → 3900 → 3943</span></div></div>
+        <div class="sc bear"><span class="arr">▼</span><div><span class="k">Hawkish surprise · Bearish</span><span class="v">3700 → 3679 → 3600</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer">
+    <span class="fine"><b>Protect capital first.</b> Zones, not guarantees. Not financial advice.</span>
+    <span class="tme">Follow the levels · <b>t.me/ezymap</b></span>
+  </div>
+</div>
+</body>
+</html>

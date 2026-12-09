@@ -6,61 +6,63 @@ Read this before generating any EzyMap UI, image, PDF or office file.
 ## 1. Visual theme and atmosphere
 
 EzyMap is a trading-signal brand for Telegram: precise, calm, premium. Green is the
-brand's lead colour, gold is the premium accent, near-black is the stage and white is
-the work surface. Depth comes from glass, metal gradients and offset-copy 3D, not from
-noise or heavy shadows. Light theme is the default for documentation and product
-surfaces; dark theme is for hero stages and signal visuals.
+brand's lead colour, gold is the premium accent, white is the ground and the work
+surface. Depth comes from glass, metal gradients and offset-copy 3D, not from noise or
+heavy shadows. White (light theme) is the default ground for every surface (pages,
+posters, decks, PDFs and signal visuals); the dark theme is reserved for the package's
+legacy root defaults.
 
 ## 2. Colours and roles
 
-Default theme: `dark`. Light values live under `[data-theme="light"]`.
-Full list with both themes: `tokens/tokens.json`.
+Default ground: **light/white**: set `data-theme="light"` on every new surface. Dark
+values still exist under `[data-theme="dark"]` for legacy consumers only; do not use them
+for new work. Full list with both themes: `tokens/tokens.json`.
 
-| Token | dark value | Role |
+| Token | light value | Role |
 |---|---|---|
-| `wordmark-ink` | `#f7faf8` | Ezy lettering, matched to the logo background. |
-| `wordmark-accent` | `#e3bd5e` | Map lettering: forest green on white, original gold on dark. |
-| `background` | `#0a0c0b` | White page ground in light mode; near-black in dark mode. |
-| `foreground` | `#f2f4f2` | Headings and primary text across the base surfaces. |
-| `body-text` | `#a8b0ab` | Paragraph copy across the base surfaces. |
-| `muted-foreground` | `#7d8681` | Secondary labels, captions and supporting metadata. |
-| `muted-foreground-elevated` | `#8a928d` | Secondary labels on raised panels and inputs. |
-| `surface` | `#141817` | White panels in light mode. Use a hairline or surface-quiet to define groups. |
-| `surface-elevated` | `#1e2321` | Raised panels, hover fills and inputs inside a surface. |
-| `card` | `#141817` | Card fill (same as surface); pair with gradient-metal for the brushed 3D card. |
-| `card-foreground` | `#f2f4f2` | Text on card. |
-| `popover` | `#121514` | Menus, select dropdowns, the support-chat panel. |
-| `popover-foreground` | `#f2f4f2` | Text on popover. |
-| `primary` | `#2fbf71` | EzyMap green: primary action and links. Use semantic tokens for market and feed states. |
-| `primary-foreground` | `#06120c` | Text and icons on primary fills. |
-| `primary-glow` | `#0f7a4a` | Deep EzyMap green: the dark end of gradient-green and button bevels; large dark-green fills. Never as text on dark grounds (3.6:1); foreground on it reads 4.9:1. |
-| `primary-tint` | `rgba(47, 191, 113, 0.12)` | Faint green wash behind chips, selected rows and active tabs. |
-| `accent` | `#c9a13a` | Legacy gold accent for brand artwork and premium details; not for focus or actions. |
-| `accent-foreground` | `#100f06` | Text on accent fills. |
-| `accent-glow` | `#a8862c` | Dark end of gradient-gold; pressed gold. |
-| `accent-tint` | `rgba(201, 161, 58, 0.12)` | Faint gold wash behind premium badges and highlighted rows. |
-| `secondary` | `#161a18` | Secondary fills (tabs, segmented controls). |
-| `secondary-foreground` | `#f2f4f2` | Text on secondary. |
-| `muted` | `#161a18` | Muted fills: skeletons, disabled backgrounds. |
-| `destructive` | `#ff8982` | Destructive actions and errors, never price direction. Always include a descriptive label. |
-| `destructive-foreground` | `#0a0c0b` | Text on destructive fills. |
-| `border` | `rgba(255, 255, 255, 0.09)` | Subtle decorative hairline; use control-border for interactive boundaries. |
-| `border-hover` | `rgba(255, 255, 255, 0.16)` | Hairline on hover. |
-| `input` | `#727e77` | Visible input boundary. Use ring for keyboard focus. |
-| `ring` | `#2fbf71` | Keyboard focus ring, offset for separation from the control. |
-| `market-up` | `#2fbf71` | Price up, winning trade, long. |
-| `market-down` | `#c9a13a` | Price down, losing trade, or short. Pair gold with a sign, arrow, or text. |
-| `status-neutral` | `#8b948f` | Neutral status such as breakeven or cancelled. Pair with a label. |
-| `status-stop` | `#ff8982` | Stop-loss and high risk. Pair with a visible label. |
-| `surface-quiet` | `#141817` | Soft grouping surface for filter bars, demos and inset details. |
-| `control-border` | `#727e77` | Visible boundaries on interactive controls. |
-| `selected-bg` | `#162a20` | Selection fill. Pair with a check, label, or active indicator. |
-| `feed-live` | `#2fbf71` | Live feed with a text label. |
-| `feed-delayed` | `#9da8a0` | Delayed feed with text and last-known time. |
-| `feed-offline` | `#ff8982` | Unavailable feed with text and last-known time if available. |
-| `grid-line` | `rgba(47, 191, 113, 0.12)` | Perspective grid floors and HUD grids behind hero objects. Decorative only, never under body text. |
-| `frame-line` | `rgba(201, 161, 58, 0.22)` | Decorative frame line in hero and 3D compositions. |
-| `holo-edge` | `rgba(47, 191, 113, 0.45)` | Border of the holo card, the one panel per view that holds the key action or checklist. |
+| `wordmark-ink` | `#0a0c0b` | Ezy lettering, matched to the logo background. |
+| `wordmark-accent` | `#0f7a4a` | Map lettering: forest green on white, original gold on dark. |
+| `background` | `#ffffff` | White page ground in light mode; near-black in dark mode. |
+| `foreground` | `#1d1d1f` | Headings and primary text across the base surfaces. |
+| `body-text` | `#3b4540` | Paragraph copy across the base surfaces. |
+| `muted-foreground` | `#59645e` | Secondary labels, captions and supporting metadata. |
+| `muted-foreground-elevated` | `#56615b` | Secondary labels on raised panels and inputs. |
+| `surface` | `#ffffff` | White panels in light mode. Use a hairline or surface-quiet to define groups. |
+| `surface-elevated` | `#ebefeb` | Raised panels, hover fills and inputs inside a surface. |
+| `card` | `#ffffff` | Card fill (same as surface); pair with gradient-metal for the brushed 3D card. |
+| `card-foreground` | `#0a0c0b` | Text on card. |
+| `popover` | `#ffffff` | Menus, select dropdowns, the support-chat panel. |
+| `popover-foreground` | `#0a0c0b` | Text on popover. |
+| `primary` | `#0f7a4a` | EzyMap green: primary action and links. Use semantic tokens for market and feed states. |
+| `primary-foreground` | `#ffffff` | Text and icons on primary fills. |
+| `primary-glow` | `#0a5c38` | Deep EzyMap green: the dark end of gradient-green and button bevels; large dark-green fills. Never as text on dark grounds (3.6:1); foreground on it reads 4.9:1. |
+| `primary-tint` | `rgba(15, 122, 74, 0.10)` | Faint green wash behind chips, selected rows and active tabs. |
+| `accent` | `#765919` | Legacy gold accent for brand artwork and premium details; not for focus or actions. |
+| `accent-foreground` | `#ffffff` | Text on accent fills. |
+| `accent-glow` | `#6e5a1e` | Dark end of gradient-gold; pressed gold. |
+| `accent-tint` | `rgba(143, 112, 36, 0.12)` | Faint gold wash behind premium badges and highlighted rows. |
+| `secondary` | `#edf0ec` | Secondary fills (tabs, segmented controls). |
+| `secondary-foreground` | `#0a0c0b` | Text on secondary. |
+| `muted` | `#edf0ec` | Muted fills: skeletons, disabled backgrounds. |
+| `destructive` | `#a52828` | Destructive actions and errors, never price direction. Always include a descriptive label. |
+| `destructive-foreground` | `#ffffff` | Text on destructive fills. |
+| `border` | `rgba(10, 12, 11, 0.12)` | Subtle decorative hairline; use control-border for interactive boundaries. |
+| `border-hover` | `rgba(10, 12, 11, 0.22)` | Hairline on hover. |
+| `input` | `#748178` | Visible input boundary. Use ring for keyboard focus. |
+| `ring` | `#0f7a4a` | Keyboard focus ring, offset for separation from the control. |
+| `market-up` | `#0f7a4a` | Price up, winning trade, long. |
+| `market-down` | `#765919` | Price down, losing trade, or short. Pair gold with a sign, arrow, or text. |
+| `status-neutral` | `#5f6b65` | Neutral status such as breakeven or cancelled. Pair with a label. |
+| `status-stop` | `#a52828` | Stop-loss and high risk. Pair with a visible label. |
+| `surface-quiet` | `#f5f7f5` | Soft grouping surface for filter bars, demos and inset details. |
+| `control-border` | `#748178` | Visible boundaries on interactive controls. |
+| `selected-bg` | `#e6f3eb` | Selection fill. Pair with a check, label, or active indicator. |
+| `feed-live` | `#0f7a4a` | Live feed with a text label. |
+| `feed-delayed` | `#5f6b65` | Delayed feed with text and last-known time. |
+| `feed-offline` | `#a52828` | Unavailable feed with text and last-known time if available. |
+| `grid-line` | `rgba(15, 122, 74, 0.10)` | Perspective grid floors and HUD grids behind hero objects. Decorative only, never under body text. |
+| `frame-line` | `rgba(15, 122, 74, 0.22)` | Decorative frame line in hero and 3D compositions. |
+| `holo-edge` | `rgba(15, 122, 74, 0.35)` | Border of the holo card, the one panel per view that holds the key action or checklist. |
 
 Rules: green leads, gold accents at most ~20% of a view. Losses and declines use gold,
 never red. `status-stop` red appears only in the SignalFlag "Stopped" state.
@@ -105,12 +107,12 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `DeltaBadge` | import "@ezymap/design-system/components/bundle.css"; |
 | `EzyMapLogo` | import "@ezymap/design-system/components/bundle.css"; |
 | `FeedStatus` | import "@ezymap/design-system/components/bundle.css"; |
-| `GlowCard` | The premium surface: the brushed-metal card with an animated edge — a breathing green/gold glow (`ezm-glow`) for live or key content, or the rotating conic border beam (`ezm-beam`) for the one hero panel per view. |
+| `GlowCard` | The premium surface: the brushed-metal card with an animated edge: a breathing green/gold glow (`ezm-glow`) for live or key content, or the rotating conic border beam (`ezm-beam`) for the one hero panel per view. |
 | `GridFloor` | import "@ezymap/design-system/components/bundle.css"; |
 | `HeatGrid` | import "@ezymap/design-system/components/bundle.css"; |
 | `HeroPill` | import "@ezymap/design-system/components/bundle.css"; |
 | `HudFrame` | import "@ezymap/design-system/components/bundle.css"; |
-| `LiveBadge` | A small status pill — green dot plus label — with an optional expanding ping ring for anything that is genuinely live: prices, running signals, bot status. |
+| `LiveBadge` | A small status pill: green dot plus label: with an optional expanding ping ring for anything that is genuinely live: prices, running signals, bot status. |
 | `Marquee` | A seamless scrolling strip for logos, product names, tickers or partner lists. Children are duplicated internally so the loop never shows a seam. |
 | `OrderBook` | import "@ezymap/design-system/components/bundle.css"; |
 | `Parallax3D` | import "@ezymap/design-system/components/bundle.css"; |
@@ -121,7 +123,7 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `RiskMeter` | import "@ezymap/design-system/components/bundle.css"; |
 | `SessionClock` | import "@ezymap/design-system/components/bundle.css"; |
 | `SignalFlag` | import "@ezymap/design-system/components/bundle.css"; |
-| `Skeleton` | A loading placeholder with the shimmer sweep — one block or a stack of text-line bars. |
+| `Skeleton` | A loading placeholder with the shimmer sweep: one block or a stack of text-line bars. |
 | `Sparkline` | import "@ezymap/design-system/components/bundle.css"; |
 | `StatTile` | import "@ezymap/design-system/components/bundle.css"; |
 | `Tilt` | import "@ezymap/design-system/components/bundle.css"; |
@@ -160,6 +162,8 @@ Don't:
 - Use red for losses, or `status-stop` outside SignalFlag.
 - Put two primary Buttons or two animated-edge GlowCards in one view.
 - Promise trading returns in copy.
+- Use an em dash (—) in any copy. Rewrite around it with a comma, full stop, colon,
+parentheses or a line break; this covers titles, captions, alt text and social copy.
 
 ## 8. Responsive behaviour
 
@@ -173,15 +177,19 @@ meaning; collapse it into details/summary instead.
 Use these templates verbatim, filling the fields. Never restate the palette in prose
 without the hex values, and never invent a colour outside section 2.
 
-**Image (hero / social):** "Create a 1200x630 marketing visual for EzyMap. Ground
-#0a0c0b, headline in #f2f4f2, one green element in
-#2fbf71, at most one gold accent in #c9a13a. Display type is Clash
+**Image (hero / social):** "Create a 1200x630 marketing visual for EzyMap on a
+white ground #ffffff. Headline in
+#1d1d1f, one green element in
+#0f7a4a, at most one gold accent in
+#765919. Display type is Clash
 Display, body is General Sans. Clean geometry, no stock-photo people, no second brand,
 no red unless it is a stopped-signal flag. Leave 10% safe margin."
 
 **PDF page:** "Lay out an A4 page for EzyMap using the print stylesheet. Title in
-#f2f4f2, body in #a8b0ab, rules and table borders in
-rgba(255, 255, 255, 0.09). Accent colour #c9a13a only for callouts. Keep one idea per
+#1d1d1f, body in
+#3b4540, rules and table borders in
+rgba(10, 12, 11, 0.12). Accent colour
+#765919 only for callouts. Keep one idea per
 page, and put the 3D still as a framed image, never as decoration behind text."
 
 **Office deck (.pptx):** "Build slides for EzyMap: white ground, forest-green
@@ -195,5 +203,5 @@ background. Palette from section 2. Panel layout per the storyboard JSON. No spe
 bubbles with unreadable text; export the text separately."
 
 **Any output:** state the kind, ratio, palette roles, type family and the brand rules
-from section 7. If a generation model cannot guarantee exact hex values, generate and
+from section 7. Copy never contains an em dash; rewrite the sentence instead. If a generation model cannot guarantee exact hex values, generate and
 then correct colours in post to the nearest token.

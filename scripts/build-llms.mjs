@@ -15,7 +15,7 @@ const tokens = readJson("tokens/tokens.json");
 const manifest = readJson("assets/manifest.json");
 const meta = readJson("docs/meta.json");
 const version = pkg.version;
-const defaultTheme = tokens.color.themes[0].id;
+const defaultTheme = "light"; // white ground is the brand default for all new work
 const tokenValue = (t) => (typeof t.value === "string" ? t.value : t.value[defaultTheme]);
 const colors = tokens.color.tokens.map((t) => `${t.name} ${tokenValue(t)}`);
 const byName = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, tokenValue(t)]));
@@ -28,16 +28,16 @@ const components = readdirSync(join(root, "components/react"))
   .map((f) => f.replace(/\.tsx$/, ""))
   .sort();
 const manifestTotals = Object.entries(manifest.totals).map(([k, n]) => `${k} ${n}`).join(" · ");
-const pageLines = meta.pages.map((p) => `- ${p.title} (\`${p.file}\`) — ${p.description}`).join("\n");
+const pageLines = meta.pages.map((p) => `- ${p.title} (\`${p.file}\`), ${p.description}`).join("\n");
 const motionLines = motionFiles.map((f) => `- ${f}: ${motionClasses(f).join(", ")}`).join("\n");
 const groupLine = (key, label) => `${label}: ${(tokens[key]?.tokens ?? []).map((t) => `${t.name} ${t.value}`).join(" · ")}`;
 const designMd = existsSync(join(root, "DESIGN.md"))
   ? "- `../DESIGN.md` the design contract agents follow when generating UI, images or documents\n"
   : "";
 
-const full = `# EzyMap design system — full reference (v${version})
+const full = `# EzyMap design system, full reference (v${version})
 
-Public repository, proprietary licence (see LICENSE) — the system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
+Public repository, proprietary licence (see LICENSE), the system for EzyMap (trading signals on Telegram). EzyMap is the only brand.
 Palette: green ${byName.primary} leads, gold ${byName.accent} is the premium accent,
 ground ${byName.background}, type ${byName.foreground}. Losses use gold, never red.
 
@@ -66,7 +66,7 @@ React: \`import { Button, Card } from "@ezymap/design-system/react";\`
 Vanilla: load React 18 UMD + \`components/bundle.js\`, then \`window.EzyMap.Button\`.
 Tailwind v4: \`@config "@ezymap/design-system/tailwind-preset";\` next to the tokens.css import.
 
-## Colour tokens (${colors.length}, dark default; light under [data-theme="light"])
+## Colour tokens (${colors.length}, light default on a white ground; set data-theme="light")
 
 ${colors.join(" · ")}
 
@@ -123,16 +123,18 @@ ${pageLines}
 
 ## Hard rules for agents
 
+- White ground everywhere: set \`data-theme="light"\` on every new surface; dark root defaults are legacy only.
 - Never introduce EzyAI, Macro Desk or any second brand.
-- Never edit generated files (tokens.css/.ts, tailwind-preset.js, manifest.json, llms*.txt, sitemap.xml, robots.txt, generated SVG/PNG) — edit the source and rebuild.
+- Never edit generated files (tokens.css/.ts, tailwind-preset.js, manifest.json, llms*.txt, sitemap.xml, robots.txt, generated SVG/PNG), edit the source and rebuild.
 - Every animation ships with prefers-reduced-motion handling; progressive-enhancement hidden states require html.js.
 - Don't tint the full-colour logo; don't use status-stop red outside SignalFlag; don't promise trading returns in copy.
+- No em dashes (\u2014) in any copy: titles, body, captions, alt text, chips, footers. Rewrite the sentence with a comma, full stop, colon, parentheses or a line break.
 `;
 
 const short = `# EzyMap design system
 
-Design system for EzyMap (trading signals on Telegram), in a public repository under a proprietary licence — see LICENSE. EzyMap is the only brand.
-Green (${byName.primary}) and gold (${byName.accent}) on ${byName.background}. Version ${version}.
+Design system for EzyMap (trading signals on Telegram), in a public repository under a proprietary licence (see LICENSE). EzyMap is the only brand.
+Green (${byName.primary}) and gold (${byName.accent}) on a white ground (light theme). Version ${version}.
 
 Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary licence; install via \`github:printezy247/ezymap-design-system#v${version}\`)
 
@@ -157,6 +159,7 @@ ${pageLines}
 - Every animation needs a \`prefers-reduced-motion\` fallback; hidden states must be gated behind \`html.js\` so no-script content stays visible.
 - Losses/errors use gold, never red (\`status-stop\` red is SignalFlag-only).
 - One primary Button and one animated-edge GlowCard per view.
+- No em dashes in copy. Rewrite the sentence instead.
 
 ## Commands
 

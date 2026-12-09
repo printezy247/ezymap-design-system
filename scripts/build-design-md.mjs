@@ -14,7 +14,7 @@ const readJson = (p) => JSON.parse(read(p));
 
 const pkg = readJson("package.json");
 const tokens = readJson("tokens/tokens.json");
-const [defaultTheme] = tokens.color.themes.map((t) => t.id);
+const defaultTheme = "light"; // white ground is the brand default for all new work
 const val = (t, theme = defaultTheme) => (typeof t.value === "string" ? t.value : t.value[theme] ?? t.value[defaultTheme]);
 const byName = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, val(t)]));
 
@@ -49,15 +49,19 @@ const guide = `## 9. Agent Prompt Guide
 Use these templates verbatim, filling the fields. Never restate the palette in prose
 without the hex values, and never invent a colour outside section 2.
 
-**Image (hero / social):** "Create a 1200x630 marketing visual for EzyMap. Ground
-${byName.background}, headline in ${byName.foreground}, one green element in
-${byName.primary}, at most one gold accent in ${byName.accent}. Display type is Clash
+**Image (hero / social):** "Create a 1200x630 marketing visual for EzyMap on a
+white ground ${val(tokens.color.tokens.find((t) => t.name === "background"), "light")}. Headline in
+${val(tokens.color.tokens.find((t) => t.name === "foreground"), "light")}, one green element in
+${val(tokens.color.tokens.find((t) => t.name === "primary"), "light")}, at most one gold accent in
+${val(tokens.color.tokens.find((t) => t.name === "accent"), "light")}. Display type is Clash
 Display, body is General Sans. Clean geometry, no stock-photo people, no second brand,
 no red unless it is a stopped-signal flag. Leave 10% safe margin."
 
 **PDF page:** "Lay out an A4 page for EzyMap using the print stylesheet. Title in
-${byName.foreground}, body in ${byName["body-text"]}, rules and table borders in
-${byName.border}. Accent colour ${byName.accent} only for callouts. Keep one idea per
+${val(tokens.color.tokens.find((t) => t.name === "foreground"), "light")}, body in
+${val(tokens.color.tokens.find((t) => t.name === "body-text"), "light")}, rules and table borders in
+${val(tokens.color.tokens.find((t) => t.name === "border"), "light")}. Accent colour
+${val(tokens.color.tokens.find((t) => t.name === "accent"), "light")} only for callouts. Keep one idea per
 page, and put the 3D still as a framed image, never as decoration behind text."
 
 **Office deck (.pptx):** "Build slides for EzyMap: white ground, forest-green
@@ -71,7 +75,7 @@ background. Palette from section 2. Panel layout per the storyboard JSON. No spe
 bubbles with unreadable text; export the text separately."
 
 **Any output:** state the kind, ratio, palette roles, type family and the brand rules
-from section 7. If a generation model cannot guarantee exact hex values, generate and
+from section 7. Copy never contains an em dash; rewrite the sentence instead. If a generation model cannot guarantee exact hex values, generate and
 then correct colours in post to the nearest token.`;
 
 const md = `# EzyMap design contract (DESIGN.md)
@@ -82,17 +86,19 @@ Read this before generating any EzyMap UI, image, PDF or office file.
 ## 1. Visual theme and atmosphere
 
 EzyMap is a trading-signal brand for Telegram: precise, calm, premium. Green is the
-brand's lead colour, gold is the premium accent, near-black is the stage and white is
-the work surface. Depth comes from glass, metal gradients and offset-copy 3D, not from
-noise or heavy shadows. Light theme is the default for documentation and product
-surfaces; dark theme is for hero stages and signal visuals.
+brand's lead colour, gold is the premium accent, white is the ground and the work
+surface. Depth comes from glass, metal gradients and offset-copy 3D, not from noise or
+heavy shadows. White (light theme) is the default ground for every surface (pages,
+posters, decks, PDFs and signal visuals); the dark theme is reserved for the package's
+legacy root defaults.
 
 ## 2. Colours and roles
 
-Default theme: \`${defaultTheme}\`. Light values live under \`[data-theme="light"]\`.
-Full list with both themes: \`tokens/tokens.json\`.
+Default ground: **light/white**: set \`data-theme="light"\` on every new surface. Dark
+values still exist under \`[data-theme="dark"]\` for legacy consumers only; do not use them
+for new work. Full list with both themes: \`tokens/tokens.json\`.
 
-| Token | ${defaultTheme} value | Role |
+| Token | light value | Role |
 |---|---|---|
 ${colorRows}
 
@@ -148,6 +154,8 @@ Don't:
 - Use red for losses, or \`status-stop\` outside SignalFlag.
 - Put two primary Buttons or two animated-edge GlowCards in one view.
 - Promise trading returns in copy.
+- Use an em dash (\u2014) in any copy. Rewrite around it with a comma, full stop, colon,
+parentheses or a line break; this covers titles, captions, alt text and social copy.
 
 ## 8. Responsive behaviour
 

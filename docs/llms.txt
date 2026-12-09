@@ -1,7 +1,7 @@
 # EzyMap design system
 
-Design system for EzyMap (trading signals on Telegram), in a public repository under a proprietary licence — see LICENSE. EzyMap is the only brand.
-Green (#2fbf71) and gold (#c9a13a) on #0a0c0b. Version 2.7.0.
+Design system for EzyMap (trading signals on Telegram), in a public repository under a proprietary licence (see LICENSE). EzyMap is the only brand.
+Green (#0f7a4a) and gold (#765919) on a white ground (light theme). Version 2.7.0.
 
 Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary licence; install via `github:printezy247/ezymap-design-system#v2.7.0`)
 
@@ -17,19 +17,19 @@ Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary l
 
 ## Pages
 
-- EzyMap design system (`docs/index.html`) — Tokens, components, motion and logo families for the EzyMap trading desk, all generated from one token source.
-- Motion playground (`docs/motion.html`) — Every EzyMap motion utility, live. Copy the class, paste the CSS.
-- EzyMap experience preview (`docs/showcase.html`) — EzyMap product and landing experience preview.
-- Motion studio (`docs/studio.html`) — Preview, scrub and frame EzyMap trading scenes for live interfaces and video capture.
-- Market overview (`docs/desk.html`) — Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.
-- EzyMap design system preview v2 (`preview-v2.html`) — Component and token preview of the EzyMap design system.
-- EzyMap v3 preview (`preview-v3.html`) — EzyMap motion, 3D and product showcase.
-- Golden mascot 3D preview (`preview-mascot.html`) — Interactive 3D golden mascot hero for the EzyMap landing page.
-- Glossary · EzyMap (`docs/glossary.html`) — Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
-- Design kit · EzyMap (`docs/design-kit.html`) — The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts.
-- Voice and tone · EzyMap (`docs/voice.html`) — EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model.
-- Agent handoff · EzyMap (`docs/handoff.html`) — Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.
-- EzyMap 3D asset viewer (`assets/3d/preview.html`) — Interactive OBJ and GLB viewer for EzyMap 3D assets.
+- EzyMap design system (`docs/index.html`), Tokens, components, motion and logo families for the EzyMap trading desk, all generated from one token source.
+- Motion playground (`docs/motion.html`), Every EzyMap motion utility, live. Copy the class, paste the CSS.
+- EzyMap experience preview (`docs/showcase.html`), EzyMap product and landing experience preview.
+- Motion studio (`docs/studio.html`), Preview, scrub and frame EzyMap trading scenes for live interfaces and video capture.
+- Market overview (`docs/desk.html`), Sample EzyMap trading desk with filters and a signal inspector. Prices are illustrative.
+- EzyMap design system preview v2 (`preview-v2.html`), Component and token preview of the EzyMap design system.
+- EzyMap v3 preview (`preview-v3.html`), EzyMap motion, 3D and product showcase.
+- Golden mascot 3D preview (`preview-mascot.html`), Interactive 3D golden mascot hero for the EzyMap landing page.
+- Glossary · EzyMap (`docs/glossary.html`), Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
+- Design kit · EzyMap (`docs/design-kit.html`), The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts.
+- Voice and tone · EzyMap (`docs/voice.html`), EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model.
+- Agent handoff · EzyMap (`docs/handoff.html`), Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.
+- EzyMap 3D asset viewer (`assets/3d/preview.html`), Interactive OBJ and GLB viewer for EzyMap 3D assets.
 
 ## Quick rules
 
@@ -39,6 +39,7 @@ Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary l
 - Every animation needs a `prefers-reduced-motion` fallback; hidden states must be gated behind `html.js` so no-script content stays visible.
 - Losses/errors use gold, never red (`status-stop` red is SignalFlag-only).
 - One primary Button and one animated-edge GlowCard per view.
+- No em dashes in copy. Rewrite the sentence instead.
 
 ## Commands
 
