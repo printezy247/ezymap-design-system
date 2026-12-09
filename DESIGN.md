@@ -172,7 +172,16 @@ Mobile-first. Below `bp-sm` (640px): single column, hero type falls to `.hero-mo
 `bp-md` and `bp-lg`: two-column grids collapse to one. Never hide content that carries
 meaning; collapse it into details/summary instead.
 
-## 9. Agent Prompt Guide
+## 9. Choosing elements for a surface
+
+Before generating anything, pick the row for the target surface (web page, desk UI,
+Telegram post, social image, video, 3D scene, PDF, office deck, chat assets, email) in
+`docs/selection.md` (machine-readable: `docs/selection.json`, MCP tools
+`ezymap_surfaces` and `ezymap_select`). It answers which ground, type classes,
+colour roles, components, motion and assets apply. Take ground, type and colour roles
+first; add components only for browser surfaces and motion only for moving surfaces.
+
+## 10. Agent Prompt Guide
 
 Use these templates verbatim, filling the fields. Never restate the palette in prose
 without the hex values, and never invent a colour outside section 2.

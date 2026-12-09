@@ -95,6 +95,14 @@ ${components.map((c) => `- ${c}`).join("\n")}
 
 Prop docs: \`components/index.d.ts\` and per-component READMEs under \`components/<Name>/\`.
 
+## Selection guide (which elements per surface)
+
+- Source: docs/selection.json (10 surfaces, 5 invariants); human view: docs/selection.md.
+- MCP: ezymap_surfaces lists ids; ezymap_select {"surface":"video"} returns ground, type,
+  colours, components, motion, assets and references for that surface.
+- Surfaces: web-page, desk-ui, telegram-post, social-image, video, 3d-scene, pdf, office-deck, chat-assets, email
+
+
 ## Motion utilities (assets/motion/)
 
 Import after tokens.css (bundle.css already imports every stylesheet).
@@ -141,6 +149,7 @@ Repo: https://github.com/printezy247/ezymap-design-system (public, proprietary l
 ## Files agents should read first
 
 - \`llms-full.txt\` complete reference: tokens, components, motion classes, assets, scripts (this folder)
+- \`../docs/selection.md\` + \`../docs/selection.json\` which elements to pick per surface (web, desk, Telegram post, social, video, 3D, PDF, deck, chat, email)
 - \`../tokens/tokens.json\` source of truth for all tokens (edit here, never edit generated files)
 - \`../tokens/tokens.css\` generated CSS variables + type classes
 - \`../components/index.d.ts\` typed props for every component

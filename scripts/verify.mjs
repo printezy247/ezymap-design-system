@@ -17,6 +17,7 @@ const steps = [
   ["design contract", "build-design-md.mjs"],
   ["meta + static tokens", "build-meta.mjs"],
   ["llms docs", "build-llms.mjs"],
+  ["selection guide", "build-selection.mjs"],
   ["site files", "build-site.mjs"],
   ["brand", "validate-brand.mjs"],
   ["deck", "validate-deck.mjs"],
