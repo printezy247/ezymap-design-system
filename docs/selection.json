@@ -51,7 +51,10 @@
         "HeroPill",
         "Marquee",
         "EzyMapLogo",
-        "Badge (status chips only)"
+        "Badge (status chips only)",
+        "DepthHero",
+        "TwinFaceStack",
+        "MaterialFace"
       ],
       "motion": [
         "ezm-scroll-reveal",
@@ -194,7 +197,10 @@
       "components": [
         "HudFrame",
         "GridFloor",
-        "CandleStrip (set dressing)"
+        "CandleStrip (set dressing)",
+        "VideoStage (frame shell)",
+        "DepthHero (stage depth)",
+        "TwinFaceStack (comparison beat)"
       ],
       "motion": [
         "ezm-scene (studio: stack, scan, relay)",
@@ -202,7 +208,8 @@
         "ezm-spotlight",
         "ezm-kenburns",
         "ezm-pan",
-        "ezm-parallax"
+        "ezm-parallax",
+        "ezm-reveal-3d"
       ],
       "assets": [
         "assets/3d/ezymap-signal-stack.obj + .mtl",
@@ -231,14 +238,23 @@
         "Parallax3D",
         "Carousel3D",
         "Coin3D",
-        "Tilt"
+        "Tilt",
+        "DepthHero",
+        "MaterialFace",
+        "Cube3D",
+        "Orbit3D",
+        "FlipCard",
+        "Book3D"
       ],
       "motion": [
         "ezm-3d-turn",
         "ezm-orbit-3d",
         "ezm-float-3d",
         "ezm-parallax-3d",
-        "ezm-depth"
+        "ezm-depth",
+        "ezm-spring-in",
+        "ezm-beam",
+        "ezm-glow"
       ],
       "assets": [
         "assets/3d/*.obj + .mtl pairs",
