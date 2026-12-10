@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EzyMap","components":[{"name":"Button"},{"name":"Card"},{"name":"HeroPill"},{"name":"SignalFlag"},{"name":"EzyMapLogo"},{"name":"HudFrame"},{"name":"StatTile"},{"name":"GridFloor"},{"name":"PriceTicker"},{"name":"Tilt"},{"name":"Reveal"},{"name":"ProductIcon"},{"name":"LiveBadge"},{"name":"Marquee"},{"name":"Skeleton"},{"name":"GlowCard"},{"name":"CardStack"},{"name":"CursorSpotlight"},{"name":"Carousel3D"},{"name":"Coin3D"},{"name":"Parallax3D"},{"name":"Sparkline"},{"name":"DeltaBadge"},{"name":"PriceFlash"},{"name":"OrderBook"},{"name":"RiskMeter"},{"name":"TradeCard"},{"name":"CandleStrip"},{"name":"SessionClock"},{"name":"HeatGrid"},{"name":"FeedStatus"},{"name":"Badge"},{"name":"Input"},{"name":"Dialog"},{"name":"Tabs"},{"name":"SegmentedControl"},{"name":"EmptyState"},{"name":"ErrorState"},{"name":"DataTable"},{"name":"Callout"},{"name":"NumberedSteps"},{"name":"ChecklistRow"},{"name":"Cube3D"},{"name":"Orbit3D"},{"name":"FlipCard"},{"name":"Book3D"},{"name":"ExtrudeText"},{"name":"TextReveal"},{"name":"CountUp"},{"name":"Rotator"},{"name":"StudioScene"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EzyMap","components":[{"name":"Button"},{"name":"Card"},{"name":"HeroPill"},{"name":"SignalFlag"},{"name":"EzyMapLogo"},{"name":"HudFrame"},{"name":"StatTile"},{"name":"GridFloor"},{"name":"PriceTicker"},{"name":"Tilt"},{"name":"Reveal"},{"name":"ProductIcon"},{"name":"LiveBadge"},{"name":"Marquee"},{"name":"Skeleton"},{"name":"GlowCard"},{"name":"CardStack"},{"name":"CursorSpotlight"},{"name":"Carousel3D"},{"name":"Coin3D"},{"name":"Parallax3D"},{"name":"Sparkline"},{"name":"DeltaBadge"},{"name":"PriceFlash"},{"name":"OrderBook"},{"name":"RiskMeter"},{"name":"TradeCard"},{"name":"CandleStrip"},{"name":"SessionClock"},{"name":"HeatGrid"},{"name":"FeedStatus"},{"name":"Badge"},{"name":"Input"},{"name":"Dialog"},{"name":"Tabs"},{"name":"SegmentedControl"},{"name":"EmptyState"},{"name":"ErrorState"},{"name":"DataTable"},{"name":"Callout"},{"name":"NumberedSteps"},{"name":"ChecklistRow"},{"name":"Cube3D"},{"name":"Orbit3D"},{"name":"FlipCard"},{"name":"Book3D"},{"name":"ExtrudeText"},{"name":"TextReveal"},{"name":"CountUp"},{"name":"Rotator"},{"name":"StudioScene"},{"name":"DepthHero"},{"name":"MaterialFace"},{"name":"CornerBracket"}]} */
 (function () {
   var React = window.React, h = React.createElement;
   function cx() { return Array.prototype.filter.call(arguments, Boolean).join(" "); }
@@ -943,6 +943,50 @@
         list.map(function (w, i) { return h("span", { key: i }, w); })));
   }
   Rotator.displayName = "Rotator";
+  function DepthHero(props) {
+    var layers = props.layers || (props.children != null ? [props.children] : []);
+    var spread = props.spread != null ? props.spread : 18;
+    var tilt = props.tilt != null ? props.tilt : 12;
+    var n = Math.max(layers.length, 1);
+    var rest = omit(props, ["layers", "children", "spread", "tilt", "height", "className", "style"]);
+    rest.className = cx("ezm-depthhero", props.className);
+    rest.style = Object.assign({ height: props.height || 300 }, props.style);
+    var nodes = layers.map(function (layer, i) {
+      return h("div", { key: i, className: "ezm-depthhero__layer", style: {
+        "--ezm-depth-i": i, "--ezm-depth-n": n,
+        "--ezm-depth-spread": spread + "px", "--ezm-depth-tilt": tilt + "deg" } }, layer);
+    });
+    return h("div", rest, nodes);
+  }
+  DepthHero.displayName = "DepthHero";
+
+  var MATERIAL_FACES = {
+    metal: { bg: "var(--gradient-metal)", fg: "var(--foreground)" },
+    green: { bg: "var(--gradient-green)", fg: "var(--foreground)" },
+    gold: { bg: "var(--gradient-gold)", fg: "var(--foreground)" },
+    quiet: { bg: "var(--surface-elevated)", fg: "var(--body-text)" }
+  };
+  function MaterialFace(props) {
+    var name = props.material || "metal";
+    var dry = MATERIAL_FACES[name] || MATERIAL_FACES.metal;
+    var rest = { style: Object.assign({ "--ezm-face-fg": dry.fg }, props.style) };
+    for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k) && ["material", "children", "className"].indexOf(k) < 0) rest[k] = props[k];
+    rest.className = cx("ezm-material-face", "ezm-material-face--" + name, props.className);
+    rest["data-material"] = name;
+
+    return h("div", rest, props.children);
+  }
+  MaterialFace.displayName = "MaterialFace";
+
+  function CornerBracket(props) {
+    var size = props.size != null ? props.size : 18;
+    var rest = { className: cx("ezm-corner-bracket", props.className), "aria-hidden": "true",
+      style: Object.assign({ "--ezm-corner": size + "px" }, props.style) };
+    for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k) && ["size", "className", "style"].indexOf(k) < 0) rest[k] = props[k];
+    return h("span", rest);
+  }
+  CornerBracket.displayName = "CornerBracket";
+
   function StudioScene(props) {
     var kind = props.kind || "stack";
     var bars = [35, 52, 46, 68, 88];
@@ -968,5 +1012,5 @@
     }, h("div", { className: "ezm-scene__visual" }, visual));
   }
   StudioScene.displayName = "StudioScene";
-  window.EzyMap = { Button: Button, Card: Card, HeroPill: HeroPill, SignalFlag: SignalFlag, EzyMapLogo: EzyMapLogo, HudFrame: HudFrame, StatTile: StatTile, GridFloor: GridFloor, PriceTicker: PriceTicker, Tilt: Tilt, Reveal: Reveal, ProductIcon: ProductIcon, LiveBadge: LiveBadge, Marquee: Marquee, Skeleton: Skeleton, GlowCard: GlowCard, CardStack: CardStack, CursorSpotlight: CursorSpotlight, Carousel3D: Carousel3D, Coin3D: Coin3D, Parallax3D: Parallax3D, Sparkline: Sparkline, DeltaBadge: DeltaBadge, PriceFlash: PriceFlash, OrderBook: OrderBook, RiskMeter: RiskMeter, TradeCard: TradeCard, CandleStrip: CandleStrip, SessionClock: SessionClock, HeatGrid: HeatGrid, FeedStatus: FeedStatus, Badge: Badge, Input: Input, Dialog: Dialog, Tabs: Tabs, SegmentedControl: SegmentedControl, EmptyState: EmptyState, ErrorState: ErrorState, DataTable: DataTable, Callout: Callout, NumberedSteps: NumberedSteps, ChecklistRow: ChecklistRow, Cube3D: Cube3D, Orbit3D: Orbit3D, FlipCard: FlipCard, Book3D: Book3D, ExtrudeText: ExtrudeText, TextReveal: TextReveal, CountUp: CountUp, Rotator: Rotator, StudioScene: StudioScene };
+  window.EzyMap = { Button: Button, Card: Card, HeroPill: HeroPill, SignalFlag: SignalFlag, EzyMapLogo: EzyMapLogo, HudFrame: HudFrame, StatTile: StatTile, GridFloor: GridFloor, PriceTicker: PriceTicker, Tilt: Tilt, Reveal: Reveal, ProductIcon: ProductIcon, LiveBadge: LiveBadge, Marquee: Marquee, Skeleton: Skeleton, GlowCard: GlowCard, CardStack: CardStack, CursorSpotlight: CursorSpotlight, Carousel3D: Carousel3D, Coin3D: Coin3D, Parallax3D: Parallax3D, Sparkline: Sparkline, DeltaBadge: DeltaBadge, PriceFlash: PriceFlash, OrderBook: OrderBook, RiskMeter: RiskMeter, TradeCard: TradeCard, CandleStrip: CandleStrip, SessionClock: SessionClock, HeatGrid: HeatGrid, FeedStatus: FeedStatus, Badge: Badge, Input: Input, Dialog: Dialog, Tabs: Tabs, SegmentedControl: SegmentedControl, EmptyState: EmptyState, ErrorState: ErrorState, DataTable: DataTable, Callout: Callout, NumberedSteps: NumberedSteps, ChecklistRow: ChecklistRow, Cube3D: Cube3D, Orbit3D: Orbit3D, FlipCard: FlipCard, Book3D: Book3D, ExtrudeText: ExtrudeText, TextReveal: TextReveal, CountUp: CountUp, Rotator: Rotator, StudioScene: StudioScene, DepthHero: DepthHero, MaterialFace: MaterialFace, CornerBracket: CornerBracket };
 })();

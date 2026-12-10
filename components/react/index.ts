@@ -41,3 +41,7 @@ export * from "./Cube3D";
 export * from "./Book3D";
 export * from "./TextReveal";
 export * from "./StudioScene";
+export * from "./FileGlyph";
+export * from "./TwinFaceStack";
+export * from "./VideoStage";
+export * from "./MaterialFace";

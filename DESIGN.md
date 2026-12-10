@@ -112,6 +112,7 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `CursorSpotlight` | A page-level pointer spotlight: a soft green glow tracks the cursor across the container. The component is an empty positioned div: the glow is its `::before`, driven by `--mx` / `--my`. |
 | `DataTable` | Data table with hairline rows, tabular numerals and built-in loading and empty states. |
 | `DeltaBadge` | A signed change pill: arrow, sign and number, tinted by direction. |
+| `DepthHero` | A painted depth stack: layers sit behind the hero object, each pushed further back, scaled down and faded, so the object reads as floating in space. `Parallax3D` is the pointer-tracked sibling: it writes `--px` / `--py` per layer weight. |
 | `Dialog` | Modal dialog on the native `<dialog>` element: focus trap, Escape and backdrop dismissal come from the platform. |
 | `EmptyState` | Empty state for lists, tables and filtered views that return nothing. |
 | `ErrorState` | Error state with an optional retry action. |
@@ -127,6 +128,7 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `Input` | Text input with a visible label, a reserved helper line and inline validation. |
 | `LiveBadge` | A small status pill: green dot plus label: with an optional expanding ping ring for anything that is genuinely live: prices, running signals, bot status. |
 | `Marquee` | A seamless scrolling strip for logos, product names, tickers or partner lists. Children are duplicated internally so the loop never shows a seam. |
+| `MaterialFace` | One facet of a 3D object, cut from one of the four EzyMap materials: brushed `metal`, `green`, `gold` or `quiet`. `CornerBracket` is the hairline framing corner used by HUD layouts. |
 | `NumberedSteps` | Numbered lesson steps with CSS counters, so printing keeps the numbers. |
 | `Orbit3D` | A tilted ring of markers orbiting a centre point, like satellites around the gem. |
 | `OrderBook` | A depth ladder: asks above the spread, bids below, each row with a cumulative depth bar. |
@@ -148,6 +150,8 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `TextReveal` | Reveal-on-mount text in three modes. |
 | `Tilt` | A wrapper that tilts its child in 3D toward the pointer and adds a soft glare that follows the cursor. The trending card treatment for product tiles and key panels. |
 | `TradeCard` | A signal card: pair, side, entry, stop loss, take-profit levels and risk-to-reward. |
+| `TwinFaceStack` | Two cards set face to face with a gold seam between them: the comparison shape for before / after, rule / counter-example, entry / exit. Each face is a real card with its own border, so nothing is wrapped in a shared container. |
+| `VideoStage` | The composition-safe shell for a video frame or a still exported from one. It reserves the platform safe areas as padding, so nothing inside a 9:16 stage can be clipped by a TikTok or Reels caption bar: top 168px, bottom 590px and 64px sides stay clear. 16:9 keeps a 96px margin, 1:1 and 4:5 keep 96px. |
 
 States every interactive element must show: hover, focus-visible (2px ring in
 `--ring`), pressed, disabled (50% opacity), loading (Skeleton, not a spinner).

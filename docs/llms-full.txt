@@ -52,7 +52,7 @@ duration-instant 100ms · duration-fast 200ms · duration-base 300ms · duration
 Rules: animate transform/opacity only (dash-flow may animate stroke-dashoffset); every
 animation needs a prefers-reduced-motion fallback; hidden states gated behind html.js.
 
-## Components (51, exported by components/bundle.js)
+## Components (54, exported by components/bundle.js)
 
 - Badge
 - Book3D
@@ -64,11 +64,13 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - Carousel3D
 - ChecklistRow
 - Coin3D
+- CornerBracket
 - CountUp
 - Cube3D
 - CursorSpotlight
 - DataTable
 - DeltaBadge
+- DepthHero
 - Dialog
 - EmptyState
 - ErrorState
@@ -84,6 +86,7 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - Input
 - LiveBadge
 - Marquee
+- MaterialFace
 - NumberedSteps
 - Orbit3D
 - OrderBook

@@ -147,9 +147,9 @@ body { background: var(--background); color: var(--foreground); font-family: var
 }
 
 /* CardStack: Apple-style 3D stacked cards (v2.6). */
-.ezm-stack-3d { display: flex; flex-direction: column; align-items: center; }
-.ezm-stack-item { position: relative; }
-.ezm-stack-card {
+.ezm-card-stack { display: flex; flex-direction: column; align-items: center; }
+.ezm-card-stack__item { position: relative; }
+.ezm-card-stack__card {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -163,11 +163,11 @@ body { background: var(--background); color: var(--foreground); font-family: var
   transform-origin: bottom center;
   will-change: transform;
 }
-.ezm-stack-card__title { font-family: var(--font-display); font-weight: 500; font-size: 15px; }
-.ezm-stack-card__subtitle { font-size: 12px; color: var(--muted-foreground); }
-.ezm-stack-item:hover .ezm-stack-card,
-.ezm-stack-item:focus-within .ezm-stack-card { transform: translateY(-10px) rotateX(8deg); }
-.ezm-stack-3d:hover .ezm-stack-item:not(:hover) .ezm-stack-card { transform: translateY(var(--space-2)); }
+.ezm-card-stack__card__title { font-family: var(--font-display); font-weight: 500; font-size: 15px; }
+.ezm-card-stack__card__subtitle { font-size: 12px; color: var(--muted-foreground); }
+.ezm-card-stack__item:hover .ezm-card-stack__card,
+.ezm-card-stack__item:focus-within .ezm-card-stack__card { transform: translateY(-10px) rotateX(8deg); }
+.ezm-card-stack:hover .ezm-card-stack__item:not(:hover) .ezm-card-stack__card { transform: translateY(var(--space-2)); }
 
 /* CursorSpotlight: page-level pointer spotlight (v2.6). */
 .ezm-cursor-spotlight { position: relative; isolation: isolate; }
@@ -451,4 +451,80 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .ezm-extrude { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; color: var(--foreground); display: inline-block; }
 @media (prefers-reduced-motion: reduce) {
   .ezm-book__cover { transition: none !important; }
+}
+
+/* ── DepthHero / Parallax3D: painted depth and pointer depth ──────────────
+   Depth layers are static by default: every position is set once so this works
+   in print, in stills and under a no-JS reader, and prefers-reduced-motion
+   declares that no layer moves. */
+.ezm-depthhero { position: relative; isolation: isolate; perspective: 1200px; perspective-origin: 50% 45%;
+  overflow: hidden; border-radius: var(--radius-xl, 18px); background: transparent; }
+.ezm-depthhero__layer { position: absolute; inset: 0; transform-origin: 50% 50%;
+  transform: translateY(calc(var(--ezm-depth-spread) * var(--ezm-depth-i)))
+    scale(calc(1 - (var(--ezm-depth-i) * 0.075)));
+  border-radius: calc(var(--radius-xl, 18px) - var(--ezm-depth-i) * 2px);
+  background: var(--surface-elevated); border: 1px solid rgba(10, 12, 11, 0.12);
+  box-shadow: var(--shadow-elevated); }
+.ezm-depthhero__layer:not(:last-child) { opacity: calc(1 - var(--ezm-depth-i) * 0.16); }
+.ezm-depthhero__layer > * { width: 100%; height: 100%; }
+
+/*
+ * Choice: DepthHero gives static depth; the animated orbit ring stays an
+ * explicit utility (ezm-orbit-3d) so a paused timeline never drifts.
+ */
+.ezm-parallax-hero { position: relative; isolation: isolate; overflow: hidden;
+  border-radius: var(--radius-xl, 18px); transform-style: preserve-3d; }
+.ezm-parallax-hero__layer { position: absolute; inset: 0; will-change: transform; }
+.ezm-parallax-hero__layer:last-child { position: relative; z-index: 2; }
+.ezm-parallax-hero__layer > * { width: 100%; }
+
+/* ── MaterialFace: the three surfaces, one source ──────────────────────── */
+.ezm-material-face { display: flex; align-items: center; justify-content: center;
+  min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg, 14px); }
+.ezm-material-face--metal { background: var(--gradient-metal); color: var(--foreground); box-shadow: var(--shadow-elevated); }
+.ezm-material-face--green { background: var(--gradient-green); color: var(--foreground); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+.ezm-material-face--gold { background: var(--gradient-gold); color: var(--foreground); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3); }
+.ezm-material-face--quiet { background: var(--surface-elevated); color: var(--body-text); }
+.ezm-material-face > * { max-width: 100%; }
+
+/* ── TwinFaceStack ──────────────────────────────────────────────────── */
+.ezm-twin { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch; gap: var(--ezm-twin-gap, 18px); }
+.ezm-twin__face { display: flex; min-width: 0; }
+.ezm-twin__face > * { width: 100%; }
+.ezm-twin__seam { align-self: stretch; width: 1px; background: linear-gradient(180deg, transparent,
+  var(--accent) 18%, var(--accent) 82%, transparent); }
+
+/* ── VideoStage ──────────────────────────────────────────────────────── */
+.ezm-video-stage { position: relative; display: flex; flex-direction: column; justify-content: center;
+  background: var(--background); color: var(--foreground); overflow: hidden; border-radius: var(--radius-lg, 14px); }
+.ezm-video-stage[data-format="9:16"] { margin-inline: auto; max-width: 360px; }
+.ezm-video-stage__overline, .ezm-video-stage__running {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted-foreground); }
+.ezm-video-stage__overline { margin-bottom: var(--space-4, 16px); }
+.ezm-video-stage__running { position: absolute; right: var(--space-6, 24px); bottom: var(--space-4, 16px); }
+.ezm-video-stage__frame { min-width: 0; display: flex; align-items: center; justify-content: center; }
+.ezm-video-stage__caption { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.35;
+  color: var(--foreground); text-align: center; }
+
+/* ── CornerBracket ─────────────────────────────────────────────────── */
+.ezm-corner-bracket { position: relative; display: block; width: var(--ezm-corner, 18px); height: var(--ezm-corner, 18px); }
+.ezm-corner-bracket::before { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--accent); }
+.ezm-corner-bracket::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+
+/* Depth and 3D facets follow the ground: lighter edges on white, dark edges on
+   the dark canvas. The light default above stays the brand default for new work;
+   this block only stops a dark host from losing the facet seam. */
+[data-theme="dark"] .ezm-parallax-hero__layer {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+[data-theme="dark"] .ezm-depthhero__layer { border-color: rgba(255, 255, 255, 0.16); }
+[data-theme="dark"] .ezm-material-face--metal { background: var(--gradient-metal); }
+[data-theme="light"] .ezm-material-face--metal { border-color: rgba(10, 12, 11, 0.12); }
+[data-theme="light"] .ezm-depthhero__layer { box-shadow: var(--shadow-elevated); }
+[data-theme="light"] .ezm-depthhero__layer:not(:last-child) { border-color: rgba(10, 12, 11, 0.12); }
+.ezm-card-stack__card { position: relative; overscroll-behavior: contain; }
+@media (prefers-reduced-motion: reduce) {
+  .ezm-depthhero__layer, .ezm-parallax-hero__layer { transform: none !important; }
 }

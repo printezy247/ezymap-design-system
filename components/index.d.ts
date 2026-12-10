@@ -555,3 +555,50 @@ export interface StudioSceneProps {
   className?: string;
 }
 export declare function StudioScene(props: StudioSceneProps): React.ReactElement;
+/** Static depth stack: layers behind a hero object. Decorative layers are faded on purpose. */
+export interface DepthHeroProps extends React.HTMLAttributes<HTMLDivElement> {
+  layers?: React.ReactNode[];
+  spread?: number;
+  tilt?: number;
+  height?: number;
+  className?: string;
+}
+export declare function DepthHero(props: DepthHeroProps): React.ReactElement;
+/** Pointer-tracked depth for a hero scene: each layer is offset by its own weight. */
+export interface Parallax3DProps extends React.HTMLAttributes<HTMLDivElement> {
+  layers?: React.ReactNode[];
+  depths?: number[];
+  settleMs?: number;
+  className?: string;
+}
+export declare function Parallax3D(props: Parallax3DProps): React.ReactElement;
+export declare function DepthFace(props: React.HTMLAttributes<HTMLDivElement> & { depth?: number }): React.ReactElement;
+/** One facet of a 3D object, cut from an EzyMap material. Decorative by default. */
+export type MaterialFaceName = "metal" | "green" | "gold" | "quiet";
+export interface MaterialFaceProps extends React.HTMLAttributes<HTMLDivElement> {
+  material?: MaterialFaceName;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function MaterialFace(props: MaterialFaceProps): React.ReactElement;
+/** Hairline corner used to frame HUD panels. Always decorative. */
+export interface CornerBracketProps extends React.HTMLAttributes<HTMLSpanElement> {
+  size?: number;
+}
+export declare function CornerBracket(props: CornerBracketProps): React.ReactElement;
+/** Two faces with a gold seam: before / after, rule / counter-example, entry / exit. */
+export interface TwinFaceStackProps extends React.HTMLAttributes<HTMLDivElement> {
+  cards?: React.ReactNode[];
+  gap?: number;
+  className?: string;
+}
+export declare function TwinFaceStack(props: TwinFaceStackProps): React.ReactElement;
+/** Composition-safe video frame: reserves platform safe areas as padding. Renders no media. */
+export interface VideoStageProps extends React.HTMLAttributes<HTMLElement> {
+  format?: "16:9" | "9:16" | "1:1" | "4:5";
+  caption?: string;
+  overline?: string;
+  runningTitle?: string;
+  className?: string;
+}
+export declare function VideoStage(props: VideoStageProps): React.ReactElement;
