@@ -23,10 +23,9 @@ const typeStyles = tokens.type.groups.flatMap((g) => g.styles.map((s) => s.name)
 const motionFiles = readdirSync(join(root, "assets/motion")).filter((f) => f.endsWith(".css")).sort();
 const motionClasses = (file) =>
   [...new Set([...read(`assets/motion/${file}`).matchAll(/^\s*\.?(ezm-[a-z0-9-]+)/gm)].map((m) => m[1]))].sort();
-const components = readdirSync(join(root, "components/react"))
-  .filter((f) => f.endsWith(".tsx"))
-  .map((f) => f.replace(/\.tsx$/, ""))
-  .sort();
+const bundleSrc = read("components/bundle.js");
+const bundleMeta = JSON.parse(bundleSrc.match(/\/\* @ds-bundle: (\{[\s\S]*?\}) \*\//)[1]);
+const components = bundleMeta.components.map((c) => c.name).sort();
 const manifestTotals = Object.entries(manifest.totals).map(([k, n]) => `${k} ${n}`).join(" · ");
 const pageLines = meta.pages.map((p) => `- ${p.title} (\`${p.file}\`), ${p.description}`).join("\n");
 const motionLines = motionFiles.map((f) => `- ${f}: ${motionClasses(f).join(", ")}`).join("\n");
@@ -89,7 +88,7 @@ ${(tokens.motion?.tokens ?? []).map((t) => `${t.name} ${t.value}`).join(" · ")}
 Rules: animate transform/opacity only (dash-flow may animate stroke-dashoffset); every
 animation needs a prefers-reduced-motion fallback; hidden states gated behind html.js.
 
-## Components (${components.length}, from components/react/)
+## Components (${components.length}, exported by components/bundle.js)
 
 ${components.map((c) => `- ${c}`).join("\n")}
 

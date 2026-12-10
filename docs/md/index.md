@@ -258,7 +258,7 @@ Understand the signal.
  Components
 
 ## Components
- All 31 components live, with controls for their props and a copy-paste install snippet each: this is the component registry. Every card links to its README in the repository.
+ All 42 components live, with controls for their props and a copy-paste install snippet each: this is the component registry. Every card links to its README in the repository.
 
  Components
 
