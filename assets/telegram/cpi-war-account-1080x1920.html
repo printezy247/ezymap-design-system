@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>War Account · CPI night</title>
+<meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<style>
+  html,body{margin:0;padding:0;background:#ffffff}
+  body{width:1080px;height:1920px}
+  .sheet{width:1080px;height:1920px;box-sizing:border-box;position:relative;overflow:hidden;
+    padding:52px 56px 44px;
+    background:
+      radial-gradient(760px 520px at 82% 12%, rgba(118,89,25,.10), transparent 62%),
+      radial-gradient(700px 480px at 8% 46%, rgba(15,122,74,.08), transparent 60%),
+      linear-gradient(180deg,#ffffff 0%,#fbfcfb 48%,#f2f6f3 100%);
+    color:#1d1d1f;font-family:var(--font-sans);display:flex;flex-direction:column}
+  .floor{position:absolute;left:-10%;right:-10%;bottom:-30px;height:300px;pointer-events:none;opacity:.45;
+    background:
+      linear-gradient(transparent 0, rgba(15,122,74,.13) 1px, transparent 1px) 0 0/100% 40px,
+      linear-gradient(90deg, transparent 0, rgba(15,122,74,.10) 1px, transparent 1px) 0 0/64px 100%;
+    transform:perspective(680px) rotateX(64deg);transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(to top,#000 26%,transparent 92%);mask-image:linear-gradient(to top,#000 26%,transparent 92%)}
+  .sheet>*:not(.floor){position:relative;z-index:2}
+
+  .topline{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:50px;height:50px;flex:none}
+  .wordmark{display:block;font-family:var(--font-display);font-weight:600;font-size:27px;letter-spacing:-.02em;line-height:1;color:#0a0c0b}
+  .wordmark b{color:#0f7a4a;font-weight:600}
+  .prod{display:block;margin-top:4px;font-family:var(--font-mono);font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#0f7a4a}
+  .stamp{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:#5f6b65;border:1px solid rgba(10,12,11,.14);border-radius:999px;padding:10px 17px;background:#f5f7f5}
+  .stamp b{color:#1d1d1f}
+
+  .pill{margin-top:38px;align-self:flex-start;display:inline-flex;align-items:center;gap:11px;
+    background:rgba(201,161,58,.14);border:1px solid rgba(118,89,25,.45);color:#6e5a1e;border-radius:999px;
+    padding:10px 20px 10px 15px;font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .pill i{width:10px;height:10px;border-radius:50%;background:#765919;box-shadow:0 0 0 4px rgba(118,89,25,.16);display:block}
+
+  h1{margin:20px 0 0;font-family:var(--font-display);font-weight:700;font-size:108px;line-height:.95;letter-spacing:-.035em;color:#1d1d1f}
+  h1 .g{color:#0f7a4a}
+  h1 .gold{background:linear-gradient(135deg,#e7cf82,#c9a13a 42%,#8f7024 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:18px 0 0;font-size:23px;line-height:1.32;color:#3b4540;max-width:900px}
+  .sub b{color:#1d1d1f}
+
+  /* 3D split block */
+  .split{margin-top:46px;display:grid;grid-template-columns:1fr;gap:0;
+    perspective:900px}
+  .stage{position:relative;height:262px}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .tag900{position:absolute;left:26px;top:64px;font-family:var(--font-display);font-weight:700;font-size:74px;letter-spacing:-.03em;color:#ffffff;line-height:1;text-shadow:0 3px 10px rgba(4,45,27,.35)}
+  .tag900 small{display:block;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-bottom:8px}
+  .tag100{position:absolute;right:22px;top:22px;text-align:right}
+  .tag100 .v{font-family:var(--font-display);font-weight:700;font-size:56px;letter-spacing:-.03em;color:#5a4615;line-height:1}
+  .tag100 small{display:block;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6e5a1e;margin-bottom:6px}
+
+  .sect{margin:46px 0 18px;font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5f6b65;display:flex;align-items:center;gap:12px}
+  .sect b{color:#765919}
+  .sect::after{content:"";flex:1;height:1px;background:rgba(10,12,11,.12)}
+
+  /* stacked outcome bars */
+  .chart{display:flex;flex-direction:column;gap:16px}
+  .row{display:grid;grid-template-columns:132px 1fr 96px;align-items:center;gap:14px}
+  .row .k{font-family:var(--font-mono);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#5f6b65;text-align:right}
+  .row.dn .k{color:#6e5a1e}
+  .row .track{position:relative;height:48px;border-radius:8px;background:#eef2ef;overflow:hidden}
+  .row .main{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#14935a,#0b6c42);border-radius:8px 0 0 8px}
+  .row .war{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#e0bc63,#b08d2c);box-shadow:inset 1px 0 0 rgba(255,255,255,.45)}
+  .row .war.loss{background:linear-gradient(90deg,#b08d2c,#8f7024);opacity:.34}
+  .row .v{font-family:var(--font-display);font-weight:700;font-size:25px;letter-spacing:-.01em;color:#1d1d1f;font-variant-numeric:tabular-nums}
+  .row.dn .v{color:#6e5a1e}
+  .scale{display:grid;grid-template-columns:132px 1fr 96px;gap:14px;margin-top:2px}
+  .scale span:nth-child(2){font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8b9691;display:flex;justify-content:space-between}
+
+  /* rules */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .rule{border-radius:18px;padding:26px 26px;background:#ffffff;border:1px solid rgba(10,12,11,.11);
+    box-shadow:0 6px 16px rgba(20,49,34,.06), inset 0 1px 0 #ffffff;display:flex;gap:14px;align-items:flex-start}
+  .rule .ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+    background:rgba(15,122,74,.10);color:#0f7a4a}
+  .rule .ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rule.gold .ic{background:rgba(201,161,58,.18);color:#765919}
+  .rule .t{font-size:16px;line-height:1.32;color:#3b4540}
+  .rule .t b{color:#0a0c0b;display:block;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
+
+  .quote{margin-top:40px;border-radius:22px;padding:34px 36px;border:1px solid rgba(118,89,25,.4);
+    background:linear-gradient(100deg,rgba(201,161,58,.16),rgba(15,122,74,.06))}
+  .quote .tag{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#765919;display:block;margin-bottom:9px}
+  .quote p{margin:0;font-family:var(--font-serif);font-size:33px;line-height:1.2;color:#1d1d1f}
+  .quote p b{color:#0a0c0b;font-weight:400}
+
+  .footer{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(10,12,11,.12)}
+  .footer .fine{font-size:12px;line-height:1.4;color:#59645e;max-width:660px}
+  .footer .fine b{color:#3b4540}
+  .footer .tme{font-family:var(--font-mono);font-size:12.5px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#5f6b65;white-space:nowrap}
+  .footer .tme b{color:#765919}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="floor"></div>
+
+  <div class="topline">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5be39a"/><stop offset=".45" stop-color="#2fbf71"/><stop offset="1" stop-color="#13804d"/></linearGradient>
+        <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset=".55" stop-color="#0f7a4a"/><stop offset="1" stop-color="#073d25"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a0"/><stop offset=".4" stop-color="#e0bc63"/><stop offset="1" stop-color="#b38e2f"/></linearGradient>
+        <linearGradient id="g4" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a13a"/><stop offset=".6" stop-color="#8f7024"/><stop offset="1" stop-color="#5a4615"/></linearGradient>
+        <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc93"/><stop offset=".35" stop-color="#e0bc63"/><stop offset=".7" stop-color="#c9a13a"/><stop offset="1" stop-color="#a3802a"/></linearGradient>
+      </defs>
+        <polygon points="256,44 92,250 256,316" fill="url(#g1)"/><polygon points="256,44 256,316 420,250" fill="url(#g2)"/>
+        <polygon points="92,250 256,470 256,316" fill="url(#g3)"/><polygon points="256,316 256,470 420,250" fill="url(#g4)"/>
+        <polygon points="256,44 174,147 256,180" fill="#fff6d6" opacity=".18"/><polygon points="92,250 174,360 256,316" fill="#fff6d6" opacity=".18"/>
+        <path d="M50 262 A206 58 0 0 1 462 262" fill="none" stroke="url(#g5)" stroke-width="7"/>
+        <circle cx="420" cy="296" r="9" fill="#f4dc93"/><polyline points="92,250 256,316 420,250" fill="none" stroke="url(#g5)" stroke-width="6"/>
+      </svg>
+      <div><span class="wordmark">Ezy<b>Map</b></span><span class="prod">Signal Desk · Trade Journal</span></div>
+    </div>
+    <span class="stamp">Wed <b>10 Dec 2026</b> · CPI night</span>
+  </div>
+
+  <span class="pill"><i></i>Capital first · news session</span>
+  <h1>Keep <span class="g">$900</span><br>away from the news.</h1>
+  <p class="sub">Trade CPI out of a separately margined <b>War Account</b>. Worst case, the event costs you <b>$100</b>, not the account.</p>
+
+  <div class="split">
+    <div class="stage">
+      <svg viewBox="0 0 968 262" aria-hidden="true">
+        <defs>
+          <linearGradient id="mainFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12905a"/><stop offset="1" stop-color="#0a5c38"/></linearGradient>
+          <linearGradient id="warFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7cf82"/><stop offset="1" stop-color="#b08d2c"/></linearGradient>
+          <linearGradient id="warSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f7024"/><stop offset="1" stop-color="#5a4615"/></linearGradient>
+          <linearGradient id="mainTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd68d"/><stop offset="1" stop-color="#1aa367"/></linearGradient>
+          <linearGradient id="warTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf0c4"/><stop offset="1" stop-color="#e0bc63"/></linearGradient>
+        </defs>
+        <ellipse cx="484" cy="240" rx="420" ry="26" fill="rgba(20,49,34,.10)"/>
+
+        <!-- main block: $900 -->
+        <polygon points="40,86 640,86 682,54 82,54" fill="url(#mainTop)"/>
+        <rect x="40" y="86" width="600" height="140" fill="url(#mainFront)"/>
+        <polygon points="640,86 682,54 682,194 640,226" fill="#073d25"/>
+        <ellipse cx="484" cy="238" rx="420" ry="26" fill="none" stroke="rgba(15,122,74,.22)" stroke-width="2"/>
+
+        <!-- war block: $100 -->
+        <polygon points="700,150 916,150 948,124 732,124" fill="url(#warTop)"/>
+        <rect x="700" y="150" width="216" height="76" fill="url(#warFront)"/>
+        <polygon points="916,150 948,124 948,200 916,226" fill="url(#warSide)"/>
+      </svg>
+      <div class="tag900"><small>Main account</small>$900</div>
+      <div class="tag100"><small>War Account</small><span class="v">$100</span></div>
+    </div>
+  </div>
+
+  <div class="sect"><b>01</b> Total equity if the War Account trades</div>
+  <div class="chart">
+    <div class="row dn"><span class="k">Full loss</span>
+      <div class="track"><span class="main" style="width:47%"></span><span class="war loss" style="left:47%;width:5%"></span></div>
+      <span class="v">$900</span></div>
+    <div class="row dn"><span class="k">−$50</span>
+      <div class="track"><span class="main" style="width:47%"></span><span class="war loss" style="left:47%;width:3%"></span></div>
+      <span class="v">$950</span></div>
+    <div class="row"><span class="k">Break-even</span>
+      <div class="track"><span class="main" style="width:47%"></span><span class="war" style="left:47%;width:5%"></span></div>
+      <span class="v">$1,000</span></div>
+    <div class="row"><span class="k">+$50</span>
+      <div class="track"><span class="main" style="width:47%"></span><span class="war" style="left:47%;width:8%"></span></div>
+      <span class="v">$1,050</span></div>
+    <div class="row"><span class="k">+$100</span>
+      <div class="track"><span class="main" style="width:47%"></span><span class="war" style="left:47%;width:11%"></span></div>
+      <span class="v">$1,100</span></div>
+    <div class="row"><span class="k">+$200</span>
+      <div class="track"><span class="main" style="width:47%"></span><span class="war" style="left:47%;width:16%"></span></div>
+      <span class="v">$1,200</span></div>
+    <div class="scale"><span></span><span><span>green · main $900</span><span>gold · war P/L</span></span><span></span></div>
+  </div>
+
+  <div class="sect"><b>02</b> The four rules that matter</div>
+  <div class="rules">
+    <div class="rule"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 7.4-8 8-4.5-.6-8-3-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="t"><b>Main stays clean</b>No news exposure in the main account.</span></div>
+    <div class="rule gold"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <span class="t"><b>Never refill</b>No topping up to recover in the same session.</span></div>
+    <div class="rule"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/><path d="M15 7h4v4"/></svg></span>
+      <span class="t"><b>Exit is written first</b>Entry, exit and invalidation before the release.</span></div>
+    <div class="rule gold"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg></span>
+      <span class="t"><b>No leverage excuse</b>A separate account is not permission to gamble.</span></div>
+  </div>
+
+  <div class="quote">
+    <span class="tag">The point</span>
+    <p>Not to risk $100 for a bigger win. To keep <b>capital for the next trade.</b></p>
+  </div>
+
+  <div class="footer">
+    <span class="fine"><b>Not financial advice.</b> Illustrative outcomes on $1,000 with independent margin, no other open exposure and negative balance protection. CPI can spike spreads, slip fills and fake breaks. Skipping the release is a valid choice.</span>
+    <span class="tme">Ezy<b>Map</b> · t.me/ezymap</span>
+  </div>
+</div>
+</body>
+</html>

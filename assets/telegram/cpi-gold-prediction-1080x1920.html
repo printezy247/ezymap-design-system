@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>CPI × XAU/USD · three paths</title>
+<meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<style>
+  html,body{margin:0;padding:0;background:#ffffff}
+  body{width:1080px;height:1920px}
+  .sheet{width:1080px;height:1920px;box-sizing:border-box;position:relative;overflow:hidden;
+    padding:52px 56px 40px;
+    background:
+      radial-gradient(760px 520px at 84% 10%, rgba(118,89,25,.10), transparent 62%),
+      radial-gradient(700px 480px at 6% 52%, rgba(15,122,74,.08), transparent 60%),
+      linear-gradient(180deg,#ffffff 0%,#fbfcfb 46%,#f2f6f3 100%);
+    color:#1d1d1f;font-family:var(--font-sans);display:flex;flex-direction:column}
+  .floor{position:absolute;left:-10%;right:-10%;bottom:-30px;height:300px;pointer-events:none;opacity:.45;
+    background:
+      linear-gradient(transparent 0, rgba(15,122,74,.13) 1px, transparent 1px) 0 0/100% 40px,
+      linear-gradient(90deg, transparent 0, rgba(15,122,74,.10) 1px, transparent 1px) 0 0/64px 100%;
+    transform:perspective(680px) rotateX(64deg);transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(to top,#000 26%,transparent 92%);mask-image:linear-gradient(to top,#000 26%,transparent 92%)}
+  .sheet>*:not(.floor){position:relative;z-index:2;flex:none}
+
+  .topline{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:50px;height:50px;flex:none}
+  .wordmark{display:block;font-family:var(--font-display);font-weight:600;font-size:27px;letter-spacing:-.02em;line-height:1;color:#0a0c0b}
+  .wordmark b{color:#0f7a4a;font-weight:600}
+  .prod{display:block;margin-top:4px;font-family:var(--font-mono);font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#0f7a4a}
+  .stamp{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:#5f6b65;border:1px solid rgba(10,12,11,.14);border-radius:999px;padding:10px 17px;background:#f5f7f5}
+  .stamp b{color:#1d1d1f}
+
+  .pill{margin-top:20px;align-self:flex-start;display:inline-flex;align-items:center;gap:11px;
+    background:rgba(201,161,58,.14);border:1px solid rgba(118,89,25,.45);color:#6e5a1e;border-radius:999px;
+    padding:10px 20px 10px 15px;font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .pill i{width:10px;height:10px;border-radius:50%;background:#765919;box-shadow:0 0 0 4px rgba(118,89,25,.16);display:block}
+
+  h1{margin:16px 0 0;font-family:var(--font-display);font-weight:700;font-size:78px;line-height:.93;letter-spacing:-.035em;color:#1d1d1f}
+  h1 .x{color:#0f7a4a;font-weight:600}
+  h1 .gold{background:linear-gradient(135deg,#e7cf82,#c9a13a 42%,#8f7024 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:13px 0 0;font-size:21px;line-height:1.3;color:#3b4540;max-width:960px}
+  .sub b{color:#1d1d1f}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+  .stat{border-radius:18px;padding:15px 18px;background:#ffffff;border:1px solid rgba(10,12,11,.12);box-shadow:0 8px 24px rgba(10,12,11,.05)}
+  .stat .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5f6b65;display:block}
+  .stat .v{font-family:var(--font-display);font-size:33px;font-weight:700;letter-spacing:-.02em;margin-top:5px;line-height:1;color:#1d1d1f}
+  .stat .v small{font-size:16px;font-weight:600;color:#5f6b65}
+  .stat .d{font-size:13.5px;color:#3b4540;margin-top:5px;line-height:1.3}
+  .goldt{color:#765919}
+  .up{color:#0f7a4a}
+
+  .sect{margin:14px 0 8px;font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5f6b65;display:flex;align-items:center;gap:12px}
+  .sect b{color:#765919}
+  .sect::after{content:"";flex:1;height:1px;background:rgba(10,12,11,.12)}
+
+  /* ladder panel */
+  .panel{border-radius:26px;border:1px solid rgba(10,12,11,.14);background:linear-gradient(165deg,#ffffff,#f4f7f5);
+    box-shadow:0 20px 50px rgba(10,12,11,.12), inset 0 1px 0 rgba(10,12,11,.03);overflow:hidden;position:relative}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;border-bottom:1px solid rgba(10,12,11,.10)}
+  .panel-head .sym{font-family:var(--font-mono);font-size:16px;letter-spacing:.14em;color:#1d1d1f}
+  .panel-head .sym span{color:#5f6b65}
+  .bias{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#6e5a1e;border:1px solid rgba(118,89,25,.45);background:rgba(201,161,58,.13);border-radius:999px;padding:8px 16px}
+  .ladder{display:block;width:100%}
+
+  /* scenarios */
+  .scen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .sc{border-radius:20px;padding:15px 18px;border:1px solid rgba(10,12,11,.12);background:#ffffff;box-shadow:0 10px 26px rgba(10,12,11,.06);display:flex;flex-direction:column;gap:6px}
+  .sc.base{background:linear-gradient(160deg,rgba(15,122,74,.10),rgba(15,122,74,.03));border-color:rgba(15,122,74,.35)}
+  .sc.bear{background:linear-gradient(160deg,rgba(201,161,58,.14),rgba(201,161,58,.04));border-color:rgba(118,89,25,.4)}
+  .sc.bull{background:linear-gradient(160deg,rgba(15,122,74,.14),rgba(15,122,74,.04));border-color:rgba(15,122,74,.4)}
+  .sc .hd{display:flex;align-items:center;gap:10px}
+  .sc .arr{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1}
+  .sc.base .arr{color:#0f7a4a}.sc.bear .arr{color:#765919}.sc.bull .arr{color:#0f7a4a}
+  .sc .k{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5f6b65}
+  .sc.base .k,.sc.bull .k{color:#0a5c38}.sc.bear .k{color:#6e5a1e}
+  .sc .t{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.01em;color:#1d1d1f}
+  .sc .path{font-family:var(--font-mono);font-size:14px;font-weight:600;color:#3b4540;line-height:1.45;letter-spacing:.02em}
+  .sc .path b{color:#1d1d1f}
+  .sc .cond{font-size:13px;line-height:1.35;color:#59645e;margin-top:auto}
+
+  /* history + expectations */
+  .duo{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+  .card{border-radius:20px;padding:16px 20px;background:#ffffff;border:1px solid rgba(10,12,11,.12);box-shadow:0 10px 26px rgba(10,12,11,.06)}
+  .card .ct{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5f6b65;display:flex;justify-content:space-between}
+  .card .ct b{color:#765919}
+  .hbars{display:block;width:100%;height:auto;margin-top:12px}
+  .med{display:flex;gap:10px;margin-top:10px}
+  .med span{flex:1;border-radius:12px;padding:9px 12px;background:#f5f7f5;border:1px solid rgba(10,12,11,.10);
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:#5f6b65;text-align:center}
+  .med b{display:block;font-family:var(--font-display);font-size:21px;color:#1d1d1f;letter-spacing:-.01em;margin-bottom:2px}
+
+  .exp{margin-top:12px;width:100%;border-collapse:collapse}
+  .exp th{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#8b9691;text-align:right;padding:0 0 8px}
+  .exp th:first-child{text-align:left}
+  .exp td{font-family:var(--font-mono);font-size:15.5px;text-align:right;padding:6px 0;border-top:1px solid rgba(10,12,11,.08);color:#3b4540}
+  .exp td:first-child{text-align:left;color:#1d1d1f;font-weight:600}
+  .exp td.est{color:#0a5c38;font-weight:700}
+  .exp td.prev{color:#8b9691}
+  .take{margin-top:10px;border-radius:12px;padding:10px 14px;background:rgba(201,161,58,.12);border:1px solid rgba(118,89,25,.35);
+    font-size:14px;line-height:1.35;color:#3b4540}
+  .take b{color:#1d1d1f}
+
+  /* timeline */
+  .tl{display:flex;align-items:flex-start;gap:0;margin-top:4px}
+  .step{flex:1;position:relative;padding-top:22px;text-align:center}
+  .step::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(10,12,11,.14)}
+  .step:first-child::before{left:50%}
+  .step:last-child::before{right:50%}
+  .step i{position:absolute;left:50%;top:3px;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;
+    background:#ffffff;border:3px solid rgba(10,12,11,.30);z-index:1}
+  .step .tm{font-family:var(--font-mono);font-size:15px;font-weight:700;color:#1d1d1f;letter-spacing:.02em}
+  .step .ac{display:block;font-size:12.5px;line-height:1.25;color:#59645e;margin-top:4px;padding:0 4px}
+  .step.hot{padding-top:20px}
+  .step.hot::before{background:linear-gradient(90deg,rgba(118,89,25,.5),rgba(118,89,25,.5))}
+  .step.hot i{top:0;width:23px;height:23px;border:0;background:radial-gradient(circle at 34% 30%,#f4dc93,#c9a13a 55%,#8f7024);box-shadow:0 0 0 6px rgba(201,161,58,.22),0 6px 14px rgba(118,89,25,.4)}
+  .step.hot .tm{font-family:var(--font-display);font-size:25px;font-weight:700;color:#6e5a1e}
+  .step.hot .ac{color:#6e5a1e;font-weight:700}
+
+  .footer{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(10,12,11,.12)}
+  .footer .fine{font-size:12.5px;line-height:1.4;color:#59645e;max-width:700px}
+  .footer .fine b{color:#3b4540}
+  .footer .tme{font-family:var(--font-mono);font-size:12.5px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#5f6b65;white-space:nowrap}
+  .footer .tme b{color:#765919}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="floor"></div>
+
+  <div class="topline">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5be39a"/><stop offset=".45" stop-color="#2fbf71"/><stop offset="1" stop-color="#13804d"/></linearGradient>
+        <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset=".55" stop-color="#0f7a4a"/><stop offset="1" stop-color="#073d25"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a0"/><stop offset=".4" stop-color="#e0bc63"/><stop offset="1" stop-color="#b38e2f"/></linearGradient>
+        <linearGradient id="g4" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a13a"/><stop offset=".6" stop-color="#8f7024"/><stop offset="1" stop-color="#5a4615"/></linearGradient>
+        <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc93"/><stop offset=".35" stop-color="#e0bc63"/><stop offset=".7" stop-color="#c9a13a"/><stop offset="1" stop-color="#a3802a"/></linearGradient>
+      </defs>
+        <polygon points="256,44 92,250 256,316" fill="url(#g1)"/><polygon points="256,44 256,316 420,250" fill="url(#g2)"/>
+        <polygon points="92,250 256,470 256,316" fill="url(#g3)"/><polygon points="256,316 256,470 420,250" fill="url(#g4)"/>
+        <polygon points="256,44 174,147 256,180" fill="#fff6d6" opacity=".18"/><polygon points="92,250 174,360 256,316" fill="#fff6d6" opacity=".18"/>
+        <path d="M50 262 A206 58 0 0 1 462 262" fill="none" stroke="url(#g5)" stroke-width="7"/>
+        <circle cx="420" cy="296" r="9" fill="#f4dc93"/><polyline points="92,250 256,316 420,250" fill="none" stroke="url(#g5)" stroke-width="6"/>
+      </svg>
+      <div><span class="wordmark">Ezy<b>Map</b></span><span class="prod">Signal Desk · Trade Journal</span></div>
+    </div>
+    <span class="stamp">Wed <b>10 Dec 2026</b> · CPI night</span>
+  </div>
+
+  <span class="pill"><i></i>9:30 PM MYT · extremely high volatility</span>
+  <h1>CPI <span class="x">×</span> <span class="gold">XAU/USD</span></h1>
+  <p class="sub">One print, three paths. Reference <b>$3,767.13</b> at 4:50 PM MYT, bias <b>cautiously bearish</b> until the numbers confirm it.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="k">CPI MoM · consensus</span><div class="v goldt">&minus;0.1<small>%</small></div><div class="d">Previous 0.4% · gasoline may soften the headline</div></div>
+    <div class="stat"><span class="k">Core CPI MoM · consensus</span><div class="v">0.2<small>%</small></div><div class="d">Estimate 0.2 to 0.3% · underlying stays sticky</div></div>
+    <div class="stat"><span class="k">Median first 5-min range</span><div class="v">$44<small>.35</small></div><div class="d">Last 6 CPI releases · first hour $53.40</div></div>
+  </div>
+
+  <div class="sect"><b>01</b> Reaction zones &amp; the two armed paths</div>
+  <div class="panel">
+    <div class="panel-head"><span class="sym">XAU/USD <span>· 3930 down to 3590</span></span><span class="bias">Bias · cautiously bearish</span></div>
+    <svg class="ladder" viewBox="0 0 968 612" aria-hidden="true">
+      <defs>
+        <linearGradient id="resG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(201,161,58,.30)"/><stop offset="1" stop-color="rgba(201,161,58,.10)"/></linearGradient>
+        <linearGradient id="supG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(15,122,74,.26)"/><stop offset="1" stop-color="rgba(15,122,74,.08)"/></linearGradient>
+        <linearGradient id="pathDn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3802a"/><stop offset="1" stop-color="#765919"/></linearGradient>
+        <linearGradient id="pathUp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f7a4a"/><stop offset="1" stop-color="#14935a"/></linearGradient>
+        <linearGradient id="upG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset="1" stop-color="#0a5c38"/></linearGradient>
+        <linearGradient id="dnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a13a"/><stop offset="1" stop-color="#8f7024"/></linearGradient>
+        <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- base-case working range 3710-3805 -->
+      <rect x="120" y="238" width="640" height="151" fill="rgba(15,122,74,.07)" stroke="rgba(15,122,74,.35)" stroke-width="1.5" stroke-dasharray="7 6" rx="6"/>
+      <text x="132" y="283" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" letter-spacing="2" fill="#0a5c38">BASE CASE · 3710 to 3805</text>
+
+      <!-- resistance zones (gold, top) -->
+      <g font-family="JetBrains Mono,monospace">
+        <rect x="120" y="40" width="640" height="17" fill="url(#resG)" rx="4"/>
+        <text x="772" y="54" font-size="14.5" font-weight="700" fill="#765919">3920 to 3930</text>
+        <text x="128" y="54" font-size="12" letter-spacing="1.5" fill="#8a6f2b">DAILY MA RESISTANCE</text>
+        <rect x="120" y="151" width="640" height="17" fill="url(#resG)" rx="4"/>
+        <text x="772" y="165" font-size="14.5" font-weight="700" fill="#765919">3850 to 3860</text>
+        <text x="128" y="165" font-size="12" letter-spacing="1.5" fill="#8a6f2b">FOMC HIGH AREA</text>
+        <rect x="120" y="238" width="640" height="17" fill="url(#resG)" rx="4"/>
+        <text x="772" y="252" font-size="14.5" font-weight="700" fill="#765919">3795 to 3805</text>
+        <text x="128" y="252" font-size="12" letter-spacing="1.5" fill="#8a6f2b">BRN RESISTANCE</text>
+      </g>
+
+      <!-- support zones (green, bottom) -->
+      <g font-family="JetBrains Mono,monospace">
+        <rect x="120" y="333" width="640" height="17" fill="url(#supG)" rx="4"/>
+        <text x="772" y="347" font-size="14.5" font-weight="700" fill="#0a5c38">3735 to 3745</text>
+        <text x="128" y="347" font-size="12" letter-spacing="1.5" fill="#0f7a4a">PIVOT SUPPORT</text>
+        <rect x="120" y="373" width="640" height="25" fill="url(#supG)" rx="4"/>
+        <text x="772" y="390" font-size="14.5" font-weight="700" fill="#0a5c38">3710 to 3725</text>
+        <text x="128" y="390" font-size="12" letter-spacing="1.5" fill="#0f7a4a">FOMC LOW / MA SUPPORT</text>
+        <rect x="120" y="429" width="640" height="24" fill="url(#supG)" rx="4"/>
+        <text x="772" y="446" font-size="14.5" font-weight="700" fill="#0a5c38">3675 to 3690</text>
+        <text x="128" y="446" font-size="12" letter-spacing="1.5" fill="#0f7a4a">STRUCTURAL SUPPORT</text>
+        <rect x="120" y="484" width="640" height="33" fill="url(#supG)" rx="4"/>
+        <text x="772" y="505" font-size="14.5" font-weight="700" fill="#0a5c38">3640 to 3660</text>
+        <text x="128" y="505" font-size="12" letter-spacing="1.5" fill="#0f7a4a">EXTENDED SUPPORT</text>
+        <rect x="120" y="548" width="640" height="33" fill="url(#supG)" rx="4"/>
+        <text x="772" y="569" font-size="14.5" font-weight="700" fill="#0a5c38">3590 to 3610</text>
+        <text x="128" y="569" font-size="12" letter-spacing="1.5" fill="#0f7a4a">MAJOR BRN</text>
+      </g>
+
+      <!-- current price marker -->
+      <line x1="120" y1="299" x2="760" y2="299" stroke="#c9a13a" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <circle cx="440" cy="299" r="9" fill="#ffffff" stroke="#c9a13a" stroke-width="4" filter="url(#glow)"/>
+      <rect x="452" y="276" width="196" height="46" rx="12" fill="#c9a13a"/>
+      <text x="550" y="306" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="21" font-weight="700" fill="#100f06">3,767 · NOW</text>
+
+      <!-- scenario B: hot CPI, bearish path (starts at 3800 rejection) -->
+      <path d="M330,246 C400,290 430,330 470,376 C520,420 560,466 610,514 C645,538 680,556 726,566"
+            fill="none" stroke="url(#pathDn)" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M740,570 L706,562 L722,538 Z" fill="#765919"/>
+      <g font-family="JetBrains Mono,monospace">
+        <rect x="470" y="440" width="246" height="34" rx="10" fill="rgba(118,89,25,.92)"/>
+        <text x="593" y="463" text-anchor="middle" font-size="15" font-weight="700" fill="#fdf7e6">HOT &rarr; 3800 &rarr; 3600</text>
+      </g>
+
+      <!-- scenario C: soft CPI, bullish path (starts at 3740 rejection) -->
+      <path d="M330,341 C400,320 430,270 470,246 C530,222 560,190 600,160 C640,134 675,100 722,74"
+            fill="none" stroke="url(#pathUp)" stroke-width="8" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M740,66 L708,74 L722,98 Z" fill="#0f7a4a"/>
+      <g font-family="JetBrains Mono,monospace">
+        <rect x="430" y="196" width="240" height="34" rx="10" fill="rgba(15,122,74,.92)"/>
+        <text x="550" y="219" text-anchor="middle" font-size="15" font-weight="700" fill="#f2fbf6">SOFT &rarr; 3740 &rarr; 3926</text>
+      </g>
+
+      <!-- 3D candles, left strip decoration -->
+      <g transform="translate(0,300)">
+        <g transform="translate(0,26)">
+          <line x1="14" y1="0" x2="14" y2="58" stroke="#0f7a4a" stroke-width="4"/>
+          <polygon points="2,10 26,10 34,2 6,2" fill="#4fd68d"/><rect x="2" y="10" width="24" height="38" fill="url(#upG)"/><polygon points="26,10 34,10 34,48 26,48" fill="#084d2e"/>
+        </g>
+        <g transform="translate(44,4)">
+          <line x1="14" y1="0" x2="14" y2="62" stroke="#a3802a" stroke-width="4"/>
+          <polygon points="2,12 26,12 34,4 6,4" fill="#e7cf82"/><rect x="2" y="12" width="24" height="34" fill="url(#dnG)"/><polygon points="26,12 34,12 34,46 26,46" fill="#6e5a1e"/>
+        </g>
+        <g transform="translate(88,42)">
+          <line x1="14" y1="0" x2="14" y2="54" stroke="#0f7a4a" stroke-width="4"/>
+          <polygon points="2,8 26,8 34,0 6,0" fill="#4fd68d"/><rect x="2" y="8" width="24" height="36" fill="url(#upG)"/><polygon points="26,8 34,8 34,44 26,44" fill="#084d2e"/>
+        </g>
+      </g>
+
+      <!-- 3D gold bars, left strip top -->
+      <g transform="translate(0,48)">
+        <polygon points="0,34 52,34 62,22 10,22" fill="#f4dc93"/><polygon points="52,34 62,22 62,44 52,56" fill="#8f7024"/><rect x="0" y="34" width="52" height="22" fill="#c9a13a"/>
+        <polygon points="58,24 110,24 120,12 68,12" fill="#f7e3a0"/><polygon points="110,24 120,12 120,34 110,46" fill="#8f7024"/><rect x="58" y="24" width="52" height="22" fill="#e0bc63"/>
+      </g>
+
+      <text x="120" y="600" font-family="JetBrains Mono,monospace" font-size="13" letter-spacing="2" fill="#59645e">2 CLOSED CANDLES + STRUCTURAL ACCEPTANCE BEFORE A ZONE IS ARMED</text>
+    </svg>
+  </div>
+
+  <div class="sect"><b>02</b> Tonight's three paths</div>
+  <div class="scen">
+    <div class="sc base">
+      <div class="hd"><span class="arr">◆</span><span class="k">A · base case</span></div>
+      <span class="t">Mixed report</span>
+      <span class="path">Spike up, then <b>reject or hold</b><br>range 3710 to 3805</span>
+      <span class="cond">Watch rejection at 3800, defence of 3710 to 3725.</span>
+    </div>
+    <div class="sc bear">
+      <div class="hd"><span class="arr">▼</span><span class="k">B · hot CPI</span></div>
+      <span class="t">Bearish gold</span>
+      <span class="path"><b>3800 &rarr; 3740 &rarr; 3710<br>&rarr; 3685 &rarr; 3650 &rarr; 3600</b></span>
+      <span class="cond">Armed: resistance rejection or SBR below 3710.</span>
+    </div>
+    <div class="sc bull">
+      <div class="hd"><span class="arr">▲</span><span class="k">C · soft CPI</span></div>
+      <span class="t">Bullish gold</span>
+      <span class="path"><b>3740 &rarr; 3800 &rarr; 3854<br>&rarr; 3900 &rarr; 3926</b></span>
+      <span class="cond">Armed: support rejection or RBS above 3800.</span>
+    </div>
+  </div>
+
+  <div class="sect"><b>03</b> How gold reacted before &amp; what's expected</div>
+  <div class="duo">
+    <div class="card">
+      <div class="ct"><span>First-hour net move · last 6 CPIs</span><b>COMEX proxy</b></div>
+      <svg class="hbars" viewBox="0 0 473 152" aria-hidden="true">
+        <defs>
+          <linearGradient id="hbUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14935a"/><stop offset="1" stop-color="#0b6c42"/></linearGradient>
+          <linearGradient id="hbDn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0bc63"/><stop offset="1" stop-color="#b08d2c"/></linearGradient>
+        </defs>
+        <g font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" letter-spacing=".08em" fill="#8b9691" text-anchor="middle">
+          <text x="39" y="12">NOV</text><text x="118" y="12">OCT</text><text x="197" y="12">AUG</text>
+          <text x="276" y="12">JUL</text><text x="355" y="12">JUN</text><text x="434" y="12">MAY</text>
+        </g>
+        <line x1="0" y1="76" x2="473" y2="76" stroke="rgba(10,12,11,.28)" stroke-width="1.5"/>
+        <g>
+          <rect x="19" y="76" width="40" height="17" rx="4" fill="url(#hbDn)"/>
+          <rect x="98" y="76" width="40" height="56" rx="4" fill="url(#hbDn)"/>
+          <rect x="177" y="76" width="40" height="9" rx="4" fill="url(#hbDn)"/>
+          <rect x="256" y="29" width="40" height="47" rx="4" fill="url(#hbUp)"/>
+          <rect x="335" y="69" width="40" height="7" rx="4" fill="url(#hbUp)"/>
+          <rect x="414" y="72" width="40" height="4" rx="4" fill="url(#hbUp)"/>
+        </g>
+        <g font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" text-anchor="middle">
+          <text x="39" y="107" fill="#6e5a1e">&minus;19.5</text>
+          <text x="118" y="147" fill="#6e5a1e">&minus;63.2</text>
+          <text x="197" y="100" fill="#6e5a1e">&minus;9.5</text>
+          <text x="276" y="22" fill="#0a5c38">+53.1</text>
+          <text x="355" y="62" fill="#0a5c38">+7.7</text>
+          <text x="434" y="65" fill="#0a5c38">+0.9</text>
+        </g>
+      </svg>
+      <div class="med">
+        <span><b>$44.35</b>median first 5 min</span>
+        <span><b>$53.40</b>median first hour</span>
+        <span><b>2.1%</b>gold fell last CPI</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct"><span>Consensus vs our estimate</span><b>vs expectations</b></div>
+      <table class="exp">
+        <tr><th>Print</th><th>Prev</th><th>Consensus</th><th>Estimate</th></tr>
+        <tr><td>CPI MoM</td><td class="prev">0.4%</td><td>&minus;0.1%</td><td class="est">&minus;0.1%</td></tr>
+        <tr><td>Core MoM</td><td class="prev">0.3%</td><td>0.2%</td><td class="est">0.2 to 0.3%</td></tr>
+        <tr><td>CPI YoY</td><td class="prev">n/a</td><td>3.7%</td><td class="est">3.6 to 3.7%</td></tr>
+        <tr><td>Core YoY</td><td class="prev">n/a</td><td>2.9%</td><td class="est">2.9%</td></tr>
+      </table>
+      <div class="take"><b>Beat the expectation, not the previous read.</b> A right call on the data can still be a wrong call on gold.</div>
+    </div>
+  </div>
+
+  <div class="sect"><b>04</b> The hour that matters · MYT</div>
+  <div class="tl">
+    <div class="step"><i></i><span class="tm">9:00</span><span class="ac">Prepare zones</span></div>
+    <div class="step"><i></i><span class="tm">9:15</span><span class="ac">Review exposure</span></div>
+    <div class="step"><i></i><span class="tm">9:25</span><span class="ac">No early entries</span></div>
+    <div class="step hot"><i></i><span class="tm">9:30</span><span class="ac">CPI + Core release</span></div>
+    <div class="step"><i></i><span class="tm">9:35</span><span class="ac">Watch first reaction</span></div>
+    <div class="step"><i></i><span class="tm">9:40</span><span class="ac">Armed-zone check</span></div>
+    <div class="step"><i></i><span class="tm">10:00</span><span class="ac">Continuation or reverse</span></div>
+  </div>
+
+  <div class="footer">
+    <span class="fine"><b>Trade the confirmation, not the prediction.</b> Conditional destinations, not guaranteed targets. Protect the main capital: $900 clean, $100 War Account (part 1). Not financial advice, revalidate levels before execution.</span>
+    <span class="tme">Ezy<b>Map</b> · t.me/ezymap</span>
+  </div>
+</div>
+</body>
+</html>
