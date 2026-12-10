@@ -55,7 +55,7 @@ export function FlipCard({ front, back, flipped, minHeight = 160, className }: F
   return (
     <div
       className={cx("ezm-flip", className)}
-      data-flipped={controlled ? (flipped ? "" : undefined) : undefined}
+      data-flipped={controlled ? (flipped ? "" : "off") : undefined}
       style={{ minHeight }}
       tabIndex={0}
     >
