@@ -89,3 +89,51 @@ html.js .ezm-js-reveal.is-inview {
   .ezm-dash-flow { animation: none; }
   html.js .ezm-js-reveal { opacity: 1; transform: none; filter: none; }
 }
+
+/* ---------- v3: broadcast and stage utilities ----------
+   The video-facing half of the 3D pack: a pausable scene clock, a safe-area
+   frame, a beat marker and a material sheen. All transform/opacity only, and
+   every loop is opt-in through data-motion="ready" so a still is the default. */
+
+/* Pausable scene clock: hosts set --ezm-scene-cycle and toggle data-motion. */
+.ezm-scene-clock { --ezm-scene-cycle: 4s; }
+.ezm-scene-clock[data-motion="ready"] .ezm-scene-clock__hand {
+  animation: ezm-scene-tick var(--ezm-scene-cycle) steps(24, end) infinite;
+}
+.ezm-scene-clock__hand { transform-origin: 50% 100%; }
+@keyframes ezm-scene-tick { to { transform: rotate(360deg); } }
+
+/* Safe-area frame: draws the platform exclusion box for 9:16 captures. */
+.ezm-safe-frame { position: relative; isolation: isolate; }
+.ezm-safe-frame::before, .ezm-safe-frame::after {
+  content: ""; position: absolute; inset-inline: 0; z-index: 3; pointer-events: none;
+  border-block: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.ezm-safe-frame::before { top: 0; height: 8.75%; }
+.ezm-safe-frame::after { bottom: 0; height: 30.7%; }
+.ezm-safe-frame[data-format="16:9"]::before, .ezm-safe-frame[data-format="16:9"]::after {
+  inset-block: 0; height: auto; inset-inline: 5%; width: auto; border-block: 0;
+  border-inline: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Beat marker: a mono beat label pinned to the frame edge, no dot. */
+.ezm-beat { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); }
+.ezm-beat::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+
+/* Material sheen: the brushed-metal highlight that travels a facet on hover. */
+.ezm-sheen-3d { position: relative; overflow: hidden; isolation: isolate; }
+.ezm-sheen-3d::after { content: ""; position: absolute; inset: -30% -10%; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 44%, color-mix(in srgb, var(--foreground) 14%, transparent) 50%, transparent 56%);
+  transform: translateX(-60%); }
+.ezm-sheen-3d:hover::after, .ezm-sheen-3d:focus-visible::after {
+  animation: ezm-sheen-3d var(--duration-slow) var(--ease-standard) 1; }
+@keyframes ezm-sheen-3d { to { transform: translateX(60%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* ezm-scene-tick */
+  .ezm-scene-clock[data-motion="ready"] .ezm-scene-clock__hand { animation: none !important; }
+  /* ezm-sheen-3d */
+  .ezm-sheen-3d:hover::after { animation: none !important; }
+  .ezm-sheen-3d:focus-visible::after { animation: none !important; }
+}
