@@ -347,3 +347,133 @@ export declare function Coin3D(props: Coin3DProps): React.ReactElement;
 /** Pointer-driven depth container. Sets --px and --py on the root. */
 export interface Parallax3DProps extends React.HTMLAttributes<HTMLDivElement> {}
 export declare function Parallax3D(props: Parallax3DProps): React.ReactElement;
+/** Generic status badge. For signal lifecycle use SignalFlag, for feed health FeedStatus. */
+export type BadgeTone = "success" | "warning" | "danger" | "neutral" | "info";
+export type BadgeVariant = "soft" | "outline" | "solid";
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  tone?: BadgeTone;
+  variant?: BadgeVariant;
+  dot?: boolean;
+}
+export declare function Badge(props: BadgeProps): React.ReactElement;
+/** Text input with visible label, helper text and inline validation. */
+export type FieldSize = "sm" | "md";
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label: React.ReactNode;
+  helperText?: React.ReactNode;
+  error?: React.ReactNode;
+  invalid?: boolean;
+  size?: FieldSize;
+  mono?: boolean;
+  prefix?: React.ReactNode;
+  suffix?: React.ReactNode;
+}
+export declare function Input(props: InputProps): React.ReactElement;
+/** Modal dialog on the native <dialog> element. Controlled via `open`. */
+export type DialogSize = "sm" | "md" | "lg";
+export interface DialogProps {
+  open: boolean;
+  onClose: () => void;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  footer?: React.ReactNode;
+  size?: DialogSize;
+  showClose?: boolean;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function Dialog(props: DialogProps): React.ReactElement;
+/** Roving-tabindex tab strip with arrow-key navigation. */
+export type TabsVariant = "underline" | "enclosed";
+export interface TabItem {
+  value: string;
+  label: React.ReactNode;
+  content?: React.ReactNode;
+  disabled?: boolean;
+}
+export interface TabsProps {
+  items: TabItem[];
+  value: string;
+  onChange: (value: string) => void;
+  variant?: TabsVariant;
+  label: string;
+  className?: string;
+}
+export declare function Tabs(props: TabsProps): React.ReactElement;
+/** Single-select segmented control (radiogroup). */
+export interface SegmentedOption<T extends string = string> {
+  value: T;
+  label: React.ReactNode;
+}
+export interface SegmentedControlProps<T extends string = string> {
+  options: Array<SegmentedOption<T>>;
+  value: T;
+  onChange: (value: T) => void;
+  label: string;
+  size?: "sm" | "md";
+  className?: string;
+}
+export declare function SegmentedControl<T extends string = string>(props: SegmentedControlProps<T>): React.ReactElement;
+/** Empty state: icon, title, one sentence, one action. */
+export interface EmptyStateProps {
+  icon?: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
+  className?: React.HTMLAttributes<HTMLDivElement>["className"];
+}
+export declare function EmptyState(props: EmptyStateProps): React.ReactElement;
+/** Error state with optional retry. */
+export interface ErrorStateProps {
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  onRetry?: () => void;
+  retrying?: boolean;
+  className?: React.HTMLAttributes<HTMLDivElement>["className"];
+}
+export declare function ErrorState(props: ErrorStateProps): React.ReactElement;
+/** Data table with hairline rows, tabular numerals, loading and empty states. */
+export interface DataColumn<T = Record<string, unknown>> {
+  key: string;
+  header: React.ReactNode;
+  numeric?: boolean;
+  width?: string;
+  render?: (row: T, index: number) => React.ReactNode;
+}
+export interface DataTableProps<T = Record<string, unknown>> {
+  columns: Array<DataColumn<T>>;
+  rows: T[];
+  loading?: boolean;
+  empty?: React.ReactNode;
+  rowKey?: (row: T, index: number) => string | number;
+  label: string;
+  stickyHeader?: boolean;
+  className?: string;
+}
+export declare function DataTable<T = Record<string, unknown>>(props: DataTableProps<T>): React.ReactElement;
+/** Callout panel with a left rule. Print-safe. */
+export type CalloutTone = "primary" | "warning" | "danger" | "neutral";
+export interface CalloutProps {
+  tone?: CalloutTone;
+  title?: React.ReactNode;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function Callout(props: CalloutProps): React.ReactElement;
+/** Numbered lesson steps with CSS counters. */
+export interface NumberedStepsProps {
+  items: Array<{ title: React.ReactNode; body?: React.ReactNode }>;
+  start?: number;
+  className?: string;
+}
+export declare function NumberedSteps(props: NumberedStepsProps): React.ReactElement;
+/** Checklist row with a checkbox or a write-in rule. */
+export interface ChecklistRowProps {
+  label: React.ReactNode;
+  writeIn?: boolean;
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+  hint?: React.ReactNode;
+  className?: string;
+}
+export declare function ChecklistRow(props: ChecklistRowProps): React.ReactElement;

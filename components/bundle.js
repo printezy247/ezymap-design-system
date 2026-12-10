@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EzyMap","components":[{"name":"Button"},{"name":"Card"},{"name":"HeroPill"},{"name":"SignalFlag"},{"name":"EzyMapLogo"},{"name":"HudFrame"},{"name":"StatTile"},{"name":"GridFloor"},{"name":"PriceTicker"},{"name":"Tilt"},{"name":"Reveal"},{"name":"ProductIcon"},{"name":"LiveBadge"},{"name":"Marquee"},{"name":"Skeleton"},{"name":"GlowCard"},{"name":"CardStack"},{"name":"CursorSpotlight"},{"name":"Carousel3D"},{"name":"Coin3D"},{"name":"Parallax3D"},{"name":"Sparkline"},{"name":"DeltaBadge"},{"name":"PriceFlash"},{"name":"OrderBook"},{"name":"RiskMeter"},{"name":"TradeCard"},{"name":"CandleStrip"},{"name":"SessionClock"},{"name":"HeatGrid"},{"name":"FeedStatus"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EzyMap","components":[{"name":"Button"},{"name":"Card"},{"name":"HeroPill"},{"name":"SignalFlag"},{"name":"EzyMapLogo"},{"name":"HudFrame"},{"name":"StatTile"},{"name":"GridFloor"},{"name":"PriceTicker"},{"name":"Tilt"},{"name":"Reveal"},{"name":"ProductIcon"},{"name":"LiveBadge"},{"name":"Marquee"},{"name":"Skeleton"},{"name":"GlowCard"},{"name":"CardStack"},{"name":"CursorSpotlight"},{"name":"Carousel3D"},{"name":"Coin3D"},{"name":"Parallax3D"},{"name":"Sparkline"},{"name":"DeltaBadge"},{"name":"PriceFlash"},{"name":"OrderBook"},{"name":"RiskMeter"},{"name":"TradeCard"},{"name":"CandleStrip"},{"name":"SessionClock"},{"name":"HeatGrid"},{"name":"FeedStatus"},{"name":"Badge"},{"name":"Input"},{"name":"Dialog"},{"name":"Tabs"},{"name":"SegmentedControl"},{"name":"EmptyState"},{"name":"ErrorState"},{"name":"DataTable"},{"name":"Callout"},{"name":"NumberedSteps"},{"name":"ChecklistRow"}]} */
 (function () {
   var React = window.React, h = React.createElement;
   function cx() { return Array.prototype.filter.call(arguments, Boolean).join(" "); }
@@ -635,5 +635,209 @@
   }
   FeedStatus.displayName = "FeedStatus";
 
-  window.EzyMap = { Button: Button, Card: Card, HeroPill: HeroPill, SignalFlag: SignalFlag, EzyMapLogo: EzyMapLogo, HudFrame: HudFrame, StatTile: StatTile, GridFloor: GridFloor, PriceTicker: PriceTicker, Tilt: Tilt, Reveal: Reveal, ProductIcon: ProductIcon, LiveBadge: LiveBadge, Marquee: Marquee, Skeleton: Skeleton, GlowCard: GlowCard, CardStack: CardStack, CursorSpotlight: CursorSpotlight, Carousel3D: Carousel3D, Coin3D: Coin3D, Parallax3D: Parallax3D, Sparkline: Sparkline, DeltaBadge: DeltaBadge, PriceFlash: PriceFlash, OrderBook: OrderBook, RiskMeter: RiskMeter, TradeCard: TradeCard, CandleStrip: CandleStrip, SessionClock: SessionClock, HeatGrid: HeatGrid, FeedStatus: FeedStatus };
+  var BADGE_TONE = { success: "var(--market-up)", warning: "var(--accent)", danger: "var(--destructive)", neutral: "var(--status-neutral)", info: "var(--primary)" };
+  function Badge(props) {
+    var rest = omit(props, ["tone", "variant", "dot", "className", "children"]);
+    rest.className = cx("ezm-badge", props.className);
+    rest["data-tone"] = props.tone || "neutral";
+    rest["data-variant"] = props.variant || "soft";
+    rest.style = Object.assign({ "--badge-tone": BADGE_TONE[props.tone] || BADGE_TONE.neutral }, props.style);
+    return h("span", rest,
+      props.dot ? h("span", { className: "ezm-badge__dot", "aria-hidden": "true" }) : null,
+      props.children);
+  }
+  Badge.displayName = "Badge";
+  var fieldSeq = 0;
+  function Input(props) {
+    var rest = omit(props, ["label", "helperText", "error", "invalid", "size", "mono", "prefix", "suffix", "id", "className"]);
+    var fieldSeq2 = ++fieldSeq;
+    var inputId = props.id || "ezm-field-" + fieldSeq2;
+    var helpId = props.error != null || props.helperText != null ? inputId + "-help" : undefined;
+    var isInvalid = props.invalid || props.error != null;
+    rest.id = inputId;
+    rest.className = "ezm-field__input";
+    rest["aria-invalid"] = isInvalid ? true : undefined;
+    rest["aria-describedby"] = helpId;
+    return h("div", { className: cx("ezm-field", props.className), "data-size": props.size || "md" },
+      h("label", { className: "ezm-field__label", htmlFor: inputId }, props.label),
+      h("div", { className: cx("ezm-field__box", props.mono && "ezm-field__box--mono"), "data-invalid": isInvalid ? "" : undefined },
+        props.prefix != null ? h("span", { className: "ezm-field__affix", "aria-hidden": "true" }, props.prefix) : null,
+        h("input", rest),
+        props.suffix != null ? h("span", { className: "ezm-field__affix", "aria-hidden": "true" }, props.suffix) : null),
+      h("p", { className: "ezm-field__help", id: helpId, "data-error": props.error != null ? "" : undefined },
+        props.error != null ? props.error : props.helperText));
+  }
+  Input.displayName = "Input";
+  var dialogSeq = 0;
+  function Dialog(props) {
+    var ref = React.useRef(null);
+    var titleId = React.useRef(null);
+    if (titleId.current == null) { ++dialogSeq; titleId.current = "ezm-dialog-" + dialogSeq; }
+    React.useEffect(function () {
+      var el = ref.current;
+      if (!el) return;
+      if (props.open && !el.open) { if (el.showModal) el.showModal(); else el.setAttribute("open", ""); }
+      else if (!props.open && el.open) { if (el.close) el.close(); else el.removeAttribute("open"); }
+    }, [props.open]);
+    var onClose = props.onClose;
+    React.useEffect(function () {
+      var el = ref.current;
+      if (!el) return;
+      var onCancel = function (e) { e.preventDefault(); onClose(); };
+      el.addEventListener("cancel", onCancel);
+      return function () { el.removeEventListener("cancel", onCancel); };
+    }, [onClose]);
+    return h("dialog", {
+      ref: ref, className: cx("ezm-dialog", props.className), "data-size": props.size || "md",
+      "aria-labelledby": titleId.current, onClose: onClose
+    },
+      h("div", { className: "ezm-dialog__body" },
+        h("header", { className: "ezm-dialog__head" },
+          h("div", null,
+            h("h2", { className: "ezm-dialog__title", id: titleId.current }, props.title),
+            props.description != null ? h("p", { className: "ezm-dialog__desc" }, props.description) : null),
+          props.showClose !== false ? h("button", { type: "button", className: "ezm-dialog__close", onClick: onClose, "aria-label": "Close" },
+            h("svg", { width: 16, height: 16, viewBox: "0 0 16 16", "aria-hidden": "true", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round" },
+              h("path", { d: "M3.5 3.5l9 9M12.5 3.5l-9 9" }))) : null),
+        h("div", { className: "ezm-dialog__content" }, props.children),
+        props.footer != null ? h("footer", { className: "ezm-dialog__foot" }, props.footer) : null));
+  }
+  Dialog.displayName = "Dialog";
+  function Tabs(props) {
+    var items = props.items || [];
+    var refs = React.useRef([]);
+    var enabled = items.filter(function (t) { return !t.disabled; });
+    var onKeyDown = function (e) {
+      if (["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var idx = 0;
+      for (var i = 0; i < enabled.length; i++) if (enabled[i].value === props.value) { idx = i; break; }
+      var next = idx;
+      if (e.key === "ArrowRight") next = (idx + 1) % enabled.length;
+      if (e.key === "ArrowLeft") next = (idx - 1 + enabled.length) % enabled.length;
+      if (e.key === "Home") next = 0;
+      if (e.key === "End") next = enabled.length - 1;
+      var target = enabled[next];
+      if (!target) return;
+      props.onChange(target.value);
+      var node = refs.current[items.indexOf(target)];
+      if (node) node.focus();
+    };
+    return h("div", { className: cx("ezm-tabs", props.className), "data-variant": props.variant || "underline" },
+      h("div", { className: "ezm-tabs__list", role: "tablist", "aria-label": props.label, onKeyDown: onKeyDown },
+        items.map(function (t, i) {
+          var selected = t.value === props.value;
+          return h("button", {
+            key: t.value,
+            ref: function (el) { refs.current[i] = el; },
+            type: "button", role: "tab", id: "ezm-tab-" + t.value,
+            "aria-selected": selected, "aria-controls": "ezm-panel-" + t.value,
+            tabIndex: selected ? 0 : -1, disabled: t.disabled,
+            className: "ezm-tabs__tab", onClick: function () { props.onChange(t.value); }
+          }, t.label);
+        })),
+      items.filter(function (t) { return t.content != null; }).map(function (t) {
+        return h("div", {
+          key: t.value, role: "tabpanel", id: "ezm-panel-" + t.value,
+          "aria-labelledby": "ezm-tab-" + t.value, hidden: t.value !== props.value,
+          className: "ezm-tabs__panel"
+        }, t.content);
+      }));
+  }
+  Tabs.displayName = "Tabs";
+  function SegmentedControl(props) {
+    return h("div", { className: cx("ezm-seg", props.className), "data-size": props.size || "md", role: "radiogroup", "aria-label": props.label },
+      (props.options || []).map(function (o) {
+        return h("button", {
+          key: o.value, type: "button", role: "radio",
+          "aria-checked": o.value === props.value,
+          className: "ezm-seg__opt", onClick: function () { props.onChange(o.value); }
+        }, o.label);
+      }));
+  }
+  SegmentedControl.displayName = "SegmentedControl";
+  function EmptyState(props) {
+    return h("div", { className: cx("ezm-state", props.className), "data-kind": "empty" },
+      props.icon != null ? h("div", { className: "ezm-state__icon", "aria-hidden": "true" }, props.icon) : null,
+      h("p", { className: "ezm-state__title" }, props.title),
+      props.description != null ? h("p", { className: "ezm-state__desc" }, props.description) : null,
+      props.action != null ? h("div", { className: "ezm-state__action" }, props.action) : null);
+  }
+  EmptyState.displayName = "EmptyState";
+  function ErrorState(props) {
+    return h("div", { className: cx("ezm-state", props.className), "data-kind": "error", role: "alert" },
+      h("svg", { className: "ezm-state__icon", width: 28, height: 28, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
+        h("circle", { cx: 12, cy: 12, r: 9 }), h("path", { d: "M12 8v4.5" }), h("circle", { cx: 12, cy: 16, r: 0.5, fill: "currentColor" })),
+      h("p", { className: "ezm-state__title" }, props.title || "Something went wrong"),
+      props.description != null ? h("p", { className: "ezm-state__desc" }, props.description) : null,
+      props.onRetry != null ? h("div", { className: "ezm-state__action" },
+        h("button", { type: "button", className: "ezm-btn ezm-btn--outline ezm-btn--sm", onClick: props.onRetry, disabled: props.retrying, "aria-disabled": props.retrying || undefined },
+          props.retrying ? "Retrying" : "Try again")) : null);
+  }
+  ErrorState.displayName = "ErrorState";
+  function DataTable(props) {
+    var columns = props.columns || [];
+    var rows = props.rows || [];
+    var loading = !!props.loading;
+    var emptyBody = !loading && rows.length === 0;
+    return h("div", { className: cx("ezm-table", props.className), "data-sticky": props.stickyHeader ? "" : undefined },
+      h("table", { "aria-label": props.label, "aria-busy": loading || undefined },
+        h("colgroup", null, columns.map(function (c) {
+          return h("col", { key: c.key, style: c.width ? { width: c.width } : undefined });
+        })),
+        h("thead", null, h("tr", null, columns.map(function (c) {
+          return h("th", { key: c.key, scope: "col", "data-numeric": c.numeric ? "" : undefined }, c.header);
+        }))),
+        h("tbody", null,
+          loading
+            ? Array.from({ length: 4 }, function (_, i) {
+                return h("tr", { key: i, className: "ezm-table__row" }, columns.map(function (c) {
+                  return h("td", { key: c.key },
+                    h(Skeleton, { height: 13, width: c.numeric ? "56%" : "82%", className: "ezm-table__skeleton" }));
+                }));
+              })
+            : rows.map(function (row, i) {
+                return h("tr", { key: props.rowKey ? props.rowKey(row, i) : i, className: "ezm-table__row" }, columns.map(function (c) {
+                  return h("td", { key: c.key, "data-numeric": c.numeric ? "" : undefined },
+                    c.render ? c.render(row, i) : String(row[c.key] != null ? row[c.key] : ""));
+                }));
+              }))),
+      emptyBody ? h("div", { className: "ezm-table__empty" },
+        props.empty || h(EmptyState, { title: "Nothing here yet", description: "Rows will appear once data lands." })) : null);
+  }
+  DataTable.displayName = "DataTable";
+  function Callout(props) {
+    return h("aside", { className: cx("ezm-callout", props.className), "data-tone": props.tone || "primary" },
+      props.title != null ? h("p", { className: "ezm-callout__title" }, props.title) : null,
+      h("div", { className: "ezm-callout__body" }, props.children));
+  }
+  Callout.displayName = "Callout";
+  function NumberedSteps(props) {
+    var start = props.start || 1;
+    return h("ol", { className: cx("ezm-steps", props.className), style: { counterReset: "ezm-steps " + (start - 1) } },
+      (props.items || []).map(function (item, i) {
+        return h("li", { key: i },
+          h("span", { className: "ezm-steps__title" }, item.title),
+          item.body != null ? h("span", { className: "ezm-steps__body" }, item.body) : null);
+      }));
+  }
+  NumberedSteps.displayName = "NumberedSteps";
+  var checkSeq = 0;
+  function ChecklistRow(props) {
+    var ref = React.useRef(null);
+    if (ref.current == null) { ++checkSeq; ref.current = "ezm-check-" + checkSeq; }
+    if (props.writeIn) {
+      return h("div", { className: cx("ezm-check", props.className), "data-write-in": "" },
+        h("span", { className: "ezm-check__label" }, props.label),
+        props.hint != null ? h("span", { className: "ezm-check__hint" }, props.hint) : null,
+        h("span", { className: "ezm-check__line", "aria-hidden": "true" }));
+    }
+    return h("div", { className: cx("ezm-check", props.className) },
+      h("input", { id: ref.current, type: "checkbox", className: "ezm-check__box", checked: props.checked,
+        onChange: function (e) { if (props.onChange) props.onChange(e.target.checked); } }),
+      h("label", { className: "ezm-check__label", htmlFor: ref.current }, props.label),
+      props.hint != null ? h("span", { className: "ezm-check__hint" }, props.hint) : null);
+  }
+  ChecklistRow.displayName = "ChecklistRow";
+  window.EzyMap = { Button: Button, Card: Card, HeroPill: HeroPill, SignalFlag: SignalFlag, EzyMapLogo: EzyMapLogo, HudFrame: HudFrame, StatTile: StatTile, GridFloor: GridFloor, PriceTicker: PriceTicker, Tilt: Tilt, Reveal: Reveal, ProductIcon: ProductIcon, LiveBadge: LiveBadge, Marquee: Marquee, Skeleton: Skeleton, GlowCard: GlowCard, CardStack: CardStack, CursorSpotlight: CursorSpotlight, Carousel3D: Carousel3D, Coin3D: Coin3D, Parallax3D: Parallax3D, Sparkline: Sparkline, DeltaBadge: DeltaBadge, PriceFlash: PriceFlash, OrderBook: OrderBook, RiskMeter: RiskMeter, TradeCard: TradeCard, CandleStrip: CandleStrip, SessionClock: SessionClock, HeatGrid: HeatGrid, FeedStatus: FeedStatus, Badge: Badge, Input: Input, Dialog: Dialog, Tabs: Tabs, SegmentedControl: SegmentedControl, EmptyState: EmptyState, ErrorState: ErrorState, DataTable: DataTable, Callout: Callout, NumberedSteps: NumberedSteps, ChecklistRow: ChecklistRow };
 })();
