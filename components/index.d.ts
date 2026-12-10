@@ -477,3 +477,81 @@ export interface ChecklistRowProps {
   className?: string;
 }
 export declare function ChecklistRow(props: ChecklistRowProps): React.ReactElement;
+/** Rotating cube with metal, green and gold facets. Decorative. */
+export interface Cube3DProps extends React.HTMLAttributes<HTMLDivElement> {
+  size?: number;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare function Cube3D(props: Cube3DProps): React.ReactElement;
+/** Tilted ring of orbiting markers. Decorative. */
+export interface Orbit3DProps extends React.HTMLAttributes<HTMLDivElement> {
+  markers?: number;
+  className?: string;
+}
+export declare function Orbit3D(props: Orbit3DProps): React.ReactElement;
+/** 3D card flip: rotateY 180 on hover/focus, or controlled via `flipped`. */
+export interface FlipCardProps {
+  front: React.ReactNode;
+  back: React.ReactNode;
+  flipped?: boolean;
+  minHeight?: number;
+  className?: string;
+}
+export declare function FlipCard(props: FlipCardProps): React.ReactElement;
+/** 3D standing book with a cover plate, tilting open on hover. */
+export interface Book3DProps extends React.HTMLAttributes<HTMLDivElement> {
+  cover: React.ReactNode;
+  title?: React.ReactNode;
+  openOnHover?: boolean;
+  className?: string;
+}
+export declare function Book3D(props: Book3DProps): React.ReactElement;
+/** Offset-copy extruded type. Short marks, never running copy. */
+export type ExtrudeTone = "ink" | "green" | "gold";
+export interface ExtrudeTextProps {
+  children: React.ReactNode;
+  tone?: ExtrudeTone;
+  depth?: number;
+  as?: "span" | "h1" | "h2" | "h3";
+  className?: string;
+}
+export declare function ExtrudeText(props: ExtrudeTextProps): React.ReactElement;
+/** Reveal-on-mount text: words, masked lines, or a drawn underline. */
+export type TextRevealMode = "words" | "lines" | "underline";
+export interface TextRevealProps {
+  children: React.ReactNode;
+  mode?: TextRevealMode;
+  delay?: number;
+  as?: "span" | "p" | "h1" | "h2" | "h3" | "div";
+  className?: string;
+}
+export declare function TextReveal(props: TextRevealProps): React.ReactElement;
+/** Counts from one value to another on mount. Tabular; reduced motion shows the final value. */
+export interface CountUpProps {
+  value: number;
+  from?: number;
+  decimals?: number;
+  duration?: number;
+  prefix?: React.ReactNode;
+  suffix?: React.ReactNode;
+  group?: boolean;
+  className?: string;
+}
+export declare function CountUp(props: CountUpProps): React.ReactElement;
+/** Rotating keyword, pure CSS steps track. */
+export interface RotatorProps {
+  words: string[];
+  secondsPerWord?: number;
+  className?: string;
+}
+export declare function Rotator(props: RotatorProps): React.ReactElement;
+/** Decorative market scene: stack, range or relay. Carries no data. */
+export type StudioSceneKind = "stack" | "range" | "relay";
+export interface StudioSceneProps {
+  kind?: StudioSceneKind;
+  format?: "landscape" | "portrait";
+  playing?: boolean;
+  className?: string;
+}
+export declare function StudioScene(props: StudioSceneProps): React.ReactElement;

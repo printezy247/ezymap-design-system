@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"EzyMap","components":[{"name":"Button"},{"name":"Card"},{"name":"HeroPill"},{"name":"SignalFlag"},{"name":"EzyMapLogo"},{"name":"HudFrame"},{"name":"StatTile"},{"name":"GridFloor"},{"name":"PriceTicker"},{"name":"Tilt"},{"name":"Reveal"},{"name":"ProductIcon"},{"name":"LiveBadge"},{"name":"Marquee"},{"name":"Skeleton"},{"name":"GlowCard"},{"name":"CardStack"},{"name":"CursorSpotlight"},{"name":"Carousel3D"},{"name":"Coin3D"},{"name":"Parallax3D"},{"name":"Sparkline"},{"name":"DeltaBadge"},{"name":"PriceFlash"},{"name":"OrderBook"},{"name":"RiskMeter"},{"name":"TradeCard"},{"name":"CandleStrip"},{"name":"SessionClock"},{"name":"HeatGrid"},{"name":"FeedStatus"},{"name":"Badge"},{"name":"Input"},{"name":"Dialog"},{"name":"Tabs"},{"name":"SegmentedControl"},{"name":"EmptyState"},{"name":"ErrorState"},{"name":"DataTable"},{"name":"Callout"},{"name":"NumberedSteps"},{"name":"ChecklistRow"}]} */
+/* @ds-bundle: {"format":4,"namespace":"EzyMap","components":[{"name":"Button"},{"name":"Card"},{"name":"HeroPill"},{"name":"SignalFlag"},{"name":"EzyMapLogo"},{"name":"HudFrame"},{"name":"StatTile"},{"name":"GridFloor"},{"name":"PriceTicker"},{"name":"Tilt"},{"name":"Reveal"},{"name":"ProductIcon"},{"name":"LiveBadge"},{"name":"Marquee"},{"name":"Skeleton"},{"name":"GlowCard"},{"name":"CardStack"},{"name":"CursorSpotlight"},{"name":"Carousel3D"},{"name":"Coin3D"},{"name":"Parallax3D"},{"name":"Sparkline"},{"name":"DeltaBadge"},{"name":"PriceFlash"},{"name":"OrderBook"},{"name":"RiskMeter"},{"name":"TradeCard"},{"name":"CandleStrip"},{"name":"SessionClock"},{"name":"HeatGrid"},{"name":"FeedStatus"},{"name":"Badge"},{"name":"Input"},{"name":"Dialog"},{"name":"Tabs"},{"name":"SegmentedControl"},{"name":"EmptyState"},{"name":"ErrorState"},{"name":"DataTable"},{"name":"Callout"},{"name":"NumberedSteps"},{"name":"ChecklistRow"},{"name":"Cube3D"},{"name":"Orbit3D"},{"name":"FlipCard"},{"name":"Book3D"},{"name":"ExtrudeText"},{"name":"TextReveal"},{"name":"CountUp"},{"name":"Rotator"},{"name":"StudioScene"}]} */
 (function () {
   var React = window.React, h = React.createElement;
   function cx() { return Array.prototype.filter.call(arguments, Boolean).join(" "); }
@@ -839,5 +839,134 @@
       props.hint != null ? h("span", { className: "ezm-check__hint" }, props.hint) : null);
   }
   ChecklistRow.displayName = "ChecklistRow";
-  window.EzyMap = { Button: Button, Card: Card, HeroPill: HeroPill, SignalFlag: SignalFlag, EzyMapLogo: EzyMapLogo, HudFrame: HudFrame, StatTile: StatTile, GridFloor: GridFloor, PriceTicker: PriceTicker, Tilt: Tilt, Reveal: Reveal, ProductIcon: ProductIcon, LiveBadge: LiveBadge, Marquee: Marquee, Skeleton: Skeleton, GlowCard: GlowCard, CardStack: CardStack, CursorSpotlight: CursorSpotlight, Carousel3D: Carousel3D, Coin3D: Coin3D, Parallax3D: Parallax3D, Sparkline: Sparkline, DeltaBadge: DeltaBadge, PriceFlash: PriceFlash, OrderBook: OrderBook, RiskMeter: RiskMeter, TradeCard: TradeCard, CandleStrip: CandleStrip, SessionClock: SessionClock, HeatGrid: HeatGrid, FeedStatus: FeedStatus, Badge: Badge, Input: Input, Dialog: Dialog, Tabs: Tabs, SegmentedControl: SegmentedControl, EmptyState: EmptyState, ErrorState: ErrorState, DataTable: DataTable, Callout: Callout, NumberedSteps: NumberedSteps, ChecklistRow: ChecklistRow };
+  function Cube3D(props) {
+    var size = props.size || 90, half = size / 2;
+    rest = {};
+    for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k) && ["size", "children", "className", "style"].indexOf(k) < 0) rest[k] = props[k];
+    rest.className = cx("ezm-stage", props.className);
+    return h("div", rest,
+      h("div", { className: "ezm-cube-3d", style: { width: size, height: size, position: "relative" }, "aria-hidden": "true" },
+        h("div", { className: "ezm-cube-face", style: { transform: "translateZ(" + half + "px)" } }, props.children),
+        h("div", { className: "ezm-cube-face", style: { transform: "rotateY(90deg) translateZ(" + half + "px)" } }),
+        h("div", { className: "ezm-cube-face", style: { transform: "rotateY(-90deg) translateZ(" + half + "px)" } })));
+  }
+  Cube3D.displayName = "Cube3D";
+  function Orbit3D(props) {
+    var n = Math.min(8, Math.max(2, props.markers || 3));
+    rest = {};
+    for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k) && ["markers", "className", "style"].indexOf(k) < 0) rest[k] = props[k];
+    rest.className = cx("ezm-stage", props.className);
+    rest["aria-hidden"] = "true";
+    return h("div", rest, h("div", { className: "ezm-orbit-3d" },
+      Array.from({ length: n }, function (_, i) {
+        return h("span", { key: i, className: "ezm-orbit-3d-marker", style: { "--i": i } });
+      })));
+  }
+  Orbit3D.displayName = "Orbit3D";
+  function FlipCard(props) {
+    var controlled = props.flipped != null;
+    return h("div", {
+      className: cx("ezm-flip", props.className),
+      "data-flipped": controlled ? (props.flipped ? "" : "off") : undefined,
+      style: { minHeight: props.minHeight || 160 }, tabIndex: 0
+    },
+      h("div", { className: "ezm-flip__inner" },
+        h("div", { className: "ezm-flip__face" }, props.front),
+        h("div", { className: "ezm-flip__face ezm-flip__back" }, props.back)));
+  }
+  FlipCard.displayName = "FlipCard";
+  function Book3D(props) {
+    rest = {};
+    for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k) && ["cover", "title", "openOnHover", "className", "children"].indexOf(k) < 0) rest[k] = props[k];
+    rest.className = cx("ezm-book", props.className);
+    if (props.openOnHover === false) rest["data-open"] = undefined;
+    else rest["data-open"] = "";
+    return h("div", rest,
+      h("div", { className: "ezm-book__back", "aria-hidden": "true" }),
+      h("div", { className: "ezm-book__cover" }, props.cover),
+      props.title != null ? h("span", { className: "ezm-book__title" }, props.title) : null);
+  }
+  Book3D.displayName = "Book3D";
+  function ExtrudeText(props) {
+    var d = Math.min(7, Math.max(1, Math.round(props.depth || 4)));
+    var layers = [];
+    for (var i = 1; i <= d; i++) layers.push(i + "px " + i + "px 0 color-mix(in srgb, var(--foreground) " + Math.max(8, 16 - i * 2) + "%, var(--background))");
+    layers.push(d + "px " + d + "px 14px rgba(0, 0, 0, 0.35)");
+    return h(props.as || "span", {
+      className: cx("ezm-extrude", props.className), "data-tone": props.tone || "ink",
+      style: { textShadow: layers.join(", ") }
+    }, props.children);
+  }
+  ExtrudeText.displayName = "ExtrudeText";
+  function TextReveal(props) {
+    var mode = props.mode || "words", Tag = props.as || "span";
+    if (mode === "underline") return h(Tag, { className: cx("ezm-underline", props.className) }, props.children);
+    var items = (mode === "words" ? String(props.children).split(/\s+/).filter(Boolean) : String(props.children).split("\n").filter(Boolean));
+    return h(Tag, { className: cx(mode === "words" ? "ezm-words" : "ezm-line", props.className) },
+      items.map(function (item, i) {
+        return h("span", {
+          key: i,
+          style: { "--i": i, animationDelay: props.delay ? "calc(" + props.delay + "ms + " + (i * (mode === "words" ? 60 : 90)) + "ms)" : undefined }
+        }, item, mode === "words" ? " " : null);
+      }));
+  }
+  TextReveal.displayName = "TextReveal";
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function CountUp(props) {
+    var st = React.useState(props.value), shown = st[0], setShown = st[1];
+    React.useEffect(function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var duration = props.duration == null ? 900 : props.duration;
+      if (reduce || duration <= 0) { setShown(props.value); return; }
+      var raf = 0, start = performance.now();
+      var step = function (now) {
+        var t = Math.min(1, (now - start) / duration);
+        setShown(props.from + (props.value - props.from) * easeOut(t));
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      setShown(props.from);
+      raf = requestAnimationFrame(step);
+      return function () { cancelAnimationFrame(raf); };
+    }, [props.value, props.from, props.duration]);
+    var decimals = props.decimals || 0;
+    var text = props.group === false ? shown.toFixed(decimals) : shown.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    return h("span", { className: cx("ezm-count", props.className), style: { fontVariantNumeric: "tabular-nums" } },
+      props.prefix, text, props.suffix);
+  }
+  CountUp.displayName = "CountUp";
+  function Rotator(props) {
+    var words = props.words || [];
+    var list = words.length > 1 ? words.concat([words[0]]) : words;
+    var n = words.length || 1;
+    return h("span", { className: cx("ezm-rotator", props.className), style: { "--n": n } },
+      h("span", { className: "ezm-rotator__track", style: { animationDuration: (n * (props.secondsPerWord || 2.2)) + "s" } },
+        list.map(function (w, i) { return h("span", { key: i }, w); })));
+  }
+  Rotator.displayName = "Rotator";
+  function StudioScene(props) {
+    var kind = props.kind || "stack";
+    var bars = [35, 52, 46, 68, 88];
+    var visual = null;
+    if (kind === "stack") visual = h("div", { className: "ezm-scene__stack" },
+      h("div", { className: "ezm-scene__plate" }), h("div", { className: "ezm-scene__plate" }),
+      h("div", { className: "ezm-scene__plate" }, bars.map(function (b, i) {
+        return h("i", { key: i, style: { "--bar": b + "%" } });
+      })));
+    if (kind === "range") visual = h("div", { className: "ezm-scene__range" },
+      h("div", { className: "ezm-scene__zone" }),
+      h("svg", { viewBox: "0 0 300 180", preserveAspectRatio: "none", fill: "none", "aria-hidden": "true" },
+        h("path", { d: "M0 135L29 118L57 128L85 93L113 105L145 79L172 89L206 58L234 73L268 60L300 34", strokeWidth: 3, vectorEffect: "non-scaling-stroke" })),
+      h("div", { className: "ezm-scene__marker" }));
+    if (kind === "relay") visual = h("div", { className: "ezm-scene__relay" },
+      h("div", { className: "ezm-scene__rail" }),
+      h("span", { className: "ezm-scene__node" }), h("span", { className: "ezm-scene__node" }), h("span", { className: "ezm-scene__node" }),
+      h("div", { className: "ezm-scene__pulse" }));
+    return h("div", {
+      className: cx("ezm-scene", props.className), "data-scene": kind,
+      "data-format": props.format || "landscape", "data-motion": props.playing === false ? undefined : "ready",
+      "aria-hidden": "true"
+    }, h("div", { className: "ezm-scene__visual" }, visual));
+  }
+  StudioScene.displayName = "StudioScene";
+  window.EzyMap = { Button: Button, Card: Card, HeroPill: HeroPill, SignalFlag: SignalFlag, EzyMapLogo: EzyMapLogo, HudFrame: HudFrame, StatTile: StatTile, GridFloor: GridFloor, PriceTicker: PriceTicker, Tilt: Tilt, Reveal: Reveal, ProductIcon: ProductIcon, LiveBadge: LiveBadge, Marquee: Marquee, Skeleton: Skeleton, GlowCard: GlowCard, CardStack: CardStack, CursorSpotlight: CursorSpotlight, Carousel3D: Carousel3D, Coin3D: Coin3D, Parallax3D: Parallax3D, Sparkline: Sparkline, DeltaBadge: DeltaBadge, PriceFlash: PriceFlash, OrderBook: OrderBook, RiskMeter: RiskMeter, TradeCard: TradeCard, CandleStrip: CandleStrip, SessionClock: SessionClock, HeatGrid: HeatGrid, FeedStatus: FeedStatus, Badge: Badge, Input: Input, Dialog: Dialog, Tabs: Tabs, SegmentedControl: SegmentedControl, EmptyState: EmptyState, ErrorState: ErrorState, DataTable: DataTable, Callout: Callout, NumberedSteps: NumberedSteps, ChecklistRow: ChecklistRow, Cube3D: Cube3D, Orbit3D: Orbit3D, FlipCard: FlipCard, Book3D: Book3D, ExtrudeText: ExtrudeText, TextReveal: TextReveal, CountUp: CountUp, Rotator: Rotator, StudioScene: StudioScene };
 })();

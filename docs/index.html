@@ -211,7 +211,7 @@
   <section class="block" id="radii"><p class="eyebrow" style="color:var(--primary);margin:0">Foundations</p><h2>Radii</h2><div class="grid radii" id="radius"><!-- token:radius:start --><div class="rad"><i style="border-radius:var(--radius-sm)"></i><span class="mono">radius-sm · 4px</span></div><div class="rad"><i style="border-radius:var(--radius-md)"></i><span class="mono">radius-md · 6px</span></div><div class="rad"><i style="border-radius:var(--radius-lg)"></i><span class="mono">radius-lg · 8px</span></div><div class="rad"><i style="border-radius:var(--radius-button-lg)"></i><span class="mono">radius-button-lg · 10px</span></div><div class="rad"><i style="border-radius:var(--radius-xl)"></i><span class="mono">radius-xl · 16px</span></div><div class="rad"><i style="border-radius:var(--radius-2xl)"></i><span class="mono">radius-2xl · 20px</span></div><div class="rad"><i style="border-radius:var(--radius-3xl)"></i><span class="mono">radius-3xl · 24px</span></div><div class="rad"><i style="border-radius:var(--radius-full)"></i><span class="mono">radius-full · 9999px</span></div><!-- token:radius:end --></div></section>
   <section class="block" id="shadows"><p class="eyebrow" style="color:var(--primary);margin:0">Foundations</p><h2>Shadows and gradients</h2><div class="grid shadows" id="shadow"><!-- token:shadow:start --><div class="sh"><i style="box-shadow:var(--shadow-gold)"></i><span class="mono">shadow-gold</span></div><div class="sh"><i style="box-shadow:var(--shadow-green)"></i><span class="mono">shadow-green</span></div><div class="sh"><i style="box-shadow:var(--shadow-elevated)"></i><span class="mono">shadow-elevated</span></div><div class="sh"><i style="box-shadow:var(--shadow-glass)"></i><span class="mono">shadow-glass</span></div><div class="sh"><i style="box-shadow:var(--shadow-button-primary)"></i><span class="mono">shadow-button-primary</span></div><div class="sh"><i style="box-shadow:var(--shadow-card-hover)"></i><span class="mono">shadow-card-hover</span></div><div class="sh"><i style="box-shadow:var(--shadow-book)"></i><span class="mono">shadow-book</span></div><div class="sh"><i style="box-shadow:var(--shadow-holo)"></i><span class="mono">shadow-holo</span></div><!-- token:shadow:end --></div><h3>Gradients</h3><div class="grid grads" id="gradient"><!-- token:gradient:start --><div class="gr"><i style="background:var(--gradient-hero)"></i><span class="mono">gradient-hero</span></div><div class="gr"><i style="background:var(--gradient-metal)"></i><span class="mono">gradient-metal</span></div><div class="gr"><i style="background:var(--gradient-gold)"></i><span class="mono">gradient-gold</span></div><div class="gr"><i style="background:var(--gradient-green)"></i><span class="mono">gradient-green</span></div><div class="gr"><i style="background:var(--gradient-brand)"></i><span class="mono">gradient-brand</span></div><div class="gr"><i style="background:var(--gradient-hero-pill)"></i><span class="mono">gradient-hero-pill</span></div><div class="gr"><i style="background:var(--gradient-holo-glow)"></i><span class="mono">gradient-holo-glow</span></div><!-- token:gradient:end --></div></section>
 
-  <section class="block" id="components"><p class="eyebrow" style="color:var(--primary);margin:0">Components</p><h2>Components</h2><p class="lede" style="font-size:16px">All 42 components live, with controls for their props and a copy-paste install snippet each: this is the component registry. Every card links to its README in the repository.</p><div id="root"></div></section>
+  <section class="block" id="components"><p class="eyebrow" style="color:var(--primary);margin:0">Components</p><h2>Components</h2><p class="lede" style="font-size:16px">All 51 components live, with controls for their props and a copy-paste install snippet each: this is the component registry. Every card links to its README in the repository.</p><div id="root"></div></section>
 
   <section class="block" id="motion"><p class="eyebrow" style="color:var(--primary);margin:0">Components</p><h2>Motion utilities</h2><p class="lede">From <code>assets/motion/ezymap-motion.css</code>, <code>ezymap-motion-3d.css</code>, <code>ezymap-motion-scroll.css</code>, <code>ezymap-motion-text.css</code>, <code>ezymap-motion-hero.css</code> and <code>ezymap-motion-product.css</code>. See the <a href="motion.html">motion playground</a> for live utilities and the <a href="studio.html">motion studio</a> for reusable scenes.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
     <div class="sw"><div class="chip" style="display:flex;align-items:center;justify-content:center;height:120px"><img src="../assets/logos/ezymap-mark-animated.svg" alt="Animated EzyMap mark" style="height:88px;width:auto" width="512" height="512"></div><div class="meta"><b>ezm-mark-animated</b><code>assets/logos/ezymap-mark-animated.svg</code><p>Float + orbit comet, once per view.</p></div></div>
@@ -1021,6 +1021,117 @@
           h(E.ChecklistRow, { label: "Risk per trade is 1% or less", checked: s.a, onChange: function (v) { set("a", v); } }),
           h(E.ChecklistRow, { label: "Hard stop is set at entry", checked: s.b, onChange: function (v) { set("b", v); } }),
           h(E.ChecklistRow, { label: "Write-in: session bias for today", writeIn: true, hint: "One line, before the London open" }));
+      }
+    }),
+    demo({
+      name: "Cube3D", note: "Rotating cube with metal, green and gold facets. Children render on the metal face. One per view.",
+      initial: { size: 96 },
+      controls: [{ kind: "range", prop: "size", label: "size", min: 60, max: 140, step: 4 }],
+      render: function (s) {
+        return h(E.Cube3D, { size: s.size }, h(E.EzyMapLogo, { style: { width: s.size * 0.5, height: s.size * 0.5 }, title: "EzyMap" }));
+      }
+    }),
+    demo({
+      name: "Orbit3D", note: "Tilted ring of markers orbiting a centre. Decorative only: 2 to 8 markers.",
+      initial: { markers: 3 },
+      controls: [{ kind: "range", prop: "markers", label: "markers", min: 2, max: 8 }],
+      render: function (s) {
+        return h(E.Orbit3D, { markers: s.markers });
+      }
+    }),
+    demo({
+      name: "FlipCard", note: "3D card flip on hover or focus, or controlled. One flip per view: answer reveals, not navigation.",
+      initial: { flipped: false, hover: true },
+      controls: [
+        { kind: "toggle", prop: "hover", label: "flip on hover" },
+        { kind: "action", label: "Flip", run: function (state, set) { set("flipped", !state.flipped); } }
+      ],
+      render: function (s, set) {
+        return h(E.FlipCard, {
+          flipped: s.hover ? undefined : s.flipped, minHeight: 150,
+          front: h("div", { style: { textAlign: "center" } },
+            h("div", { className: "mono", style: { fontSize: 12, color: "var(--muted-foreground)" } }, "What arms a level?"),
+            h("div", { style: { marginTop: 6, fontWeight: 600 } }, "Tap to reveal")),
+          back: h("div", { style: { textAlign: "center", padding: 12 } },
+            h("div", { style: { fontWeight: 600 } }, "A close back inside the range"),
+            h("div", { style: { marginTop: 4, fontSize: 13 } }, "The wick alone never arms it"))
+        });
+      }
+    }),
+    demo({
+      name: "Book3D", note: "3D standing book: cover plate over a back plate, tilting open on hover. For ebook previews.",
+      initial: { open: true },
+      controls: [{ kind: "toggle", prop: "open", label: "open on hover" }],
+      render: function (s) {
+        return h(E.Book3D, {
+          openOnHover: s.open, title: "field guide · 32 pages",
+          cover: h("div", { style: { padding: "18px 14px", display: "grid", gap: 6, background: "var(--gradient-hero)", height: "100%" } },
+            h(E.EzyMapLogo, { style: { width: 44, height: 44 }, title: "EzyMap" }),
+            h("div", { style: { font: "600 17px/1.15 var(--font-display)", color: "var(--foreground)", marginTop: 6 } }, "Entry and exit, written down"),
+            h("div", { className: "mono", style: { fontSize: 10, color: "var(--muted-foreground)", marginTop: "auto" } }, "EzyMap · Signal Desk"))
+        });
+      }
+    }),
+    demo({
+      name: "ExtrudeText", note: "Offset-copy extruded type: short marks and numerals, never running copy.",
+      initial: { tone: "ink", depth: 4 },
+      controls: [
+        { kind: "select", prop: "tone", label: "tone", options: ["ink", "green", "gold"] },
+        { kind: "range", prop: "depth", label: "depth", min: 1, max: 7 }
+      ],
+      render: function (s) {
+        return h("div", { style: { padding: "12px 0" } },
+          h(E.ExtrudeText, { tone: s.tone, depth: s.depth, as: "h3", style: { margin: 0, fontSize: 44 } }, "2R"));
+      }
+    }),
+    demo({
+      name: "TextReveal", note: "Reveal-on-mount text: words stagger, lines rise from a mask, or one phrase takes a drawn underline.",
+      initial: { mode: "words" },
+      controls: [{ kind: "select", prop: "mode", label: "mode", options: ["words", "lines", "underline"] }],
+      render: function (s) {
+        return h("div", { style: { padding: "8px 0" } },
+          s.mode === "underline"
+            ? h(E.TextReveal, { mode: "underline", as: "h3", style: { margin: 0, fontSize: 28 } }, "signals worth acting on")
+            : h(E.TextReveal, { mode: s.mode, as: "h3", style: { margin: 0, fontSize: 28 } },
+              s.mode === "lines" ? "Trade the map,\nnot the noise" : "Trade smarter, not harder"),
+          h("div", { style: { marginTop: 10 } },
+            h(E.Button, { variant: "ghost", size: "sm", onClick: function () {} }, "Replay")));
+      }
+    }),
+    demo({
+      name: "CountUp", note: "Counts to the target on mount, ease-out. One hero figure per view; reduced motion shows the final value.",
+      initial: { value: 12400, decimals: 0 },
+      controls: [
+        { kind: "range", prop: "value", label: "value", min: 0, max: 20000, step: 100 },
+        { kind: "range", prop: "decimals", label: "decimals", min: 0, max: 2 }
+      ],
+      render: function (s) {
+        return h("div", { style: { display: "flex", alignItems: "baseline", gap: 8 } },
+          h(E.CountUp, { value: s.value, decimals: s.decimals, prefix: "", className: "mono", style: { fontSize: 34, color: "var(--primary)" } }),
+          h("span", { className: "mono", style: { fontSize: 12, color: "var(--muted-foreground)" } }, "sample figure"));
+      }
+    }),
+    demo({
+      name: "Rotator", note: "Rotating keyword, pure CSS steps. 2 to 4 short words; static under reduced motion.",
+      render: function () {
+        return h("div", { style: { fontSize: 28, fontFamily: "var(--font-display)", fontWeight: 600 } },
+          "Delivered live to your phone, ",
+          h(E.Rotator, { words: ["Gold", "Forex", "Crypto"], style: { color: "var(--primary)" } }),
+          ".");
+      }
+    }),
+    demo({
+      name: "StudioScene", note: "The three motion-studio scenes as a component: stack, range, relay. Carries no data.",
+      initial: { kind: "stack", playing: true },
+      controls: [
+        { kind: "select", prop: "kind", label: "scene", options: ["stack", "range", "relay"] },
+        { kind: "toggle", prop: "playing", label: "playing" }
+      ],
+      render: function (s) {
+        return h("div", { style: { maxWidth: 520 } },
+          h(E.StudioScene, { kind: s.kind, playing: s.playing }),
+          h("p", { className: "mono", style: { fontSize: 11, color: "var(--muted-foreground)", margin: "8px 0 0" } },
+            "Illustrative scene, not market data"));
       }
     })
   ];

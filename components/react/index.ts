@@ -37,3 +37,7 @@ export * from "./SegmentedControl";
 export * from "./StatePanels";
 export * from "./DataTable";
 export * from "./Worksheet";
+export * from "./Cube3D";
+export * from "./Book3D";
+export * from "./TextReveal";
+export * from "./StudioScene";

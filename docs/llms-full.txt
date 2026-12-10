@@ -52,9 +52,10 @@ duration-instant 100ms · duration-fast 200ms · duration-base 300ms · duration
 Rules: animate transform/opacity only (dash-flow may animate stroke-dashoffset); every
 animation needs a prefers-reduced-motion fallback; hidden states gated behind html.js.
 
-## Components (42, exported by components/bundle.js)
+## Components (51, exported by components/bundle.js)
 
 - Badge
+- Book3D
 - Button
 - Callout
 - CandleStrip
@@ -63,14 +64,18 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - Carousel3D
 - ChecklistRow
 - Coin3D
+- CountUp
+- Cube3D
 - CursorSpotlight
 - DataTable
 - DeltaBadge
 - Dialog
 - EmptyState
 - ErrorState
+- ExtrudeText
 - EzyMapLogo
 - FeedStatus
+- FlipCard
 - GlowCard
 - GridFloor
 - HeatGrid
@@ -80,6 +85,7 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - LiveBadge
 - Marquee
 - NumberedSteps
+- Orbit3D
 - OrderBook
 - Parallax3D
 - PriceFlash
@@ -87,13 +93,16 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - ProductIcon
 - Reveal
 - RiskMeter
+- Rotator
 - SegmentedControl
 - SessionClock
 - SignalFlag
 - Skeleton
 - Sparkline
 - StatTile
+- StudioScene
 - Tabs
+- TextReveal
 - Tilt
 - TradeCard
 
