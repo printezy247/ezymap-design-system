@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" >
-<title>EzyMap metrics: 43 colour tokens, 17 type styles, 31 React components, 29 logo SVGs</title>
+<title>EzyMap metrics: 43 colour tokens, 17 type styles, 39 React components, 29 logo SVGs</title>
 
 <rect width="1200" height="420" fill="#0a0c0b"/>
 <rect y="300" width="1200" height="120" fill="#141817" opacity="0.4"/>
@@ -16,7 +16,7 @@
 <polygon points="640,125 695,97 750,125 695,153" fill="#2fbf71" opacity="0.9"/>
 <polygon points="640,125 695,153 695,328 640,300" fill="#141817" stroke="#2fbf71" stroke-width="1" opacity="0.85"/>
 <polygon points="750,125 695,153 695,328 750,300" fill="#141817" stroke="#2fbf71" stroke-width="1" opacity="0.6"/>
-<text x="695" y="117" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#f2f4f2" text-anchor="middle">31</text>
+<text x="695" y="117" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#f2f4f2" text-anchor="middle">42</text>
 <text x="695" y="352" font-family="Verdana, sans-serif" font-size="14" fill="#a8b0ab" text-anchor="middle">React components</text>
 <polygon points="810,135 865,107 920,135 865,163" fill="#c9a13a" opacity="0.9"/>
 <polygon points="810,135 865,163 865,328 810,300" fill="#141817" stroke="#c9a13a" stroke-width="1" opacity="0.85"/>

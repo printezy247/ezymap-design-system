@@ -8,7 +8,7 @@
 
 <br><br>
 
-<img src="assets/badges-strip.svg" alt="EzyMap design system badges: v2.7.0 · public repo · proprietary licence · React 18 · Tailwind v4 · 43 colour tokens · 31 components · zero build deps · GitHub Pages">
+<img src="assets/badges-strip.svg" alt="EzyMap design system badges: v2.7.0 · public repo · proprietary licence · React 18 · Tailwind v4 · 43 colour tokens · 42 components · zero build deps · GitHub Pages">
 
 <br><br>
 
@@ -46,7 +46,7 @@ flowchart LR
     T --> TT[tokens.ts<br/>typed tokens]
     T --> TP[tailwind-preset.js<br/>Tailwind v4 preset]
     TC --> BC[components/bundle.css<br/>component styles + motion imports]
-    BC --> R[components/react/*.tsx<br/>31 components]
+    BC --> R[components/react/*.tsx<br/>42 components]
     BC --> V[components/bundle.js<br/>window.EzyMap · no build step]
     R --> D[components/index.d.ts<br/>typed props]
     A[scripts/build-assets.mjs] --> M[assets/ + manifest.json<br/>logos · products · motion · 3D]
@@ -85,7 +85,7 @@ Every token becomes a CSS variable (`var(--primary)`, `var(--radius-xl)`, `var(-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-3d-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/metrics-3d-light.svg">
-  <img src="assets/metrics-3d-dark.svg" alt="EzyMap metrics: 43 colour tokens, 17 type styles, 31 React components, 29 logo SVGs" width="100%">
+  <img src="assets/metrics-3d-dark.svg" alt="EzyMap metrics: 43 colour tokens, 17 type styles, 42 React components, 29 logo SVGs" width="100%">
 </picture>
 
 </div>
@@ -99,14 +99,14 @@ Every token becomes a CSS variable (`var(--primary)`, `var(--radius-xl)`, `var(-
 
 ## 🧩 Components
 
-The catalog ships **31 React components** (`components/react/*.tsx`), each also available in the vanilla bundle (`components/bundle.js` → `window.EzyMap`, needs `window.React`), typed in `components/index.d.ts`, styled by `components/bundle.css`, and documented in `components/<Name>/README.md`.
+The catalog ships **42 components** (`components/react/*.tsx`), each also available in the vanilla bundle (`components/bundle.js` → `window.EzyMap`, needs `window.React`), typed in `components/index.d.ts`, styled by `components/bundle.css`, and documented in `components/<Name>/README.md`.
 
 <div align="center">
 
 | | | |
 |:--:|:--:|:--:|
 | <img src="assets/icons/ic-core.svg" width="72"><br>**Core UI**<br>16 components | <img src="assets/icons/ic-live.svg" width="72"><br>**Live data & trading**<br>10 components | <img src="assets/icons/ic-trading.svg" width="72"><br>**Risk & gauges**<br>1 component |
-| <img src="assets/icons/ic-motion.svg" width="72"><br>**3D & depth**<br>3 components | <img src="assets/icons/ic-brand.svg" width="72"><br>**Product & brand**<br>1 component | <img src="assets/icons/ic-core.svg" width="72"><br>**+ 31 READMEs**<br>per-component docs |
+| <img src="assets/icons/ic-motion.svg" width="72"><br>**3D & depth**<br>3 components | <img src="assets/icons/ic-brand.svg" width="72"><br>**Product & brand**<br>1 component | <img src="assets/icons/ic-core.svg" width="72"><br>**+ 42 READMEs**<br>per-component docs |
 
 </div>
 
@@ -227,7 +227,7 @@ The system ships three consumption surfaces — React, vanilla and CSS-only — 
 | 🌑 Shadows / gradients | **8 / 7** | brushed-metal depth |
 | 🎞️ Motion tokens | **11** | durations + easings + springs |
 | 📏 Breakpoints | **4** | `bp-sm` → `bp-xl` |
-| 🧩 React components | **31** | `components/react/*.tsx` |
+| 🧩 React components | **42** | `components/bundle.js` exports |
 | 📄 Component READMEs | **26** | `components/<Name>/README.md` |
 | 🖼️ Logo SVGs | **29** | `assets/logos/` |
 | 🧩 Product icon SVGs / PNGs | **45 / 44** | `assets/products/` · 11 products × 4 variants |
@@ -457,7 +457,7 @@ ezymap-design-system/
 │   ├── tokens.ts                 generated typed tokens
 │   └── tailwind-preset.js        generated Tailwind v4 preset
 ├── components/
-│   ├── react/*.tsx               31 React components (source)
+│   ├── react/*.tsx               39 component sources (42 exports)
 │   ├── bundle.js                 vanilla bundle — sets window.EzyMap (needs window.React)
 │   ├── bundle.css                all component styles + motion imports
 │   ├── index.d.ts                typed props for every component
@@ -498,7 +498,7 @@ ezymap-design-system/
 |:--|:--:|
 | 🟩 Colour tokens | **43** |
 | 🔤 Type styles | **17** |
-| 🧩 React components | **31** |
+| 🧩 React components | **39** files, 42 exports |
 | 📄 Component READMEs | **26** |
 | 🖼️ Logo SVGs | **29** |
 | 🧩 Product icon SVGs / PNGs | **45 / 44** |

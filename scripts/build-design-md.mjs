@@ -36,10 +36,14 @@ const componentDirs = readdirSync(join(root, "components"))
 const componentLines = componentDirs
   .map((name) => {
     const md = read(`components/${name}/README.md`);
+    let fence = false;
     const first = md
       .split("\n")
       .map((l) => l.trim())
-      .find((l) => l && !l.startsWith("#") && !l.startsWith("```") && !l.startsWith("- ") && !l.startsWith("Vanilla")) ?? "";
+      .find((l) => {
+        if (l.startsWith("```")) { fence = !fence; return false; }
+        return !fence && l && !l.startsWith("#") && !l.startsWith("- ") && !l.startsWith("Vanilla");
+      }) ?? "";
     return `| \`${name}\` | ${first.replaceAll("|", "\\|")} |`;
   })
   .join("\n");

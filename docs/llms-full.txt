@@ -52,16 +52,23 @@ duration-instant 100ms · duration-fast 200ms · duration-base 300ms · duration
 Rules: animate transform/opacity only (dash-flow may animate stroke-dashoffset); every
 animation needs a prefers-reduced-motion fallback; hidden states gated behind html.js.
 
-## Components (31, from components/react/)
+## Components (42, exported by components/bundle.js)
 
+- Badge
 - Button
+- Callout
 - CandleStrip
 - Card
 - CardStack
 - Carousel3D
+- ChecklistRow
 - Coin3D
 - CursorSpotlight
+- DataTable
 - DeltaBadge
+- Dialog
+- EmptyState
+- ErrorState
 - EzyMapLogo
 - FeedStatus
 - GlowCard
@@ -69,8 +76,10 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - HeatGrid
 - HeroPill
 - HudFrame
+- Input
 - LiveBadge
 - Marquee
+- NumberedSteps
 - OrderBook
 - Parallax3D
 - PriceFlash
@@ -78,11 +87,13 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - ProductIcon
 - Reveal
 - RiskMeter
+- SegmentedControl
 - SessionClock
 - SignalFlag
 - Skeleton
 - Sparkline
 - StatTile
+- Tabs
 - Tilt
 - TradeCard
 
@@ -138,6 +149,7 @@ GitHub Pages from main: https://printezy247.github.io/ezymap-design-system/
 - Glossary · EzyMap (`docs/glossary.html`), Plain definitions of the EzyMap design system terms: tokens, themes, bundles, motion utilities and the asset manifest.
 - Design kit · EzyMap (`docs/design-kit.html`), The EzyMap designers kit: Tokens Studio JSON for Figma, brand sheet PDF, palette sheet and logo pack, with import steps and counts.
 - Voice and tone · EzyMap (`docs/voice.html`), EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model.
+- Telegram cards · EzyMap (`docs/telegram-cards.html`), Telegram message-card patterns for the EzyMap bots: headers, level blocks, meters, sparklines, badges, provenance stamps and disclaimers, mapped to the design-system tokens and voice.
 - Agent handoff · EzyMap (`docs/handoff.html`), Compose a brand asset request, hand it to an agent, approve the result. Images, PDFs, office files and mascot comics from the EzyMap design system.
 - EzyMap 3D asset viewer (`assets/3d/preview.html`), Interactive OBJ and GLB viewer for EzyMap 3D assets.
 

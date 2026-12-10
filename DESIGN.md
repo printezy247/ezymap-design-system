@@ -97,37 +97,48 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 
 | Component | What it is |
 |---|---|
-| `Button` | import "@ezymap/design-system/components/bundle.css"; |
-| `CandleStrip` | import "@ezymap/design-system/components/bundle.css"; |
-| `Card` | import "@ezymap/design-system/components/bundle.css"; |
-| `CardStack` | import "@ezymap/design-system/components/bundle.css"; |
-| `Carousel3D` | import "@ezymap/design-system/components/bundle.css"; |
-| `Coin3D` | import "@ezymap/design-system/components/bundle.css"; |
-| `CursorSpotlight` | import "@ezymap/design-system/components/bundle.css"; |
-| `DeltaBadge` | import "@ezymap/design-system/components/bundle.css"; |
-| `EzyMapLogo` | import "@ezymap/design-system/components/bundle.css"; |
-| `FeedStatus` | import "@ezymap/design-system/components/bundle.css"; |
+| `Badge` | Generic status pill in five tones and three fills. |
+| `Button` | A bevelled glass button: `primary` is green glass for the one action the view is for, `outline` is gold glass for the secondary path, and `ghost` is plain text for tertiary links. |
+| `Callout` | Callout panel with a left rule: a rule, definition or caution that must not be missed. |
+| `CandleStrip` | A mini candlestick chart. Up candles are `market-up` green, down candles `market-down` gold. Candles rise in one after another on mount. |
+| `Card` | A brushed-metal panel (`gradient-metal`, `border` hairline, `shadow-glass`) that gives every content block its 3D depth. |
+| `CardStack` | An Apple-style 3D deck of glass cards: cards sit front to back, and the front one springs up and rotates toward the viewer on hover, revealing the deck behind it. |
+| `Carousel3D` | A slowly rotating 3D ring of glass cards. The ring radius adapts to the item count and the rotation pauses on hover and focus. |
+| `ChecklistRow` | Checklist row with a checkbox or a write-in rule. |
+| `Coin3D` | A gold coin that spins on its vertical axis; children render on the coin face. |
+| `CursorSpotlight` | A page-level pointer spotlight: a soft green glow tracks the cursor across the container. The component is an empty positioned div: the glow is its `::before`, driven by `--mx` / `--my`. |
+| `DataTable` | Data table with hairline rows, tabular numerals and built-in loading and empty states. |
+| `DeltaBadge` | A signed change pill: arrow, sign and number, tinted by direction. |
+| `Dialog` | Modal dialog on the native `<dialog>` element: focus trap, Escape and backdrop dismissal come from the platform. |
+| `EmptyState` | Empty state for lists, tables and filtered views that return nothing. |
+| `ErrorState` | Error state with an optional retry action. |
+| `EzyMapLogo` | The EzyMap gem mark: a faceted diamond (green crown, gold base) carrying a gold rising route line, wrapped in an orbit ring. Full colour: never tint it. |
+| `FeedStatus` | A data-feed health pill with a dot and optional latency. |
 | `GlowCard` | The premium surface: the brushed-metal card with an animated edge: a breathing green/gold glow (`ezm-glow`) for live or key content, or the rotating conic border beam (`ezm-beam`) for the one hero panel per view. |
-| `GridFloor` | import "@ezymap/design-system/components/bundle.css"; |
-| `HeatGrid` | import "@ezymap/design-system/components/bundle.css"; |
-| `HeroPill` | import "@ezymap/design-system/components/bundle.css"; |
-| `HudFrame` | import "@ezymap/design-system/components/bundle.css"; |
+| `GridFloor` | A stage made of a perspective grid floor (`grid-line`) and a soft radial glow (`gradient-holo-glow`). It centres one hero object, which reads as standing in 3D space. |
+| `HeatGrid` | A market heat map: one tile per instrument, tinted green or gold by the size of the move. |
+| `HeroPill` | A dark bevelled pill with a green hairline that sits above the hero headline and carries one live figure and a label. |
+| `HudFrame` | A hairline frame with gold corner brackets and mono labels notched into its edges. It is the futuristic wrapper for the one section a reader must not miss. |
+| `Input` | Text input with a visible label, a reserved helper line and inline validation. |
 | `LiveBadge` | A small status pill: green dot plus label: with an optional expanding ping ring for anything that is genuinely live: prices, running signals, bot status. |
 | `Marquee` | A seamless scrolling strip for logos, product names, tickers or partner lists. Children are duplicated internally so the loop never shows a seam. |
-| `OrderBook` | import "@ezymap/design-system/components/bundle.css"; |
-| `Parallax3D` | import "@ezymap/design-system/components/bundle.css"; |
-| `PriceFlash` | import "@ezymap/design-system/components/bundle.css"; |
-| `PriceTicker` | import "@ezymap/design-system/components/bundle.css"; |
-| `ProductIcon` | import "@ezymap/design-system/components/bundle.css"; |
-| `Reveal` | import "@ezymap/design-system/components/bundle.css"; |
-| `RiskMeter` | import "@ezymap/design-system/components/bundle.css"; |
-| `SessionClock` | import "@ezymap/design-system/components/bundle.css"; |
-| `SignalFlag` | import "@ezymap/design-system/components/bundle.css"; |
+| `NumberedSteps` | Numbered lesson steps with CSS counters, so printing keeps the numbers. |
+| `OrderBook` | A depth ladder: asks above the spread, bids below, each row with a cumulative depth bar. |
+| `Parallax3D` | A pointer-driven depth container. It sets `--px` and `--py` (−1 to 1) on the root as the pointer moves; child elements marked `.ezm-parallax-3d__layer` with a `--depth` value move at different rates. |
+| `PriceFlash` | A mono price that flashes green when it rises and gold when it falls. |
+| `PriceTicker` | A scrolling strip of live prices: symbol, mono value and signed delta, in a bordered band on `surface`. |
+| `ProductIcon` | Renders one of the ready-product app-icon tiles from `assets/products/` as an `<img>`. |
+| `Reveal` | Wraps children in a div that fades and rises into view the first time it scrolls into the viewport: the JS fallback for browsers without `animation-timeline` support (the CSS-only version is `.ezm-scroll-reveal` in `assets/motion/ezymap-motion-scroll.css`). |
+| `RiskMeter` | A half-circle gauge from 0 to 100 with the number in the middle. |
+| `SegmentedControl` | Single-select segmented control with radiogroup semantics. |
+| `SessionClock` | A 24-hour UTC strip showing which forex sessions are open, with a gold marker for the current time. |
+| `SignalFlag` | A status flag for a trading signal: the dot shows the state, pulsing while a trade runs, blinking while it waits for entry and holding still once closed. |
 | `Skeleton` | A loading placeholder with the shimmer sweep: one block or a stack of text-line bars. |
-| `Sparkline` | import "@ezymap/design-system/components/bundle.css"; |
-| `StatTile` | import "@ezymap/design-system/components/bundle.css"; |
-| `Tilt` | import "@ezymap/design-system/components/bundle.css"; |
-| `TradeCard` | import "@ezymap/design-system/components/bundle.css"; |
+| `Sparkline` | An inline trend line with a soft area fill and an end dot. The line draws itself on mount. |
+| `StatTile` | A mono data readout on a brushed-metal tile: label, value and an optional delta line. |
+| `Tabs` | Tab strip with roving tabindex and arrow-key navigation. |
+| `Tilt` | A wrapper that tilts its child in 3D toward the pointer and adds a soft glare that follows the cursor. The trending card treatment for product tiles and key panels. |
+| `TradeCard` | A signal card: pair, side, entry, stop loss, take-profit levels and risk-to-reward. |
 
 States every interactive element must show: hover, focus-visible (2px ring in
 `--ring`), pressed, disabled (50% opacity), loading (Skeleton, not a spinner).

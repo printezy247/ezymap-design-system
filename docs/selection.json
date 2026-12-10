@@ -2,7 +2,7 @@
   "name": "EzyMap design system selection guide",
   "version": "1.0.0",
   "generatedBy": "scripts/build-selection.mjs",
-  "note": "Source of truth for choosing design-system elements per surface. docs/selection.md is generated from this file by scripts/build-selection.mjs. The MCP tool ezymap_select reads it too.",
+  "note": "Add or edit surfaces here, then run node scripts/build-selection.mjs to regenerate docs/selection.md.",
   "invariants": [
     {
       "name": "brand",
@@ -29,112 +29,417 @@
     {
       "id": "web-page",
       "label": "Web page (marketing / docs)",
-      "ground": ["light #ffffff", "data-theme=\"light\""],
-      "type": [".hero display headings", ".body copy", ".eyebrow mono"],
-      "colours": ["primary action and links", "accent at most 20% premium callouts", "body-text", "muted-foreground"],
-      "components": ["Button", "Card", "GlowCard (one per view)", "HeroPill", "Marquee", "EzyMapLogo"],
-      "motion": ["ezm-scroll-reveal", "ezm-scroll-stagger", "ezm-rise", "ezm-blur-in", "ezm-underline"],
-      "assets": ["assets/logos/ezymap-3d-horizontal-on-light.svg", "assets/products/* (product icons)"],
-      "references": ["docs/index.html", "docs/brand-brief.md"]
+      "ground": [
+        "light #ffffff",
+        "data-theme=\"light\""
+      ],
+      "type": [
+        ".hero display headings",
+        ".body copy",
+        ".eyebrow mono"
+      ],
+      "colours": [
+        "primary action and links",
+        "accent at most 20% premium callouts",
+        "body-text",
+        "muted-foreground"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "GlowCard (one per view)",
+        "HeroPill",
+        "Marquee",
+        "EzyMapLogo",
+        "Badge (status chips only)"
+      ],
+      "motion": [
+        "ezm-scroll-reveal",
+        "ezm-scroll-stagger",
+        "ezm-rise",
+        "ezm-blur-in",
+        "ezm-underline"
+      ],
+      "assets": [
+        "assets/logos/ezymap-3d-horizontal-on-light.svg",
+        "assets/products/* (product icons)"
+      ],
+      "references": [
+        "docs/index.html",
+        "docs/brand-brief.md"
+      ]
     },
     {
       "id": "desk-ui",
       "label": "Trading desk / live app UI",
-      "ground": ["light #ffffff", "data-theme=\"light\""],
-      "type": [".price mono tabular for numbers", ".label-caps for stat labels"],
-      "colours": ["market-up #0f7a4a", "market-down #765919 (never red)", "feed-live / feed-delayed / feed-offline", "selected-bg", "control-border", "ring"],
-      "components": ["PriceTicker", "OrderBook", "HeatGrid", "DeltaBadge", "FeedStatus", "LiveBadge", "SignalFlag", "SessionClock", "RiskMeter", "CandleStrip", "StatTile", "TradeCard", "Skeleton"],
-      "motion": ["ezm-live-ping", "ezm-tick-up", "ezm-tick-down", "ezm-progress-ring", "ezm-shimmer"],
+      "ground": [
+        "light #ffffff",
+        "data-theme=\"light\""
+      ],
+      "type": [
+        ".price mono tabular for numbers",
+        ".label-caps for stat labels"
+      ],
+      "colours": [
+        "market-up #0f7a4a",
+        "market-down #765919 (never red)",
+        "feed-live / feed-delayed / feed-offline",
+        "selected-bg",
+        "control-border",
+        "ring"
+      ],
+      "components": [
+        "PriceTicker",
+        "OrderBook",
+        "HeatGrid",
+        "DeltaBadge",
+        "FeedStatus",
+        "LiveBadge",
+        "SignalFlag",
+        "SessionClock",
+        "RiskMeter",
+        "CandleStrip",
+        "StatTile",
+        "TradeCard",
+        "Skeleton",
+        "Badge",
+        "Input",
+        "Dialog",
+        "Tabs",
+        "SegmentedControl",
+        "EmptyState",
+        "ErrorState",
+        "DataTable"
+      ],
+      "motion": [
+        "ezm-live-ping",
+        "ezm-tick-up",
+        "ezm-tick-down",
+        "ezm-progress-ring",
+        "ezm-shimmer"
+      ],
       "assets": [],
-      "references": ["docs/desk.html", "docs/brand-brief.md"]
+      "references": [
+        "docs/desk.html",
+        "docs/brand-brief.md",
+        "apps/... (ezymap-live control desk, reference project)"
+      ]
     },
     {
       "id": "telegram-post",
       "label": "Telegram feed post (static)",
-      "ground": ["light #ffffff on every poster"],
-      "type": ["display headline at least 64px", "mono labels at least 12px", "label sizes at least 33px on 1:1 card text"],
-      "colours": ["primary green accents", "accent gold for gold or price themes", "market-down = gold with a sign"],
+      "ground": [
+        "light #ffffff on every poster"
+      ],
+      "type": [
+        "display headline at least 64px",
+        "mono labels at least 12px",
+        "label sizes at least 33px on 1:1 card text"
+      ],
+      "colours": [
+        "primary green accents",
+        "accent gold for gold or price themes",
+        "market-down = gold with a sign"
+      ],
       "components": [],
       "motion": [],
-      "assets": ["assets/logos/ezymap-3d-mark.svg (gem mark)", "assets/3d/mascot-poster.png", "assets/telegram/fomc-mascot-cutout.png"],
-      "references": ["assets/telegram/README.md"]
+      "assets": [
+        "assets/logos/ezymap-3d-mark.svg (gem mark)",
+        "assets/3d/mascot-poster.png",
+        "assets/telegram/fomc-mascot-cutout.png"
+      ],
+      "references": [
+        "assets/telegram/README.md",
+        "docs/telegram-cards.html (bot message cards)"
+      ]
     },
     {
       "id": "social-image",
       "label": "Social image (OG / banner)",
-      "ground": ["light #ffffff"],
-      "type": ["Clash Display headline", "General Sans body"],
-      "colours": ["one green element", "at most one gold accent"],
+      "ground": [
+        "light #ffffff"
+      ],
+      "type": [
+        "Clash Display headline",
+        "General Sans body"
+      ],
+      "colours": [
+        "one green element",
+        "at most one gold accent"
+      ],
       "components": [],
       "motion": [],
-      "assets": ["assets/social/banner-og-1200x630.png pattern"],
-      "references": ["DESIGN.md section 9 image prompt"]
+      "assets": [
+        "assets/social/banner-og-1200x630.png pattern"
+      ],
+      "references": [
+        "DESIGN.md section 9 image prompt"
+      ]
     },
     {
       "id": "video",
       "label": "Video frame / sequence (16:9 or 9:16)",
-      "ground": ["light stage #ffffff or #f5f7f5"],
-      "type": ["minimal on-screen type", ".price for numbers"],
-      "colours": ["green leads", "gold accent", "keep text outside the capture"],
-      "components": ["HudFrame", "GridFloor", "CandleStrip (set dressing)"],
-      "motion": ["ezm-scene (studio: stack, scan, relay)", "ezm-candle-rise", "ezm-spotlight", "ezm-kenburns", "ezm-pan", "ezm-parallax"],
-      "assets": ["assets/3d/ezymap-signal-stack.obj + .mtl", "assets/3d/ezymap-range-gate.obj + .mtl", "assets/3d/ezymap-set-3-orbit-globe.obj + .mtl", "assets/3d/mascot.glb"],
-      "references": ["docs/studio.md (frame links and 30fps capture recipe)"]
+      "ground": [
+        "light stage #ffffff or #f5f7f5"
+      ],
+      "type": [
+        "minimal on-screen type",
+        ".price for numbers"
+      ],
+      "colours": [
+        "green leads",
+        "gold accent",
+        "keep text outside the capture"
+      ],
+      "components": [
+        "HudFrame",
+        "GridFloor",
+        "CandleStrip (set dressing)"
+      ],
+      "motion": [
+        "ezm-scene (studio: stack, scan, relay)",
+        "ezm-candle-rise",
+        "ezm-spotlight",
+        "ezm-kenburns",
+        "ezm-pan",
+        "ezm-parallax"
+      ],
+      "assets": [
+        "assets/3d/ezymap-signal-stack.obj + .mtl",
+        "assets/3d/ezymap-range-gate.obj + .mtl",
+        "assets/3d/ezymap-set-3-orbit-globe.obj + .mtl",
+        "assets/3d/mascot.glb"
+      ],
+      "references": [
+        "docs/studio.md (frame links and 30fps capture recipe)",
+        "video-system 05-templates/ds-elements/README.md (element map, reference project)"
+      ]
     },
     {
       "id": "3d-scene",
       "label": "3D scene (web embed)",
-      "ground": ["light stage", "ezm-stage class"],
+      "ground": [
+        "light stage",
+        "ezm-stage class"
+      ],
       "type": [],
-      "colours": ["gold mascot body", "green accents"],
-      "components": ["Parallax3D", "Carousel3D", "Coin3D", "Tilt"],
-      "motion": ["ezm-3d-turn", "ezm-orbit-3d", "ezm-float-3d", "ezm-parallax-3d", "ezm-depth"],
-      "assets": ["assets/3d/*.obj + .mtl pairs", "assets/3d/mascot.glb"],
-      "references": ["docs/studio.md", "assets/3d/preview.html"]
+      "colours": [
+        "gold mascot body",
+        "green accents"
+      ],
+      "components": [
+        "Parallax3D",
+        "Carousel3D",
+        "Coin3D",
+        "Tilt"
+      ],
+      "motion": [
+        "ezm-3d-turn",
+        "ezm-orbit-3d",
+        "ezm-float-3d",
+        "ezm-parallax-3d",
+        "ezm-depth"
+      ],
+      "assets": [
+        "assets/3d/*.obj + .mtl pairs",
+        "assets/3d/mascot.glb"
+      ],
+      "references": [
+        "docs/studio.md",
+        "assets/3d/preview.html"
+      ]
     },
     {
       "id": "pdf",
       "label": "PDF page (A4)",
-      "ground": ["light white ground"],
-      "type": [".section-title 30px", ".body copy"],
-      "colours": ["accent gold callouts only", "border rules"],
+      "ground": [
+        "light white ground"
+      ],
+      "type": [
+        ".section-title 30px",
+        ".body copy"
+      ],
+      "colours": [
+        "accent gold callouts only",
+        "border rules"
+      ],
       "components": [],
       "motion": [],
-      "assets": ["framed 3D still as an image, never behind text"],
-      "references": ["DESIGN.md section 9 PDF prompt"]
+      "assets": [
+        "framed 3D still as an image, never behind text"
+      ],
+      "references": [
+        "DESIGN.md section 9 PDF prompt"
+      ]
     },
     {
       "id": "office-deck",
       "label": "Office deck (.pptx)",
-      "ground": ["white ground"],
-      "type": ["forest-green #0f7a4a headings"],
-      "colours": ["gold only for premium callouts"],
+      "ground": [
+        "white ground"
+      ],
+      "type": [
+        "forest-green #0f7a4a headings"
+      ],
+      "colours": [
+        "gold only for premium callouts"
+      ],
       "components": [],
       "motion": [],
-      "assets": ["assets/products/* 256px PNG renders"],
-      "references": ["DESIGN.md section 9 office prompt"]
+      "assets": [
+        "assets/products/* 256px PNG renders"
+      ],
+      "references": [
+        "DESIGN.md section 9 office prompt"
+      ]
     },
     {
       "id": "chat-assets",
       "label": "Chat wallpaper / chat assets",
-      "ground": ["per asset; profile and banner stay light"],
+      "ground": [
+        "per asset; profile and banner stay light"
+      ],
       "type": [],
-      "colours": ["gem gold", "green orbit"],
+      "colours": [
+        "gem gold",
+        "green orbit"
+      ],
       "components": [],
       "motion": [],
-      "assets": ["assets/telegram/banner-telegram-1280x320", "assets/telegram/chat-wallpaper-1440x2560"],
-      "references": ["assets/telegram/README.md"]
+      "assets": [
+        "assets/telegram/banner-telegram-1280x320",
+        "assets/telegram/chat-wallpaper-1440x2560"
+      ],
+      "references": [
+        "assets/telegram/README.md"
+      ]
     },
     {
       "id": "email",
       "label": "Email / static export",
-      "ground": ["light #ffffff"],
-      "type": ["system-ui fallback stack"],
-      "colours": ["inline light-token hexes"],
+      "ground": [
+        "light #ffffff"
+      ],
+      "type": [
+        "system-ui fallback stack"
+      ],
+      "colours": [
+        "inline light-token hexes"
+      ],
       "components": [],
       "motion": [],
-      "assets": ["assets/logos/ezymap-3d-horizontal-on-light.svg"],
-      "references": ["docs/brand-brief.md"]
+      "assets": [
+        "assets/logos/ezymap-3d-horizontal-on-light.svg"
+      ],
+      "references": [
+        "docs/brand-brief.md"
+      ]
+    },
+    {
+      "id": "saas-app",
+      "label": "SaaS app (printezy.money marketing + account)",
+      "ground": [
+        "light #ffffff",
+        ".ezm-light scope, data-theme=\"light\""
+      ],
+      "type": [
+        ".hero display headings",
+        ".body copy",
+        ".price mono for prices and meter readings"
+      ],
+      "colours": [
+        "primary action and links",
+        "accent gold for premium callouts only",
+        "destructive for destructive actions",
+        "pricing uses accent-foreground on gold"
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "Badge",
+        "Input",
+        "Dialog",
+        "Tabs",
+        "DataTable",
+        "EmptyState",
+        "ErrorState",
+        "Skeleton",
+        "Marquee (ticker strip)",
+        "EzyMapLogo"
+      ],
+      "motion": [
+        "ezm-scroll-reveal",
+        "ezm-rise",
+        "ezm-underline"
+      ],
+      "assets": [
+        "assets/logos/ezymap-3d-horizontal-on-light.svg",
+        "assets/products/*"
+      ],
+      "references": [
+        "docs/index.html",
+        "docs/voice.html"
+      ]
+    },
+    {
+      "id": "worksheet",
+      "label": "Worksheet / print lesson (A4 HTML to PDF)",
+      "ground": [
+        "light white paper",
+        "print-color-adjust: exact",
+        "A4 210x296mm sections, page-break after"
+      ],
+      "type": [
+        ".section-title 30px display",
+        ".body 16px copy",
+        ".price mono for levels and figures",
+        "11pt print body"
+      ],
+      "colours": [
+        "primary green rules and step numbers",
+        "accent gold for caution callouts and reference levels",
+        "status-stop red for hard stops only",
+        "grid-line for chart plots"
+      ],
+      "components": [
+        "Callout",
+        "NumberedSteps",
+        "ChecklistRow",
+        "HudFrame (decision panel)",
+        "StatTile (readout)",
+        "RiskMeter",
+        "TradeCard (quote card)"
+      ],
+      "motion": [],
+      "assets": [
+        "framed 3D still as an image, never behind text"
+      ],
+      "references": [
+        "docs/index.html#comp-Callout",
+        "docs/telegram-cards.html"
+      ]
+    },
+    {
+      "id": "telegram-card",
+      "label": "Telegram bot message card (text, no CSS)",
+      "ground": [
+        "reader's Telegram theme; structure carries the identity"
+      ],
+      "type": [
+        "bold headers, sentence case",
+        "monospace level blocks",
+        "no display faces"
+      ],
+      "colours": [
+        "side badge semantics only: long green, short status-stop red, watching gold",
+        "no other colour roles"
+      ],
+      "components": [],
+      "motion": [],
+      "assets": [],
+      "references": [
+        "docs/telegram-cards.html"
+      ]
     }
   ]
 }

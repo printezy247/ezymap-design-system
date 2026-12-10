@@ -68,6 +68,12 @@
       "description": "EzyMap voice and tone: two registers (calm desk for the site, casual Manglish for Telegram), the mapping post format, casing, numbers and emoji rules, with real copy to model."
     },
     {
+      "file": "docs/telegram-cards.html",
+      "url": "/docs/telegram-cards.html",
+      "title": "Telegram cards · EzyMap",
+      "description": "Telegram message-card patterns for the EzyMap bots: headers, level blocks, meters, sparklines, badges, provenance stamps and disclaimers, mapped to the design-system tokens and voice."
+    },
+    {
       "file": "docs/handoff.html",
       "url": "/docs/handoff.html",
       "title": "Agent handoff · EzyMap",

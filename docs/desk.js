@@ -21,6 +21,8 @@ function render() {
 }
 for(const id of ['asset','signal','order']) $(id).onchange=render;
 $('clear').onclick=()=>{ $('asset').selectedIndex=$('signal').selectedIndex=0; render(); $('asset').focus(); };
-const theme=$('theme'); theme.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark');
-theme.onclick=()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;theme.setAttribute('aria-pressed',next==='dark');try{localStorage.setItem('ezymap-desk-theme',next)}catch{}};
+const theme=$('theme');
+function paintTheme(){const dark=document.documentElement.dataset.theme==='dark';theme.setAttribute('aria-pressed',dark);theme.textContent=dark?'Light mode':'Dark mode'}
+paintTheme();
+theme.onclick=()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;paintTheme();try{localStorage.setItem('ezymap-desk-theme',next)}catch{}};
 render();
