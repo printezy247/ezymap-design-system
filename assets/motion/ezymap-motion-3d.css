@@ -157,7 +157,7 @@
 
 /* Moving gold gradient, for premium buttons and badges. */
 .ezm-gold-flow {
-  background-image: linear-gradient(100deg, #8f7024 0%, #e0bc63 30%, #f7e3a0 50%, #e0bc63 70%, #8f7024 100%);
+  background-image: linear-gradient(100deg, #a28132 0%, #e0bc63 30%, #f7e3a0 50%, #e0bc63 70%, #a28132 100%);
   background-size: 250% 100%;
   color: #0a0c0b;
   animation: ezm-gold-flow 6s linear infinite;

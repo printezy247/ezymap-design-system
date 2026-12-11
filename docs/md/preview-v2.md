@@ -8,7 +8,7 @@ Canonical: https://printezy247.github.io/ezymap-design-system/preview-v2.html
 
 # Design system v2.7.0 
 
- EzyMap-only brand. Four new components (LiveBadge, Marquee, Skeleton, GlowCard), spring easings and an agent surface — llms.txt + a zero-dep MCP server — on top of the v2/v3 motion and 3D layers.
+ EzyMap-only brand. Four new components (LiveBadge, Marquee, Skeleton, GlowCard), spring easings and an agent surface · llms.txt + a zero-dep MCP server · on top of the v2/v3 motion and 3D layers.
 
  31 components · Apple-inspired language 
  11 products ×4 variants 
@@ -21,7 +21,7 @@ Canonical: https://printezy247.github.io/ezymap-design-system/preview-v2.html
 
 ## Colour
 
- Key tokens from tokens/tokens.json — green leads, gold accents, white type on near-black.
+ Key tokens from tokens/tokens.json · green leads, gold accents, white type on near-black.
 
  Foundations
 
@@ -96,7 +96,7 @@ Canonical: https://printezy247.github.io/ezymap-design-system/preview-v2.html
 
 ## Logo family
 
- EzyMap gem only — EzyAI and Macro Desk retired. New: animated mark, light app icon, line mark, stacked-on-light.
+ EzyMap gem only · EzyAI and Macro Desk retired. New: animated mark, light app icon, line mark, stacked-on-light.
 
  Brand · new in v2.3
 
@@ -108,6 +108,6 @@ Canonical: https://printezy247.github.io/ezymap-design-system/preview-v2.html
 
 ## Product variants
 
- Every product ships four variants — base, animated (float + orbit ring), extrude (3D depth) and glass — as SVG plus a 256px PNG. Macro Bot's animated tile is hand-tuned.
+ Every product ships four variants · base, animated (float + orbit ring), extrude (3D depth) and glass · as SVG plus a 256px PNG. Macro Bot's animated tile is hand-tuned.
 
- EzyMap design system v2.7.0 — preview sheet · proprietary
+ EzyMap design system v2.7.0 · preview sheet · proprietary

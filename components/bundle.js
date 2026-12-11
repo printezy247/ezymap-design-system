@@ -31,7 +31,7 @@
       props.children);
   }
 
-  var STATUS_COLOR = { pending: "#c9a13a", running: "#2fbf71", tp: "#2fbf71", be: "#8b948f", sl: "#d9534f", cancelled: "#8b948f" };
+  var STATUS_COLOR = { pending: "var(--accent)", running: "var(--market-up)", tp: "var(--market-up)", be: "var(--status-neutral)", sl: "var(--status-stop)", cancelled: "var(--status-neutral)" };
   var STATUS_LABEL = { pending: "Waiting", running: "Running", tp: "Target", be: "Break-even", sl: "Stopped", cancelled: "Cancelled" };
   function SignalFlag(props) {
     var s = props.status || "pending";
@@ -913,6 +913,7 @@
   TextReveal.displayName = "TextReveal";
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
   function CountUp(props) {
+    var from = props.from == null ? 0 : props.from;
     var st = React.useState(props.value), shown = st[0], setShown = st[1];
     React.useEffect(function () {
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -921,13 +922,13 @@
       var raf = 0, start = performance.now();
       var step = function (now) {
         var t = Math.min(1, (now - start) / duration);
-        setShown(props.from + (props.value - props.from) * easeOut(t));
+        setShown(from + (props.value - from) * easeOut(t));
         if (t < 1) raf = requestAnimationFrame(step);
       };
-      setShown(props.from);
+      setShown(from);
       raf = requestAnimationFrame(step);
       return function () { cancelAnimationFrame(raf); };
-    }, [props.value, props.from, props.duration]);
+    }, [props.value, from, props.duration]);
     var decimals = props.decimals || 0;
     var text = props.group === false ? shown.toFixed(decimals) : shown.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     return h("span", { className: cx("ezm-count", props.className), style: { fontVariantNumeric: "tabular-nums" } },

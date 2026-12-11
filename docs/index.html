@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
+<!-- impeccable-disable tight-leading -- The generated type table intentionally renders the canonical token line heights. -->
+<!-- impeccable-disable repeating-stripes-gradient -- The repeating motion texture is a labeled specimen in the motion catalog. -->
+<!-- impeccable-disable gradient-text, codex-grid-background -- The linked motion pack intentionally documents text shimmer and a HUD grid here. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../assets/logos/ezymap-3d-favicon.svg">
@@ -12,6 +15,10 @@
 <style>
   html { scroll-behavior: smooth; }
   body { line-height: 1.6; }
+  p { text-wrap: pretty; }
+  h1, h2 { text-wrap: balance; }
+  .block > p { max-width: 62ch; }
+  li { text-wrap: pretty; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-4); }
   header.top { border-bottom: 1px solid var(--border); background: var(--surface); }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; padding-top: var(--space-4); padding-bottom: var(--space-4); }
@@ -20,7 +27,7 @@
   nav a:hover, nav a:focus-visible { color: var(--primary); }
   section.block { padding: var(--space-20) 0 var(--space-12); border-bottom: 1px solid var(--border); }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; margin: 0; color: var(--foreground); }
-  h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.08; font-weight: 500; letter-spacing: -.022em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.3; font-weight: 500; letter-spacing: -.022em; }
   h2 { font-size: 30px; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; margin: 8px 0 var(--space-3); }
   h3 { font-size: 20px; font-weight: 600; margin: var(--space-8) 0 var(--space-4); }
   .intro { padding: var(--space-20) 0 var(--space-12); }
@@ -29,6 +36,7 @@
   .swatches { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .sw { border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; background: var(--surface); }
   .sw .chip { height: 72px; border-bottom: 1px solid var(--border); background: var(--surface-quiet); }
+  #motion .chip, #depth .chip { padding-left: 12px; padding-right: 12px; }
   .sw .chip i { display: block; height: 100%; }
   .sw .meta { padding: 10px 12px; }
   .sw b { display: block; font-size: 14px; color: var(--foreground); }
@@ -51,7 +59,7 @@
   .gr i { display: block; height: 72px; border-radius: var(--radius-lg); border: 1px solid var(--border); }
   .gr span { display: block; margin-top: 8px; }
   .comp { margin-bottom: var(--space-8); }
-  .comp .stage { border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--surface); padding: var(--space-6); }
+  .comp .stage { padding: var(--space-4) 0; overflow-wrap: anywhere; }
   .comp .stage .ezm-row { padding: 8px 0; }
   .comp p.note { color: var(--muted-foreground); font-size: 14px; margin: 8px 0 0; }
   .logos { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
@@ -60,8 +68,6 @@
   #logos .art:has(img:is([src*="-white"], [src*="on-dark"], [src*="horizontal-dark"], [src*="horizontal-animated"], [src*="-ghost"])),
   #logos:has(#dark-proofs:checked) .art:not(.light, :has(img[src*="-black"])) { background:#0a0c0b; }
   .logo .cap { background: var(--surface-quiet); }
-  .swatches .chip { background: repeating-conic-gradient(var(--surface-elevated) 0 25%, white 0 50%) 0 0 / 16px 16px; }
-  .comp .stage { background: var(--surface-quiet); overflow-wrap: anywhere; }
   .bar { max-width: 100%; }
   .logo .art img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .logo .cap { padding: 10px 12px; border-top: 1px solid var(--border); }
@@ -188,11 +194,11 @@
 
   <section class="block" id="principles"><p class="eyebrow" style="color:var(--primary);margin:0">Principles</p><h2>Five rules the system never breaks</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px">
-      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><span style="font:700 11px var(--font-mono);letter-spacing:.14em;color:var(--primary)">01</span><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">One brand, one source</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">EzyMap is the only brand, and every value starts in <code>tokens/tokens.json</code>. Generated files are never edited by hand.</p></div>
-      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><span style="font:700 11px var(--font-mono);letter-spacing:.14em;color:var(--primary)">02</span><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Green leads, gold accents</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Gold never takes focus or actions. Red (<code>status-stop</code>) appears only in SignalFlag, always with a label.</p></div>
-      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><span style="font:700 11px var(--font-mono);letter-spacing:.14em;color:var(--primary)">03</span><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Calm, precise, premium</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Depth comes from glass, metal gradients and offset-copy 3D: never from noise or heavy shadows.</p></div>
-      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><span style="font:700 11px var(--font-mono);letter-spacing:.14em;color:var(--primary)">04</span><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Accessible by default</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Contrast-checked pairs, visible focus rings, reduced-motion fallbacks, and content that stays visible without JS.</p></div>
-      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><span style="font:700 11px var(--font-mono);letter-spacing:.14em;color:var(--primary)">05</span><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Honest data</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Every price and status in a mockup is a labelled sample. Returns are never promised.</p></div>
+      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">One brand, one source</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">EzyMap is the only brand, and every value starts in <code>tokens/tokens.json</code>. Generated files are never edited by hand.</p></div>
+      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Green leads, gold accents</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Gold never takes focus or actions. Red (<code>status-stop</code>) appears only in SignalFlag, always with a label.</p></div>
+      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Calm, precise, premium</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Depth comes from glass, metal gradients and offset-copy 3D: never from noise or heavy shadows.</p></div>
+      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Accessible by default</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Contrast-checked pairs, visible focus rings, reduced-motion fallbacks, and content that stays visible without JS.</p></div>
+      <div style="padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)"><h3 style="font:600 18px var(--font-display);margin:8px 0 6px">Honest data</h3><p style="margin:0;color:var(--body-text);font-size:14px;line-height:1.5">Every price and status in a mockup is a labelled sample. Returns are never promised.</p></div>
     </div>
     <p class="lede" style="margin-top:24px">The full contract is <code>DESIGN.md</code> · wording is <a href="voice.html">voice and tone</a> · hard rules are in the repository README.</p>
   </section>
@@ -224,7 +230,7 @@
     <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-breathe" style="width:56px;height:56px;border-radius:14px;background:var(--gradient-green);border:1px solid var(--border)"></div></div><div class="meta"><b>ezm-breathe</b><code>.ezm-breathe</code><p>Gentle scale pulse for hero objects.</p></div></div>
     <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center;position:relative"><div class="ezm-orbit" style="width:72px;height:72px;position:relative"><span style="position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:99px;background:var(--accent)"></span></div></div><div class="meta"><b>ezm-orbit</b><code>.ezm-orbit</code><p>Rotating wrapper; child orbits the centre.</p></div></div>
     <div class="sw"><div class="chip ezm-tilt" style="height:120px;display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:16px;background:var(--gradient-metal);border:1px solid var(--accent)"></div></div><div class="meta"><b>ezm-tilt</b><code>.ezm-tilt</code><p>CSS-only 3D hover tilt. Pointer-tracked version is the Tilt component.</p></div></div>
-    <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><span class="ezm-text-shimmer hero" style="font-size:26px">live <span class="display-accent">signals</span></span></div><div class="meta"><b>ezm-text-shimmer</b><code>.ezm-text-shimmer</code><p>Gradient sweep for one accent word.</p></div></div>
+    <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><span class="ezm-text-shimmer hero" data-impeccable-ignore="gradient-text" style="font-size:26px">live <span class="display-accent">signals</span></span></div><div class="meta"><b>ezm-text-shimmer</b><code>.ezm-text-shimmer</code><p>Gradient sweep for one accent word.</p></div></div>
     <div class="sw"><div class="chip ezm-pan" style="height:120px;background:linear-gradient(120deg,var(--primary),var(--accent),var(--primary))"></div><div class="meta"><b>ezm-pan</b><code>.ezm-pan</code><p>Slow gradient drift on premium surfaces.</p></div></div>
     <div class="sw"><div class="chip ezm-scan" style="height:120px;display:flex;align-items:center;justify-content:center"><span class="mono" style="color:var(--body-text)">HUD scan</span></div><div class="meta"><b>ezm-scan</b><code>.ezm-scan</code><p>Sheen sweep for live panels.</p></div></div>
     <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><img src="../assets/logos/ezymap-mark-animated-orbit.svg" alt="Animated orbit EzyMap mark" style="height:88px;width:auto" width="512" height="512"></div><div class="meta"><b>ezm-mark-animated-orbit</b><code>assets/logos/ezymap-mark-animated-orbit.svg</code><p>Gem floats while a gold ring rotates. New 3D variant.</p></div></div>
@@ -244,7 +250,7 @@
     <div class="sw"><div class="chip ezm-stage" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-3d-wobble" style="width:56px;height:56px;border-radius:14px;background:var(--gradient-green);border:1px solid var(--border)"></div></div><div class="meta"><b>ezm-3d-wobble</b><code>.ezm-3d-wobble</code><p>Slow X/Y wobble with a small lift for hero objects.</p></div></div>
     <div class="sw"><div class="chip ezm-stage" style="height:120px;display:flex;align-items:center;justify-content:center"><div style="position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center"><div class="ezm-ring-3d" style="position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent)"></div><div style="width:32px;height:32px;border-radius:9px;background:var(--gradient-metal);border:1px solid var(--border)"></div></div></div><div class="meta"><b>ezm-ring-3d</b><code>.ezm-ring-3d</code><p>Tilted orbit ring spinning around a centre object.</p></div></div>
     <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-flip" tabindex="0" role="group" aria-label="Flip card demo" style="position:relative;width:120px;height:72px"><div class="ezm-flip__inner" style="position:relative;width:100%;height:100%"><div class="ezm-flip__face" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--border);background:var(--surface-elevated)"><span class="mono">front</span></div><div class="ezm-flip__face ezm-flip__back" style="display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--accent);color:var(--accent-foreground)"><span style="font:500 12px var(--font-mono);color:inherit">back</span></div></div></div></div><div class="meta"><b>ezm-flip</b><code>.ezm-flip</code><p>3D card flip on hover or keyboard focus.</p></div></div>
-    <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-depth" tabindex="0" role="group" aria-label="Depth lift demo" style="width:120px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--surface-elevated);border:1px solid var(--border)"><span class="mono">hover</span></div></div><div class="meta"><b>ezm-depth</b><code>.ezm-depth</code><p>Lifts toward the viewer on hover or focus.</p></div></div>
+    <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-depth" tabindex="0" role="group" aria-label="Depth lift demo" style="padding:0 12px;width:120px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--surface-elevated);border:1px solid var(--border)"><span class="mono">hover</span></div></div><div class="meta"><b>ezm-depth</b><code>.ezm-depth</code><p>Lifts toward the viewer on hover or focus.</p></div></div>
     <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-beam" style="width:120px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--surface-elevated)"><span class="mono">beam</span></div></div><div class="meta"><b>ezm-beam</b><code>.ezm-beam</code><p>Rotating conic border beam.</p></div></div>
     <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-glow" style="width:120px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--surface-elevated);border:1px solid var(--border)"><span class="mono">live</span></div></div><div class="meta"><b>ezm-glow</b><code>.ezm-glow</code><p>Breathing green and gold glow for live surfaces.</p></div></div>
     <div class="sw"><div class="chip" style="height:120px;display:flex;align-items:center;justify-content:center"><div class="ezm-stagger" style="display:flex;gap:8px"><span class="ezm-reveal-3d" style="width:28px;height:52px;border-radius:8px;background:var(--gradient-green)"></span><span class="ezm-reveal-3d" style="width:28px;height:72px;border-radius:8px;background:var(--gradient-green)"></span><span class="ezm-reveal-3d" style="width:28px;height:40px;border-radius:8px;background:var(--gradient-green)"></span><span class="ezm-reveal-3d" style="width:28px;height:64px;border-radius:8px;background:var(--gradient-green)"></span></div></div><div class="meta"><b>ezm-reveal-3d / ezm-stagger</b><code>.ezm-stagger</code><p>Staggered 3D entrance for lists and grids.</p></div></div>
@@ -765,7 +771,7 @@
       controls: [{ kind: "range", prop: "size", label: "size px", min: 48, max: 120, step: 4 }],
       render: function (s) {
         return h("div", { style: { padding: "16px 0", display: "grid", placeItems: "center" } },
-          h(E.Coin3D, { size: s.size }, h("b", { className: "mono", style: { fontSize: Math.round(s.size / 4) } }, "3")));
+          h(E.Coin3D, { size: s.size }, h("b", { className: "mono", style: { fontSize: Math.round(s.size / 4), color: "var(--foreground)", background: "var(--background)", padding: "0 6px", borderRadius: "4px" } }, "3")));
       }
     }),
     demo({

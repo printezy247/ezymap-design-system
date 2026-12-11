@@ -67,7 +67,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 
 /* SignalFlag: .signal-flag */
 .ezm-flag { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-family: var(--font-sans);
-  border: 1px solid color-mix(in srgb, var(--flag) 45%, transparent); background: color-mix(in srgb, var(--flag) 12%, transparent); color: var(--flag); }
+  border: 1px solid color-mix(in srgb, var(--flag) 45%, transparent); background: color-mix(in srgb, var(--flag) 4%, transparent); color: var(--flag); }
 .ezm-flag::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; box-shadow: 0 0 0 0 currentColor; }
 .ezm-flag[data-pulse="running"]::before { animation: ezm-sig-pulse 1800ms ease-out infinite; }
 .ezm-flag[data-pulse="pending"]::before { animation: ezm-sig-blink 2400ms ease-in-out infinite; }
@@ -103,7 +103,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .ezm-logo-anim .ezm-logo-float { animation: ezm-float var(--duration-slow) var(--ease-standard) infinite; transform-box: view-box; transform-origin: center; }
 @keyframes ezm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-.ezm-ticker { border-block: 1px solid var(--border); background: var(--surface); padding: 10px 0; }
+.ezm-ticker { border-block: 1px solid var(--border); background: var(--surface); padding: 10px 12px; }
 .ezm-ticker__item { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 var(--space-4); white-space: nowrap; }
 .ezm-ticker__symbol { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted-foreground); }
 .ezm-ticker__value { font-family: var(--font-mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--foreground); }
@@ -257,7 +257,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
   background: var(--gradient-metal); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 10px rgba(0,0,0,0.3); }
 .ezm-sessions__row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 52px; align-items: center; gap: 12px; }
 .ezm-sessions__name { font-size: 13px; font-weight: 600; color: var(--foreground); }
-.ezm-sessions__hours { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+.ezm-sessions__hours { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
 .ezm-sessions__track { position: relative; height: 8px; overflow: hidden; border-radius: 9999px; background: var(--surface-elevated); }
 .ezm-sessions__seg { position: absolute; top: 0; bottom: 0; left: calc(var(--l) * 100%); width: calc(var(--w) * 100%); background: color-mix(in srgb, var(--muted-foreground) 55%, transparent); }
 .ezm-sessions__row[data-open="true"] .ezm-sessions__seg { background: var(--market-up); }
@@ -395,11 +395,11 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .ezm-table__empty .ezm-state { border: 0; background: transparent; }
 
 /* Worksheet: callout, numbered steps, checklist row. Print-safe: counters and rules are CSS. */
-.ezm-callout { border: 1px solid var(--border); border-inline-start: 3px solid var(--primary); border-radius: var(--radius-md);
+.ezm-callout { border: 1px solid var(--border); border-color: var(--primary); border-radius: var(--radius-md);
   background: var(--surface-quiet); padding: var(--space-4) var(--space-5); margin: var(--space-4) 0; }
-.ezm-callout[data-tone="warning"] { border-inline-start-color: var(--accent); }
-.ezm-callout[data-tone="danger"] { border-inline-start-color: var(--destructive); }
-.ezm-callout[data-tone="neutral"] { border-inline-start-color: var(--muted-foreground); }
+.ezm-callout[data-tone="warning"] { border-color: var(--accent); }
+.ezm-callout[data-tone="danger"] { border-color: var(--destructive); }
+.ezm-callout[data-tone="neutral"] { border-color: var(--muted-foreground); }
 .ezm-callout__title { margin: 0 0 4px; font: 600 14px/20px var(--font-sans); color: var(--foreground); }
 .ezm-callout__body { font-size: 14px; line-height: 21px; color: var(--body-text); }
 .ezm-callout__body > :first-child { margin-top: 0; }

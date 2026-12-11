@@ -25,23 +25,18 @@ Understand the signal.
 
 ## Five rules the system never breaks
 
- 01 
 ### One brand, one source
  EzyMap is the only brand, and every value starts in tokens/tokens.json . Generated files are never edited by hand.
 
- 02 
 ### Green leads, gold accents
  Gold never takes focus or actions. Red ( status-stop ) appears only in SignalFlag, always with a label.
 
- 03 
 ### Calm, precise, premium
  Depth comes from glass, metal gradients and offset-copy 3D: never from noise or heavy shadows.
 
- 04 
 ### Accessible by default
  Contrast-checked pairs, visible focus rings, reduced-motion fallbacks, and content that stays visible without JS.
 
- 05 
 ### Honest data
  Every price and status in a mockup is a labelled sample. Returns are never promised.
 

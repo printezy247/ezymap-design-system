@@ -100,7 +100,7 @@ Components live in `components/react/`; props are typed in `components/index.d.t
 | `Badge` | Generic status pill in five tones and three fills. |
 | `Book3D` | A standing book in 3D: a cover plate over a back plate, tilting open on hover. |
 | `Button` | A bevelled glass button: `primary` is green glass for the one action the view is for, `outline` is gold glass for the secondary path, and `ghost` is plain text for tertiary links. |
-| `Callout` | Callout panel with a left rule: a rule, definition or caution that must not be missed. |
+| `Callout` | A panel with a coloured border for a rule, definition or caution. |
 | `CandleStrip` | A mini candlestick chart. Up candles are `market-up` green, down candles `market-down` gold. Candles rise in one after another on mount. |
 | `Card` | A brushed-metal panel (`gradient-metal`, `border` hairline, `shadow-glass`) that gives every content block its 3D depth. |
 | `CardStack` | An Apple-style 3D deck of glass cards: cards sit front to back, and the front one springs up and rotates toward the viewer on hover, revealing the deck behind it. |

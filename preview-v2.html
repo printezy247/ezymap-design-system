@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
+<!-- impeccable-disable gradient-text, codex-grid-background -- The static detector scans unused text shimmer and HUD grid utilities in the linked motion pack. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="./assets/logos/ezymap-3d-favicon.svg">
@@ -16,9 +17,11 @@
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
   section { padding: 48px 0; border-top: 1px solid var(--border); }
   .eyebrow { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--primary); margin: 0 0 10px; }
-  h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.08; font-weight: 500; letter-spacing: -.022em; margin: 0 0 12px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.3; font-weight: 500; letter-spacing: -.022em; margin: 0 0 12px; }
   h2 { font-family: var(--font-display); font-size: 30px; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; margin: 0 0 6px; }
-  .sub { color: var(--body-text); font-size: 15px; max-width: 720px; margin: 0 0 28px; }
+  .sub { color: var(--body-text); font-size: 15px; max-width: 68ch; margin: 0 0 28px; }
   .grid { display: grid; gap: 16px; }
   .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -26,11 +29,11 @@
   @media (max-width: 560px) { .g4, .g3 { grid-template-columns: minmax(0, 1fr); } }
   .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 720px) { .g2 { grid-template-columns: minmax(0, 1fr); } }
-  .card-box { border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); padding: 20px; }
+  .card-box { border-top: 1px solid var(--border); padding: 20px 0; }
   .card-box h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 14px; }
   .swatch { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
   .swatch i { display: block; height: 56px; }
-  .swatch span { display: block; padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; color: var(--body-text); }
+  .swatch span { display: block; padding: 8px 10px; font-family: var(--font-mono); font-size: 12px; color: var(--body-text); }
   .type-sample { padding: 14px 0; border-bottom: 1px solid var(--border); }
   .type-sample:last-child { border-bottom: 0; }
   .type-tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); margin-bottom: 4px; }
@@ -42,13 +45,13 @@
   .prod-tile { border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); padding: 20px; text-align: center; }
   .prod-tile img { width: 72px; height: 72px; }
   .prod-tile b { display: block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--foreground); }
-  .prod-tile span { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+  .prod-tile span { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
   .var-tile { border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); padding: 18px; }
   .var-tile h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 14px; }
   .var-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .var-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .var-cell img { width: 52px; height: 52px; }
-  .var-cell span { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+  .var-cell span { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
   .motion-demo { border: 1px dashed var(--border-hover); border-radius: var(--radius-lg); padding: 24px; display: flex; align-items: center; justify-content: center; min-height: 90px; background: var(--background); }
   .header-band { padding: 56px 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
   .header-band img { height: 64px; width: auto; }
@@ -122,7 +125,7 @@
     <div>
       <img src="./assets/logos/ezymap-3d-horizontal-on-light.svg" alt="EzyMap" width="1210" height="400">
       <h1 style="margin-top:18px">Design system <span style="color:var(--accent)">v2.7.0</span></h1>
-      <p class="sub" style="margin-bottom:0">EzyMap-only brand. Four new components (LiveBadge, Marquee, Skeleton, GlowCard), spring easings and an agent surface — llms.txt + a zero-dep MCP server — on top of the v2/v3 motion and 3D layers.</p>
+      <p class="sub" style="margin-bottom:0">EzyMap-only brand. Four new components (LiveBadge, Marquee, Skeleton, GlowCard), spring easings and an agent surface · llms.txt + a zero-dep MCP server · on top of the v2/v3 motion and 3D layers.</p>
     </div>
     <div class="chips">
       <span class="chip"><b>31</b> components · Apple-inspired language</span>
@@ -137,7 +140,7 @@
   <section>
     <p class="eyebrow">Foundations</p>
     <h2>Colour</h2>
-    <p class="sub">Key tokens from <code>tokens/tokens.json</code> — green leads, gold accents, white type on near-black.</p>
+    <p class="sub">Key tokens from <code>tokens/tokens.json</code> · green leads, gold accents, white type on near-black.</p>
     <div class="grid g4" id="swatches"></div>
   </section>
 
@@ -168,7 +171,7 @@
           <div style="width:44px;height:44px;border-radius:var(--radius-xl);background:var(--surface-elevated);border:1px solid var(--accent)"></div>
           <div style="width:44px;height:44px;border-radius:var(--radius-2xl);background:var(--surface-elevated);border:1px solid var(--accent)"></div>
           <div style="width:44px;height:44px;border-radius:var(--radius-full);background:var(--surface-elevated);border:1px solid var(--accent)"></div>
-          <span class="mono" style="font-size:11px;color:var(--muted-foreground)">radius-lg → 2xl → full</span>
+          <span class="mono" style="font-size:12px;color:var(--muted-foreground)">radius-lg → 2xl → full</span>
         </div>
       </div>
     </div>
@@ -188,11 +191,11 @@
     <div class="grid g3">
       <div class="card-box"><h3>ezm-float / ezm-blink / ezm-spin-slow</h3>
         <div class="motion-demo"><div class="ezm-float"><img src="./assets/logos/ezymap-3d-mark.svg" style="height:72px;width:auto" alt="" width="512" height="512"></div></div>
-        <div class="motion-demo" style="margin-top:12px"><span class="ezm-blink" style="width:12px;height:12px;border-radius:99px;background:var(--primary);box-shadow:0 0 10px var(--primary)"></span><span class="mono" style="margin-left:12px;font-size:11px;color:var(--muted-foreground)">live dot</span><svg class="ezm-spin-slow" width="26" height="26" viewBox="0 0 26 26" style="margin-left:auto"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--border-hover)" stroke-width="2"/><path d="M13 3a10 10 0 0 1 10 10" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="motion-demo" style="margin-top:12px"><span class="ezm-blink" style="width:12px;height:12px;border-radius:99px;background:var(--primary);box-shadow:0 0 10px var(--primary)"></span><span class="mono" style="margin-left:12px;font-size:12px;color:var(--muted-foreground)">live dot</span><svg class="ezm-spin-slow" width="26" height="26" viewBox="0 0 26 26" style="margin-left:auto"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--border-hover)" stroke-width="2"/><path d="M13 3a10 10 0 0 1 10 10" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/></svg></div>
       </div>
       <div class="card-box"><h3>ezm-shimmer / ezm-pulse-ring / ezm-rise</h3>
         <div class="motion-demo ezm-shimmer" style="height:90px"><div style="width:70%;height:14px;border-radius:6px;background:var(--surface-elevated)"></div></div>
-        <div class="motion-demo" style="margin-top:12px"><span class="ezm-pulse-ring" style="display:block;width:44px;height:44px;border-radius:12px;background:var(--surface-elevated);border:1px solid var(--border)"></span><span class="ezm-rise mono" style="margin-left:12px;font-size:11px;color:var(--body-text)">rising panel</span></div>
+        <div class="motion-demo" style="margin-top:12px"><span class="ezm-pulse-ring" style="display:block;width:44px;height:44px;border-radius:12px;background:var(--surface-elevated);border:1px solid var(--border)"></span><span class="ezm-rise mono" style="margin-left:12px;font-size:12px;color:var(--body-text)">rising panel</span></div>
       </div>
       <div class="card-box"><h3>ezm-marquee / animated logo</h3>
         <div class="motion-demo" style="overflow:hidden"><img src="./assets/logos/ezymap-mark-animated.svg" style="height:84px;width:auto" alt="Animated EzyMap mark" width="512" height="512"></div>
@@ -202,7 +205,7 @@
           <div class="ezm-product-lift ezm-sheen" style="border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px;background:var(--surface-elevated)">
             <img src="./assets/products/ezymap-miniapp-icon.svg" style="width:64px;height:64px;display:block" alt="EzyMap Mini App" width="64" height="64">
           </div>
-          <span class="ezm-live-ping is-live mono" style="margin-left:16px;padding:6px 12px;border-radius:9999px;border:1px solid var(--border);font-size:11px;color:var(--body-text)">LIVE</span>
+          <span class="ezm-live-ping is-live mono" style="margin-left:16px;padding:6px 12px;border-radius:9999px;border:1px solid var(--border);font-size:12px;color:var(--body-text)">LIVE</span>
         </div>
         <div class="motion-demo" style="margin-top:12px">
           <svg width="100%" height="14" viewBox="0 0 200 14" aria-hidden="true"><path class="ezm-dash-flow" d="M2 7 H198" stroke="var(--primary)" stroke-width="2" fill="none" stroke-dasharray="6 8" stroke-linecap="round"/></svg>
@@ -214,7 +217,7 @@
   <section>
     <p class="eyebrow">Brand · new in v2</p>
     <h2>Logo family</h2>
-    <p class="sub">EzyMap gem only — EzyAI and Macro Desk retired. New: animated mark, light app icon, line mark, stacked-on-light.</p>
+    <p class="sub">EzyMap gem only · EzyAI and Macro Desk retired. New: animated mark, light app icon, line mark, stacked-on-light.</p>
     <div class="grid g4" id="logos"></div>
   </section>
 
@@ -228,11 +231,11 @@
   <section>
     <p class="eyebrow">Brand · new in v2.3</p>
     <h2>Product variants</h2>
-    <p class="sub">Every product ships four variants — base, animated (float + orbit ring), extrude (3D depth) and glass — as SVG plus a 256px PNG. Macro Bot's animated tile is hand-tuned.</p>
+    <p class="sub">Every product ships four variants · base, animated (float + orbit ring), extrude (3D depth) and glass · as SVG plus a 256px PNG. Macro Bot's animated tile is hand-tuned.</p>
     <div class="grid g3" id="variants"></div>
   </section>
 
-  <footer>EzyMap design system v2.7.0 — preview sheet · proprietary</footer>
+  <footer>EzyMap design system v2.7.0 · preview sheet · proprietary</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
