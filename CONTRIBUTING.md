@@ -9,6 +9,7 @@ Thanks for working on EzyMap. This file is the workflow; `DESIGN.md` is the visu
 - **Fails closed.** A missing token or asset must error the build, not emit a partial system.
 - **Honest data.** Every price and status in docs or previews is a labelled sample; never promise returns.
 - **Motion is opt-out.** Every animation ships a `prefers-reduced-motion` fallback, and hidden-until-revealed states only apply under `html.js`.
+- **Design checks.** `npm run detect:design` scans the docs and previews with Impeccable (config in `.impeccable/config.json`). Fix new findings in files you touch; add an ignore only with a documented reason.
 
 ## Workflow
 
