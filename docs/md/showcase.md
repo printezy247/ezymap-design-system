@@ -31,19 +31,18 @@ Canonical: https://printezy247.github.io/ezymap-design-system/docs/showcase.html
 ## From chart idea to clear action.
  Each handoff has its own visual language so the story stays legible on a landing page and inside the app.
 
- 01 
 ### Analyse
  Patterns, trendlines and structure.
 
  → 
  ENTRY 2,351.80 STOP 2,347.20 TP1 2,360.40 
- 02 
+
 ### Plan
  Levels with a defined risk.
 
  → 
  Telegram MT5 TradingView 
- 03 
+
 ### Act
  Take it, skip it or study it.
 

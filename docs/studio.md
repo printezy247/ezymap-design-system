@@ -7,6 +7,10 @@
 | Signal stack | Overview or strategy introduction | Open on the compact layers and let them fan out | Signal stack OBJ and MTL |
 | Range scan | Illustration next to a range explanation | Show the marker sweep across the shaded band | Range gate OBJ and MTL |
 | Signal relay | Illustration next to feed status | Follow the travelling pulse across three nodes | CSS scene |
+| Depth stack | Hero object over layered plates | Fan the plates out behind the subject | CSS scene (`DepthHero`) |
+| Material trio | Facet key for a 3D object | Reveal metal, green and gold in order | CSS scene (`MaterialFace`) |
+| Flip face | Answer reveal | Turn the question to its answer on the beat | CSS scene (`FlipCard`) |
+| Scene clock | Beat timing cue | Tick the hand with the scene cycle | CSS scene |
 
 These compositions show illustrative data. Keep actual prices and status in separately labelled UI. The scenes start in a static pose until played. With reduced motion enabled, the studio shows the static pose and disables playback and scrubbing.
 

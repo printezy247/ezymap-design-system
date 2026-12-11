@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
+<!-- impeccable-disable flat-type-hierarchy, nested-cards -- Static CSS inference misses the rendered heading scale and mistakes decorative preview artwork for cards. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="../assets/logos/ezymap-3d-favicon.svg">
   <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="../tokens/tokens.css">
-  <link rel="stylesheet" href="../components/bundle.css">
-  <link rel="stylesheet" href="../assets/motion/ezymap-motion.css">
   <link rel="stylesheet" href="./showcase.css">
   <script defer src="./showcase.js"></script>
 <!-- meta:start -->
@@ -85,7 +84,6 @@
       </div>
       <div class="hero-stage" data-tilt>
         <div class="hero-stage__glow"></div>
-        <div class="hero-stage__grid"></div>
         <div class="hero-stage__orbit orbit-a"></div><div class="hero-stage__orbit orbit-b"></div>
         <div class="hero-stage__core"><img src="../assets/logos/ezymap-3d-mark.svg" alt="EzyMap mark" width="512" height="512"></div>
         <div class="hero-stage__badge badge-a"><span class="dot"></span> LIVE / XAUUSD</div>
@@ -97,11 +95,11 @@
     <section id="flow" class="section-pad flow-section" aria-labelledby="flow-title">
       <div class="section-heading"><p class="eyebrow">Signal flow</p><h2 id="flow-title">From chart idea to clear action.</h2><p>Each handoff has its own visual language so the story stays legible on a landing page and inside the app.</p></div>
       <div class="flow-rail">
-        <article class="flow-step"><div class="flow-art flow-art--chart"><span class="chart-line"></span><i class="chart-candle c1"></i><i class="chart-candle c2"></i><i class="chart-candle c3"></i></div><span class="step-no">01</span><h3>Analyse</h3><p>Patterns, trendlines and structure.</p></article>
+        <article class="flow-step"><div class="flow-art flow-art--chart"><svg class="chart-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 76 L18 52 L31 65 L46 25 L60 47 L76 18 L100 4" fill="none" stroke="#e0bc63" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><i class="chart-candle c1"></i><i class="chart-candle c2"></i><i class="chart-candle c3"></i></div><h3>Analyse</h3><p>Patterns, trendlines and structure.</p></article>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <article class="flow-step"><div class="flow-art flow-art--plan"><span>ENTRY</span><b>2,351.80</b><span>STOP&nbsp; 2,347.20</span><span>TP1&nbsp;&nbsp; 2,360.40</span></div><span class="step-no">02</span><h3>Plan</h3><p>Levels with a defined risk.</p></article>
+        <article class="flow-step"><div class="flow-art flow-art--plan"><span>ENTRY</span><b>2,351.80</b><span>STOP&nbsp; 2,347.20</span><span>TP1&nbsp;&nbsp; 2,360.40</span></div><h3>Plan</h3><p>Levels with a defined risk.</p></article>
         <span class="flow-arrow" aria-hidden="true">→</span>
-        <article class="flow-step"><div class="flow-art flow-art--routes"><i>Telegram</i><i>MT5</i><i>TradingView</i></div><span class="step-no">03</span><h3>Act</h3><p>Take it, skip it or study it.</p></article>
+        <article class="flow-step"><div class="flow-art flow-art--routes"><i>Telegram</i><i>MT5</i><i>TradingView</i></div><h3>Act</h3><p>Take it, skip it or study it.</p></article>
       </div>
     </section>
 

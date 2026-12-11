@@ -11,12 +11,12 @@ export interface SignalFlagProps {
 }
 
 const STATUS_COLOR: Record<SignalStatus, string> = {
-  pending: "#c9a13a",
-  running: "#2fbf71",
-  tp: "#2fbf71",
-  be: "#8b948f",
-  sl: "#d9534f",
-  cancelled: "#8b948f",
+  pending: "var(--accent)",
+  running: "var(--market-up)",
+  tp: "var(--market-up)",
+  be: "var(--status-neutral)",
+  sl: "var(--status-stop)",
+  cancelled: "var(--status-neutral)",
 };
 const STATUS_LABEL: Record<SignalStatus, string> = {
   pending: "Waiting",

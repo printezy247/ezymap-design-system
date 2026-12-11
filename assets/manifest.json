@@ -577,6 +577,22 @@
     ],
     "models": [
       {
+        "file": "assets/3d/ezymap-depth-plinth.obj",
+        "formats": [
+          "obj",
+          "mtl"
+        ],
+        "material": "assets/3d/ezymap-depth-plinth.mtl"
+      },
+      {
+        "file": "assets/3d/ezymap-orbit-stand.obj",
+        "formats": [
+          "obj",
+          "mtl"
+        ],
+        "material": "assets/3d/ezymap-orbit-stand.mtl"
+      },
+      {
         "file": "assets/3d/ezymap-range-gate.obj",
         "formats": [
           "obj",

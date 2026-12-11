@@ -52,7 +52,7 @@ duration-instant 100ms · duration-fast 200ms · duration-base 300ms · duration
 Rules: animate transform/opacity only (dash-flow may animate stroke-dashoffset); every
 animation needs a prefers-reduced-motion fallback; hidden states gated behind html.js.
 
-## Components (51, exported by components/bundle.js)
+## Components (54, exported by components/bundle.js)
 
 - Badge
 - Book3D
@@ -64,11 +64,13 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - Carousel3D
 - ChecklistRow
 - Coin3D
+- CornerBracket
 - CountUp
 - Cube3D
 - CursorSpotlight
 - DataTable
 - DeltaBadge
+- DepthHero
 - Dialog
 - EmptyState
 - ErrorState
@@ -84,6 +86,7 @@ animation needs a prefers-reduced-motion fallback; hidden states gated behind ht
 - Input
 - LiveBadge
 - Marquee
+- MaterialFace
 - NumberedSteps
 - Orbit3D
 - OrderBook
@@ -123,7 +126,7 @@ Import after tokens.css (bundle.css already imports every stylesheet).
 - ezymap-motion-3d.css: ezm-3d-turn, ezm-3d-wobble, ezm-beam, ezm-cube-3d, ezm-depth, ezm-flip, ezm-glow, ezm-gold-flow, ezm-orbit-3d, ezm-reveal-3d, ezm-ring-3d, ezm-spring-in, ezm-stage, ezm-stagger
 - ezymap-motion-depth.css: ezm-carousel-3d, ezm-coin-3d, ezm-float-3d, ezm-parallax-3d, ezm-progress-ring, ezm-progress-ring--indeterminate, ezm-ripple, ezm-screen, ezm-screen--back, ezm-screen--enter, ezm-screen--leave, ezm-screen-stage
 - ezymap-motion-hero.css: ezm-auto-glow, ezm-candle-rise, ezm-draw, ezm-parallax, ezm-sparkle, ezm-spotlight, ezm-tick-down, ezm-tick-up
-- ezymap-motion-product.css: ezm-dash-flow, ezm-live-ping, ezm-product-lift, ezm-sheen
+- ezymap-motion-product.css: ezm-beat, ezm-dash-flow, ezm-live-ping, ezm-product-lift, ezm-safe-frame, ezm-scene-clock, ezm-sheen, ezm-sheen-3d
 - ezymap-motion-scroll.css: ezm-scroll-blur, ezm-scroll-hero-out, ezm-scroll-parallax, ezm-scroll-progress, ezm-scroll-reveal, ezm-scroll-stagger, ezm-scroll-zoom
 - ezymap-motion-studio.css: ezm-scene
 - ezymap-motion-text.css: ezm-line, ezm-rotator, ezm-underline, ezm-words

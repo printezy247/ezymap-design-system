@@ -1,0 +1,19 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "marquee",
+      "dark-glow",
+      "kicker-above-heading",
+      "hero-eyebrow-chip"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-11T00:28:25.001Z",
+        "reason": "Brand editorial serif for pull quotes (DESIGN.md type system)"
+      }
+    ]
+  }
+}

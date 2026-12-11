@@ -9,13 +9,13 @@
 h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; font-weight: 500; letter-spacing: -.022em; margin: 8px 0 var(--space-3); }
 h2 { font-family: var(--font-display); font-size: 24px; font-weight: 500; margin: var(--space-8) 0 var(--space-4); }
 h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); margin: var(--space-6) 0 var(--space-2); }
-.eyebrow { margin: 0; color: var(--primary); font: 700 .68rem var(--font-mono); letter-spacing: .17em; text-transform: uppercase; }
+.eyebrow { margin: 0; color: var(--primary); font: 700 .75rem var(--font-mono); letter-spacing: .17em; text-transform: uppercase; }
 .lead { max-width: 640px; color: var(--body-text); font-size: 17px; line-height: 1.6; }
 
 .job-form { display: grid; gap: var(--space-4); padding: var(--space-6); margin-top: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--surface); box-shadow: var(--shadow-glass); }
 .field-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
 .job-form label, .job-form legend { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--foreground); }
-.job-form fieldset { margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.job-form fieldset { margin: 0; padding: var(--space-3) 0; border: 0; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .job-form fieldset label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
 .job-form select, .job-form textarea, .job-form input[type="file"] { width: 100%; font: inherit; font-weight: 400; color: var(--foreground); background: var(--surface-elevated); border: 1px solid var(--control-border, var(--border-hover)); border-radius: var(--radius-lg); padding: 10px 12px; min-height: 44px; }
 .job-form textarea { resize: vertical; }
@@ -61,3 +61,7 @@ h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-sp
   .detail { position: static; }
   .field-row { grid-template-columns: 1fr; }
 }
+
+h1 { text-wrap: balance; }
+.lead { text-wrap: pretty; }
+.job-form textarea::placeholder { color: var(--muted-foreground); opacity: 1; }

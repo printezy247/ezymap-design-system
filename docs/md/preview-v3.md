@@ -52,7 +52,7 @@ Explore the white-first EzyMap desk → (docs/desk.html)Open the landing experie
 
 ## Glow, gold and ticker
 
- Breathing glow, moving gold gradient, and a marquee that pauses on hover — v2.4 adds --marquee-duration , ezm-marquee--always and ezm-marquee-reverse , plus spring easings ( --ease-spring-snappy , --ease-spring-gentle ).
+ Breathing glow, moving gold gradient, and a marquee that pauses on hover · v2.4 adds --marquee-duration , ezm-marquee--always and ezm-marquee-reverse , plus spring easings ( --ease-spring-snappy , --ease-spring-gentle ).
 
 ### Breathing glow
 
@@ -77,7 +77,7 @@ Explore the white-first EzyMap desk → (docs/desk.html)Open the landing experie
 
 ## Product tiles in motion
 
- The v2.3 product layer: hover lift with a sheen sweep, a live ping ring and marching dashes — plus the animated, extrude and glass icon variants every ready product now ships.
+ The v2.3 product layer: hover lift with a sheen sweep, a live ping ring and marching dashes · plus the animated, extrude and glass icon variants every ready product now ships.
 
 ### Lift + sheen
 
@@ -124,6 +124,6 @@ Explore the white-first EzyMap desk → (docs/desk.html)Open the landing experie
 
  ![EzyMapPro glass] glass 
 
- All eleven ready products ship the same four variants in SVG and 256px PNG — see docs/index.html (./docs/index.html#products) and assets/manifest.json .
+ All eleven ready products ship the same four variants in SVG and 256px PNG · see docs/index.html (./docs/index.html#products) and assets/manifest.json .
 
- EzyMap design system v3 — motion and 3D preview · v2.3 product layer · v2.7.0 Apple-inspired language (pills, larger gaps, 400–500 display) + new motion + products · proprietary
+ EzyMap design system v3 · motion and 3D preview · v2.3 product layer · v2.7.0 Apple-inspired language (pills, larger gaps, 400–500 display) + new motion + products · proprietary

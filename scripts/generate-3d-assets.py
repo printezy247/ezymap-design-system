@@ -539,6 +539,37 @@ def build_range_gate():
     return parts
 
 
+def build_depth_plinth():
+    """Three stacked plates in depth: the DepthHero stage as one editable mesh."""
+    parts = []
+    for i, (w, d, z) in enumerate(((1.30, 0.86, 0.0), (1.06, 0.70, 0.16), (0.82, 0.54, 0.32))):
+        plate = Part(f"plate_{i}", "porcelain" if i % 2 == 0 else "mint")
+        box(plate, (0, 0.045 + i * 0.10, z), (w, 0.06, d))
+        parts.append(plate)
+    marker = Part("marker", "forest")
+    box(marker, (0, 0.42, 0.32), (0.10, 0.28, 0.10))
+    parts.append(marker)
+    return parts
+
+
+def build_orbit_stand():
+    """A ring of markers around a centre post: the Orbit3D element in 3D."""
+    import math as _m
+    parts = []
+    base = Part("base", "porcelain")
+    box(base, (0, 0, 0), (0.70, 0.055, 0.70))
+    parts.append(base)
+    post = Part("post", "forest")
+    box(post, (0, 0.22, 0), (0.055, 0.40, 0.055))
+    parts.append(post)
+    for i in range(4):
+        a = i * _m.pi / 2
+        bead = Part(f"bead_{i}", "mint" if i % 2 == 0 else "porcelain")
+        box(bead, (0.34 * _m.cos(a), 0.30, 0.34 * _m.sin(a)), (0.09, 0.09, 0.09))
+        parts.append(bead)
+    return parts
+
+
 # ---------------------------------------------------------------- writing
 
 def _write_mtl(path, materials):
@@ -648,6 +679,8 @@ SETS = [
     ),
     ("ezymap-signal-stack", "EzyMap Signal stack", build_signal_stack),
     ("ezymap-range-gate", "EzyMap Range gate", build_range_gate),
+    ("ezymap-depth-plinth", "EzyMap Depth plinth", build_depth_plinth),
+    ("ezymap-orbit-stand", "EzyMap Orbit stand", build_orbit_stand),
 ]
 
 
