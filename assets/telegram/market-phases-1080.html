@@ -10,7 +10,7 @@
   body { width: 1080px; height: 1080px; }
   .sheet {
     width: 1080px; height: 1080px; box-sizing: border-box;
-    padding: 36px 52px 28px;
+    padding: 30px 52px 24px;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
@@ -37,27 +37,27 @@
   .wordmark { display: block; font-family: var(--font-display); font-weight: 600; font-size: 23px; letter-spacing: -.02em; line-height: 1; color: var(--wordmark-ink); }
   .stamp { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
 
-  .hero { padding-top: 14px; }
+  .hero { padding-top: 12px; }
   .hero .eyebrow-top { margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--primary); }
-  h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 54px; line-height: 1.0; letter-spacing: -.028em; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 50px; line-height: 1.0; letter-spacing: -.028em; }
   h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--primary); margin-left: .1em; }
 
   /* compact cycle: left to right, base then up then flat top then down */
-  .cycle { margin-top: 16px; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 12px 20px 6px; box-shadow: var(--shadow-card-hover); }
+  .cycle { margin-top: 14px; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 12px 20px 8px; box-shadow: var(--shadow-card-hover); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 48px 48px; }
   .cycle svg { display: block; width: 100%; }
   .svg-phase { font-family: var(--font-display); font-size: 24px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
   .svg-tag { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: .14em; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 16px 22px 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 14px 20px 14px; }
   .card .head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 10px; }
   .card .no { font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: .1em; }
   .card.up .no { color: var(--primary); }
   .card.down .no { color: var(--accent-glow); }
-  .label { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 33px; line-height: 1.05; letter-spacing: -.02em; }
+  .label { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 31px; line-height: 1.05; letter-spacing: -.02em; }
   .mini { margin: 4px 0 10px; }
-  .mini svg { display: block; width: 100%; height: 86px; }
-  .note { margin: 0 0 9px; font-size: 17px; line-height: 1.3; color: var(--body-text); }
+  .mini svg { display: block; width: 100%; height: 88px; }
+  .note { margin: 0 0 8px; font-size: 16px; line-height: 1.3; color: var(--body-text); }
   .struct { display: inline-block; font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; border-radius: 999px; padding: 7px 13px 6px; }
   .card.up .struct { background: var(--primary-tint); color: var(--primary-glow); }
   .card.down .struct { background: var(--accent-tint); color: var(--accent-glow); }
@@ -87,31 +87,23 @@
   </div>
 
   <div class="cycle">
-    <svg viewBox="0 0 960 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Market cycle chart shaped as a sharp zigzag filling the card: triple bottom accumulation base under dashed resistance, markup stairs up along a dashed trendline, distribution range at the top over dashed support, markdown stairs down along a dashed trendline">
+    <svg viewBox="0 0 960 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Market cycle chart in the classic reference shape, filling the card: triple V accumulation base under dashed resistance, steep markup zigzag along a dashed rising trendline, distribution M range over dashed support, steep markdown descent along a dashed falling trendline">
       <defs>
         <marker id="arwUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f7a4a"/></marker>
         <marker id="arwDn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#765919"/></marker>
       </defs>
-
-      <!-- accumulation resistance: dashed line across the bounce highs -->
-      <line x1="98" y1="167" x2="252" y2="167" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="7 6"/>
-      <polygon points="124,167 140,167 132,154" fill="#1d1d1f"/>
-      <polygon points="192,167 208,167 200,154" fill="#1d1d1f"/>
-      <!-- distribution support: dashed line across the range lows -->
-      <line x1="505" y1="77" x2="635" y2="77" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="7 6"/>
-
-      <!-- markup and markdown dashed trendlines with arrows -->
-      <line x1="352" y1="217" x2="470" y2="108" stroke="#0f7a4a" stroke-width="2.6" stroke-dasharray="9 8" marker-end="url(#arwUp)"/>
-      <line x1="688" y1="123" x2="820" y2="201" stroke="#765919" stroke-width="2.6" stroke-dasharray="9 8" marker-end="url(#arwDn)"/>
-
-      <!-- main cycle zigzag in the reference shape, scaled to fill the card -->
-      <polyline points="28,115 68,178 102,158 132,212 166,170 200,211 234,167 268,225 298,139 334,81 364,137 404,61 442,119 484,20 524,77 558,44 598,77 644,20 698,111 744,81 920,212"
+      <line x1="98" y1="214" x2="252" y2="214" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="7 6"/>
+      <polygon points="124,214 140,214 132,200" fill="#1d1d1f"/>
+      <polygon points="192,214 208,214 200,200" fill="#1d1d1f"/>
+      <line x1="505" y1="98" x2="635" y2="98" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="7 6"/>
+      <line x1="352" y1="278" x2="470" y2="138" stroke="#0f7a4a" stroke-width="2.6" stroke-dasharray="9 8" marker-end="url(#arwUp)"/>
+      <line x1="688" y1="158" x2="820" y2="258" stroke="#765919" stroke-width="2.6" stroke-dasharray="9 8" marker-end="url(#arwDn)"/>
+      <polyline points="28,148 68,228 102,202 132,272 166,218 200,270 234,214 268,288 298,178 334,104 364,176 404,78 442,152 484,26 524,98 558,56 598,98 644,26 698,142 744,104 920,272"
         fill="none" stroke="#1d1d1f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
-
-      <text class="svg-phase" x="175" y="196" text-anchor="middle" fill="#1d1d1f">Accumulation</text>
-      <text class="svg-phase" x="405" y="168" text-anchor="middle" fill="#0a5c38" transform="rotate(-43 405 168)">Markup</text>
-      <text class="svg-phase" x="575" y="66" text-anchor="middle" fill="#1d1d1f">Distribution</text>
-      <text class="svg-phase" x="748" y="165" text-anchor="middle" fill="#6e5a1e" transform="rotate(31 748 165)">Markdown</text>
+      <text class="svg-phase" x="175" y="252" text-anchor="middle" fill="#1d1d1f">Accumulation</text>
+      <text class="svg-phase" x="405" y="215" text-anchor="middle" fill="#0a5c38" transform="rotate(-50 405 215)">Markup</text>
+      <text class="svg-phase" x="575" y="84" text-anchor="middle" fill="#1d1d1f">Distribution</text>
+      <text class="svg-phase" x="748" y="212" text-anchor="middle" fill="#6e5a1e" transform="rotate(37 748 212)">Markdown</text>
     </svg>
   </div>
 
