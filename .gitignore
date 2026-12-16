@@ -7,3 +7,5 @@ _site/
 assets/generated/
 .openchamber/
 work/
+.agents/skills/design-taste-frontend/
+.taste-skill/
